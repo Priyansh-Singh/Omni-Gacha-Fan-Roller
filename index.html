@@ -28,6 +28,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Omni Gacha">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script>/* iOS reports home screen apps without a manifest as display-mode: browser, so check navigator.standalone too */
+try{if(navigator.standalone===true||matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches)document.documentElement.classList.add('sa')}catch(e){}</script>
 <title>Omni Gacha Roller</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23e5332a'/%3E%3Cpath d='M2 16a14 14 0 0 1 28 0z' fill='%23fff'/%3E%3Crect x='2' y='14.6' width='28' height='2.8' fill='%23a3231c'/%3E%3C/svg%3E">
 <meta name="description" content="An unofficial fan-made roller for the Omni Gacha. Pull items with tokens, roll curses, quests and challenges, and keep a run for each character.">
@@ -64,13 +66,15 @@ button,select{font:inherit;color:inherit}
 a{color:inherit;text-underline-offset:3px}
 .wrap{max-width:1240px;margin:0 auto;padding-left:max(16px,4vw,env(safe-area-inset-left,0px));padding-right:max(16px,4vw,env(safe-area-inset-right,0px))}
 .top{--hb:#e5332a;--hi:#fff;background:var(--hb);color:var(--hi)}
-/* Added to the home screen, iOS 26 colours the status bar from an opaque fixed bar at the top of the page,
-   so a thin bar in the header red stays there. Sticky bars sit below it. */
+/* Opened from the home screen (html.sa, set by the script in the head), iOS 26 colours the status bar
+   from an opaque fixed bar at the top of the page, so a thin bar in the header red stays there.
+   Sticky bars sit below it. */
 :root{--sb:0px}
 .sbar{display:none}
-@media (display-mode:standalone){:root{--sb:12px}.sbar{display:block;position:fixed;z-index:29;top:0;left:0;right:0;height:var(--sb);background:#e5332a}}
-@media (display-mode:standalone) and (prefers-color-scheme:dark){:root:not([data-theme=light]) .sbar{background:#8c2119}}
-@media (display-mode:standalone){:root[data-theme=dark] .sbar{background:#8c2119}}
+:root.sa{--sb:12px}
+.sa .sbar{display:block;position:fixed;z-index:29;top:0;left:0;right:0;height:var(--sb);background:#e5332a}
+@media (prefers-color-scheme:dark){:root.sa:not([data-theme=light]) .sbar{background:#8c2119}}
+:root.sa[data-theme=dark] .sbar{background:#8c2119}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .top{--hb:#8c2119}}
 :root[data-theme=dark] .top{--hb:#8c2119}
 .top .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"t r" "n n";gap:10px 12px;align-items:center;padding-top:14px;padding-bottom:12px}
