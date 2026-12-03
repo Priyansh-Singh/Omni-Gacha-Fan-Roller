@@ -514,7 +514,7 @@ button.cpick{cursor:pointer}
 .stage .btn:not(.sec){background:#fff;color:#18141b}
 .stage-t{margin:0;font:400 26px/1.1 "Dela Gothic One",system-ui,sans-serif;text-align:center}
 .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px;width:min(640px,100%)}
-.tile{position:relative;border-radius:16px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.1)}
+.tile{position:relative;border-radius:16px;background:#1d1a21;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.1);-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 .tmain{appearance:none;border:0;background:none;color:inherit;font:inherit;cursor:pointer;width:100%;min-height:150px;display:grid;justify-items:center;align-content:start;gap:6px;padding:14px 8px 12px;border-radius:16px;text-align:center}
 .tcat{font-size:11.5px;font-weight:700;line-height:1.2;color:rgba(255,255,255,.62)}
 .tinfo{position:absolute;z-index:2;top:5px;right:5px;width:28px;height:28px;border-radius:50%;border:0;display:grid;place-items:center;background:rgba(255,255,255,.16);color:#fff;font:800 14px/1 "M PLUS Rounded 1c",system-ui,sans-serif;cursor:pointer}
@@ -522,12 +522,14 @@ button.cpick{cursor:pointer}
 .tile.top{box-shadow:inset 0 0 0 2px var(--rp)}
 .tile .bd{width:48px;height:48px;font-size:15px}
 .tile b{font-size:13px;line-height:1.25;overflow-wrap:anywhere}
-.tile.on{background:rgba(0,0,0,.4);box-shadow:inset 0 0 0 2px rgba(255,107,107,.75)}
+.tile.on{background:#060409;box-shadow:inset 0 0 0 2px rgba(255,107,107,.75)}
 .tile.on .bd,.tile.on b,.tile.on .tcat{opacity:.35}
 .tile.on b{text-decoration:line-through}
 .tile .tx{position:absolute;left:50%;top:38px;transform:translate(-50%,-50%) rotate(-9deg) scale(.6);padding:4px 8px;border-radius:7px;border:2px solid #ff6b6b;background:rgba(20,8,10,.75);color:#ff8a8a;font:400 12px/1 "Dela Gothic One",system-ui,sans-serif;opacity:0;pointer-events:none}
 .tile.on .tx{opacity:1;transform:translate(-50%,-50%) rotate(-9deg)}
 .stage-h{margin:-8px 0 0;font-size:14px;font-weight:700;color:rgba(255,255,255,.72);text-align:center}
+.stage-hd{display:grid;justify-items:center;gap:4px;max-width:100%;padding:10px 20px 11px;border-radius:22px;background:rgba(9,6,14,.82);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.stage-hd .stage-h{margin:0}
 .stage :focus-visible{outline-color:#fff}
 .sndt{position:fixed;z-index:3;top:max(12px,env(safe-area-inset-top,0px));right:max(12px,env(safe-area-inset-right,0px));width:46px;height:46px;border-radius:50%;border:0;display:grid;place-items:center;background:rgba(255,255,255,.14);color:#fff;cursor:pointer}
 .sndt[aria-pressed=false]{background:rgba(255,255,255,.06);color:rgba(255,255,255,.62)}
@@ -586,6 +588,11 @@ button.cpick{cursor:pointer}
 @keyframes flip{0%{transform:rotateY(90deg) scale(.7)}100%{transform:none}}
 @keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes tvgrow{from{opacity:0;transform:scale(.28)}60%{opacity:1}to{opacity:1;transform:none}}
+.anim-full .tview.grow{animation:fade .16s ease-out both}
+.anim-full .tview.grow .rv{animation:tvgrow .3s cubic-bezier(.2,.9,.3,1.08) both}
+.anim-full .tview.grow .stage-t,.anim-full .tview.grow .stage-h,.anim-full .tview.grow .tv-in>.acts{animation:fade .2s .12s ease-out both}
+.anim-gentle .tview.grow{animation:fade .2s ease-out both}
 @keyframes hl{from{background:color-mix(in srgb,var(--rp) 30%,var(--bg))}to{background:var(--bg)}}
 @keyframes capDrop{from{transform:translateY(-75vh)}to{transform:none}}
 @keyframes capWob{15%{transform:rotate(-11deg)}35%{transform:rotate(10deg)}55%{transform:rotate(-8deg)}75%{transform:rotate(5deg)}}
@@ -600,7 +607,7 @@ button.cpick{cursor:pointer}
 @keyframes tpop{from{opacity:1;transform:scale(0)}to{opacity:1;transform:none}}
 @keyframes tcrack{from{opacity:1}to{opacity:0;transform:scale(1.5)}}
 @keyframes tin{from{opacity:0;transform:scale(.5)}to{opacity:1;transform:none}}
-@keyframes tglow{0%{background:rgba(255,255,255,.08)}35%{background:color-mix(in srgb,var(--rp) 45%,transparent)}100%{background:rgba(255,255,255,.08)}}
+@keyframes tglow{0%{background:#1d1a21}35%{background:color-mix(in srgb,var(--rp) 45%,#1d1a21)}100%{background:#1d1a21}}
 .flycoin{position:fixed;z-index:45;pointer-events:none;display:grid;place-items:center;border-radius:50%;border:5px solid transparent;background:linear-gradient(var(--ink),var(--ink)) padding-box,var(--cg) border-box;color:var(--bg);font:400 13px/1 "Dela Gothic One",system-ui,sans-serif}
 /* the Run tab, with the item count */
 .tabs .trun{position:relative}
@@ -789,7 +796,7 @@ button.cpick{cursor:pointer}
       <details class="more"><summary>Using this roller</summary><div class="in">
         <p>The round button in the top corner opens the menu. It holds your characters, and each one keeps their own token wallet, items, curses, quests and challenge, so switching never mixes runs.</p>
         <p>The Run tab opens the run page. It lists everything the character has kept, with copies of the same item grouped together, along with their active and resolved curses, the quests they're on or have finished, and the wallet. You roll a challenge and turn daily quests on or off there too.</p>
-        <p>Keep or discard each pull on its reveal screen. On a ten-pull, tap the capsules you don't want. A discarded pull still spends its token, and you can keep it after all from the bottom of the Items tab.</p>
+        <p>Keep or discard each pull on its reveal screen. On a ten-pull, tap the capsules you don't want, and hold one to read its whole card. A discarded pull still spends its token, and you can keep it after all from the bottom of the Items tab.</p>
         <p>Taking a curse pays its tokens into the wallet. Pulls spend wallet tokens first and roll free once the wallet is empty. Your runs save as you go, and the note beside the run's name says where they're kept. Undo takes back a mistake, and Copy gives you the whole run as text. Back up, in the menu, saves every character to a file, and Restore loads one back, so you can move your runs to another device or keep them safe before reinstalling.</p>
         <p>The menu also opens All entries, where you can browse and filter every item, curse, quest and challenge on the sheet and add one by hand. Its settings turn sound effects and animations down or off, and show or hide NSFW entries. The speaker on the reveal screen mutes sound in one tap.</p>
         <p>The official rules ask you to treat them as flexible guidelines, so change anything that gets in the way of a good story.</p>
@@ -1336,6 +1343,10 @@ function openTView(i){
   v.setAttribute('aria-label',`${x.it.name}, capsule ${i+1} of ${sp.list.length}`);
   v.innerHTML=`<div class="tv-in"><p class="stage-t">${i+1} of ${sp.list.length}</p><p class="stage-h" id="tvstate">${on?'Marked to discard':''}</p><div class="rv">${itemCard(x.it,{tok:x.tok,dup:countOf(x.it.id)})}</div><div class="acts"><button type="button" class="btn" id="tback" data-act="tback" data-i="${i}">Back to all ${sp.list.length}</button><button type="button" class="btn sec" id="tmark" data-act="tmark" data-i="${i}" aria-pressed="${on}">${on?'Keep this one':'Discard this one'}</button></div></div>`;
   v.hidden=false;v.scrollTop=0;sp.tv=i;
+  /* the card grows out of the capsule it belongs to */
+  const m=animMode(),rv=v.querySelector('.rv'),tl=$('#tw'+i);
+  if(m==='full'&&rv&&tl){const a=tl.getBoundingClientRect(),r=rv.getBoundingClientRect();rv.style.transformOrigin=`${Math.round(a.left+a.width/2-r.left)}px ${Math.round(a.top+a.height/2-r.top)}px`}
+  v.classList.remove('grow');if(m!=='off'){void v.offsetWidth;v.classList.add('grow')}
   const b=$('#tback');if(b)b.focus({preventScroll:true});
 }
 function closeTView(){const v=$('#tview'),sp=V.stage;if(!v||v.hidden)return;v.hidden=true;v.innerHTML='';const i=sp?sp.tv:null;if(sp)sp.tv=null;const t=i!=null&&$('#ti'+i);if(t)t.focus({preventScroll:true})}
@@ -1358,7 +1369,7 @@ function openStage(sp){
     const fi=sp.list.reduce((m,x,i)=>{const y=sp.list[m].it;return x.it.rank>y.rank||(x.it.rank===y.rank&&x.it.tot>y.tot)?i:m},0);
     const order=sp.list.map((x,i)=>i).filter(i=>i!==fi).concat([fi]);
     if(mode==='full'&&best>=5)html+=`<div class="orb rays-only" aria-hidden="true"><div class="rays"></div></div>`;
-    html+=`<div class="stage-in" id="stageIn"><p class="stage-t">${sp.title}</p><p class="stage-h">Tap a capsule to discard it.</p><div class="tiles">${order.map((i,pos)=>{const x=sp.list[i],feat=i===fi;return `<div class="tile r${x.it.rank}${x.it.rank===best?' top':''}${feat?' feat':''}" id="tw${i}" style="--d:${(pos*.14).toFixed(2)}s"><button type="button" class="tmain" id="tl${i}" data-act="tdis" data-k="${esc(x.k)}" aria-pressed="false" aria-label="Discard ${esc(x.it.name)}, rank ${RANKS[x.it.rank]}${feat?', your best pull':''}"><span class="tcap" aria-hidden="true"><i class="tt"></i><i class="tb"></i></span><span class="bd">${RANKS[x.it.rank]}</span>${feat?'<span class="tbest">Best pull</span>':''}<b>${esc(x.it.name)}</b><small class="tcat">${esc(x.it.category)}${x.it.nsfw?', NSFW':''}</small><span class="tx" aria-hidden="true">Discard</span></button><button type="button" class="tinfo" id="ti${i}" data-act="tinfo" data-i="${i}" aria-label="Details for ${esc(x.it.name)}">i</button></div>`}).join('')}</div><div class="acts"><button type="button" class="btn" id="skeep" data-act="skeep">${keepLabel(sp)}</button><button type="button" class="btn sec" id="sdisall" data-act="sdisall">Discard all</button></div></div>`;
+    html+=`<div class="stage-in" id="stageIn"><div class="stage-hd"><p class="stage-t">${sp.title}</p><p class="stage-h">Tap a capsule to discard it. Hold it to read it.</p></div><div class="tiles">${order.map((i,pos)=>{const x=sp.list[i],feat=i===fi;return `<div class="tile r${x.it.rank}${x.it.rank===best?' top':''}${feat?' feat':''}" id="tw${i}" style="--d:${(pos*.14).toFixed(2)}s"><button type="button" class="tmain" id="tl${i}" data-act="tdis" data-k="${esc(x.k)}" aria-pressed="false" aria-label="Discard ${esc(x.it.name)}, rank ${RANKS[x.it.rank]}${feat?', your best pull':''}"><span class="tcap" aria-hidden="true"><i class="tt"></i><i class="tb"></i></span><span class="bd">${RANKS[x.it.rank]}</span>${feat?'<span class="tbest">Best pull</span>':''}<b>${esc(x.it.name)}</b><small class="tcat">${esc(x.it.category)}${x.it.nsfw?', NSFW':''}</small><span class="tx" aria-hidden="true">Discard</span></button><button type="button" class="tinfo" id="ti${i}" data-act="tinfo" data-i="${i}" aria-label="Details for ${esc(x.it.name)}">i</button></div>`}).join('')}</div><div class="acts"><button type="button" class="btn" id="skeep" data-act="skeep">${keepLabel(sp)}</button><button type="button" class="btn sec" id="sdisall" data-act="sdisall">Discard all</button></div></div>`;
   }
   st.innerHTML=html;
   st.hidden=false;document.documentElement.classList.add('lock');
@@ -2414,6 +2425,30 @@ const arm=()=>{SND.armed=true};
 document.addEventListener('pointerdown',arm,true);
 document.addEventListener('touchstart',()=>{},{passive:true});
 document.addEventListener('keydown',arm,true);
+/* in the ten-pull, holding a capsule opens its whole card, as the i button does */
+const HOLD={t:0,x:0,y:0,i:-1,done:false};
+function holdStop(){if(HOLD.t){clearTimeout(HOLD.t);HOLD.t=0}}
+function holdOpen(){
+  holdStop();const sp=V.stage;if(!sp||sp.kind!=='multi'||!sp.list[HOLD.i])return;
+  HOLD.done=true;if(V.stageRun)skipStage();
+  sfx('swish');try{if(navigator.vibrate)navigator.vibrate(12)}catch(e){}
+  openTView(HOLD.i);
+}
+document.addEventListener('pointerdown',e=>{
+  holdStop();HOLD.done=false;
+  const t=e.target.closest&&e.target.closest('#stage .tmain');if(!t||e.button>0||!V.stage||V.stage.kind!=='multi')return;
+  HOLD.i=+t.id.slice(2);HOLD.x=e.clientX;HOLD.y=e.clientY;HOLD.t=setTimeout(holdOpen,450);
+},{passive:true});
+document.addEventListener('pointermove',e=>{if(HOLD.t&&Math.hypot(e.clientX-HOLD.x,e.clientY-HOLD.y)>10)holdStop()},{passive:true});
+document.addEventListener('pointerup',()=>{holdStop();if(HOLD.done)setTimeout(()=>{HOLD.done=false},500)},{passive:true});
+document.addEventListener('pointercancel',holdStop,{passive:true});
+/* Android signals a long press with contextmenu, and a right click lands here too */
+document.addEventListener('contextmenu',e=>{
+  const t=e.target.closest&&e.target.closest('#stage .tmain');if(!t)return;
+  e.preventDefault();if(HOLD.done)return;HOLD.i=+t.id.slice(2);holdOpen();
+});
+/* the finger lifting after a hold is not a tap */
+document.addEventListener('click',e=>{if(HOLD.done&&e.target.closest&&e.target.closest('#stage')){HOLD.done=false;e.preventDefault();e.stopImmediatePropagation()}},true);
 function focusAfterDiscard(b){
   const row=b.closest('.row1,.row'),mini=row&&row.querySelector('.mini[id]'),sib=row&&(row.nextElementSibling||row.previousElementSibling);
   const sm=sib&&sib.querySelector&&sib.querySelector('.mini[id]'),ids=[mini&&mini.id,sm&&sm.id].filter(Boolean);
@@ -2428,7 +2463,7 @@ document.addEventListener('click',e=>{
   const b=e.target.closest('[data-act]');
   if(!b){
     const st=e.target.closest('#stage');
-    if(st&&V.stage){const tv=e.target.closest('#tview');if(tv){if(!e.target.closest('.rv,.acts'))closeTView();return}if(V.stageRun)skipStage();else if(!e.target.closest('.rv,.tile,.acts,.sndt,.stage-t,.stage-h'))closeStage()}
+    if(st&&V.stage){const tv=e.target.closest('#tview');if(tv){if(!e.target.closest('.rv,.acts'))closeTView();return}if(V.stageRun)skipStage();else if(!e.target.closest('.rv,.tile,.acts,.sndt,.stage-hd,.stage-t,.stage-h'))closeStage()}
     else if(e.target.closest('#toast'))$('#toast').classList.remove('on');
     return;
   }
