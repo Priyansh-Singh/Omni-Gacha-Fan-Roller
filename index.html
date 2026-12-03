@@ -385,6 +385,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .nsask{display:grid;gap:10px;padding:12px 14px;border:1.5px solid var(--ink);border-radius:16px;background:var(--pan)}
 .nsask p{margin:0;font-size:14px;line-height:1.45}
 .nsask .acts{display:flex;flex-wrap:wrap;gap:8px}
+.bbox{width:100%;min-height:140px;font:12px/1.4 ui-monospace,monospace;border:1.5px solid var(--line);border-radius:12px;padding:10px;background:var(--pan);color:var(--ink)}
 .toast{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom,0px));transform:translate(-50%,160%);visibility:hidden;display:flex;align-items:center;gap:10px;width:max-content;max-width:min(520px,calc(100% - 24px));background:var(--ink);color:var(--bg);padding:8px 8px 8px 16px;border-radius:16px;font-size:14px;font-weight:700;transition:transform .25s ease,visibility .25s;z-index:60}
 .toast.on{transform:translate(-50%,0);visibility:visible}
 .toast{cursor:pointer}
@@ -749,7 +750,7 @@ button.cpick{cursor:pointer}
         <p>The round button in the top corner opens the menu. It holds your characters, and each one keeps their own token wallet, items, curses, quests and challenge, so switching never mixes runs.</p>
         <p>The bag button opens the run page. It lists everything the character has kept, with copies of the same item grouped together, along with their active and resolved curses, the quests they're on or have finished, and the wallet.</p>
         <p>Keep or discard each pull on its reveal screen. On a ten-pull, tap the capsules you don't want. A discarded pull still spends its token, and you can keep it after all from the bottom of the Items tab.</p>
-        <p>Taking a curse pays its tokens into the wallet. Pulls spend wallet tokens first and roll free once the wallet is empty. Your runs save as you go, and the note beside the run's name says where they're kept. Undo takes back a mistake, and Copy gives you the whole run as text.</p>
+        <p>Taking a curse pays its tokens into the wallet. Pulls spend wallet tokens first and roll free once the wallet is empty. Your runs save as you go, and the note beside the run's name says where they're kept. Undo takes back a mistake, and Copy gives you the whole run as text. Back up, in the menu, saves every character to a file, and Restore loads one back, so you can move your runs to another device or keep them safe before reinstalling.</p>
         <p>The menu also opens All entries, where you can browse and filter every item, curse, quest and challenge on the sheet and add one by hand. Its settings turn sound effects and animations down or off, and show or hide NSFW entries. The speaker on the reveal screen mutes sound in one tap.</p>
         <p>The official rules ask you to treat them as flexible guidelines, so change anything that gets in the way of a good story.</p>
       </div></details>
@@ -1756,7 +1757,7 @@ function walletPanel(){
     <div><dt>Ability slots</dt><dd>${fmt(st.slots)}<small>One to start, plus one for every 5 Abilities (${fmt(st.abil)} so far).</small></dd></div>
     <div><dt>Discarded</dt><dd>${plural(S.gone.length,'item')}<small>${S.gone.length?'Listed at the bottom of the Items tab.':'Discard a pull from the reveal screen or from its row.'}</small></dd></div>
   </dl></section>
-  <section class="rsec"><h3>Keep a record</h3><p class="note savestate">${esc(saveText())}</p><div class="tools"><button type="button" class="btn sec" id="copy" data-act="copy">Copy run as text</button><button type="button" class="btn sec warn" id="clr" data-act="clear">Clear this run</button></div><textarea id="copybox" readonly hidden aria-label="This run as text"></textarea></section>`;
+  <section class="rsec"><h3>Keep a record</h3><p class="note savestate">${esc(saveText())}</p><div class="tools"><button type="button" class="btn sec" id="bsave2" data-act="bsave">Back up all characters</button><button type="button" class="btn sec" id="copy" data-act="copy">Copy run as text</button><button type="button" class="btn sec warn" id="clr" data-act="clear">Clear this run</button></div><textarea id="copybox" readonly hidden aria-label="This run as text"></textarea></section>`;
 }
 function goItem(k){
   const e=S.items.find(x=>x.k===k);if(!e)return;
@@ -2024,6 +2025,12 @@ function renderDrawer(){
     <div class="dset"><h4>Sound effects</h4><div class="seg" role="radiogroup" aria-label="Sound effects">${['full','soft','off'].map(v=>`<button type="button" role="radio" id="sn-${v}" data-act="snd" data-v="${v}" aria-checked="${sd===v}">${{full:'Full',soft:'Soft',off:'Off'}[v]}</button>`).join('')}</div><p class="note">${SND_NOTE[sd]}${IOS&&sd!=='off'?' On an iPhone or iPad, the silent switch mutes them too.':''}</p></div>
     <div class="dset"><h4>Animations</h4><div class="seg" role="radiogroup" aria-label="Animations">${['full','gentle','off'].map(v=>`<button type="button" role="radio" id="an-${v}" data-act="anim" data-v="${v}" aria-checked="${am===v}">${{full:'Full',gentle:'Gentle',off:'Off'}[v]}</button>`).join('')}</div><p class="note">${ANIM_NOTE[am]}${PR().anim==='auto'&&RM.matches?' Your device asks for reduced motion, so Gentle is on until you pick another.':''}</p></div>
     <div class="dset"><h4>NSFW entries</h4><div class="seg" role="radiogroup" aria-label="NSFW entries">${['off','on','only'].map(v=>`<button type="button" role="radio" id="ns-${v}" data-act="nsfw" data-v="${v}" aria-checked="${PR().nsfw===v}">${{off:'Hidden',on:'Included',only:'Only'}[v]}</button>`).join('')}</div>${V.nsAsk?`<div class="nsask" role="group" aria-labelledby="nsq"><p id="nsq"><b>Are you 18 or older?</b> NSFW entries describe sexual content.</p><div class="acts"><button type="button" class="btn" id="nsyes" data-act="nsyes">I'm 18 or older</button><button type="button" class="btn sec" id="nsno" data-act="nsno">Cancel</button></div></div>`:`<p class="note">${NS_NOTE[PR().nsfw]}</p>`}</div>
+  </section>
+  <section class="dsec" aria-labelledby="ds-k"><h3 id="ds-k">Backup</h3>
+    <p class="note" style="margin:0">Save every character and your settings to one file, then load it back on another device or after reinstalling. ${lastBackup()?`Last backup from this device: ${esc(fmtDate(lastBackup()))}.`:'No backup from this device yet.'}</p>
+    ${V.restore?restoreAsk():`<div class="tools"><button type="button" class="btn sec" id="bsave" data-act="bsave">Back up to a file</button><button type="button" class="btn sec" id="bload" data-act="bload">Restore from a file</button></div>`}
+    <input type="file" id="bfile" class="sr-only" accept=".json,application/json,text/plain" tabindex="-1" aria-hidden="true">
+    <textarea id="bbox" class="bbox" readonly hidden aria-label="The backup as text"></textarea>
   </section>`;
 }
 const ICON={
@@ -2053,7 +2060,7 @@ function closeDrawer(noFocus){
   const d=$('#drawer'),s=$('#scrim');if(d.hidden)return;
   d.classList.remove('open');s.classList.remove('open');
   $('#av').setAttribute('aria-expanded','false');
-  V.cf=null;V.delArm=null;V.nsAsk=null;
+  V.cf=null;V.delArm=null;V.nsAsk=null;V.restore=null;
   const fin=()=>{if(d.classList.contains('open'))return;d.hidden=true;s.hidden=true;if(!V.stage)document.documentElement.classList.remove('lock')};
   if(animMode()==='off')fin();else setTimeout(fin,330);
   if(location.hash==='#characters')syncHash();
@@ -2288,6 +2295,64 @@ function copyRun(){
   try{const p=navigator.clipboard&&navigator.clipboard.writeText(txt);if(p&&p.then)p.then(()=>toast('Copied the run',false),fallback);else fallback()}catch(e){fallback()}
 }
 
+/* ---------- back up and restore: every character and the settings, in one file ---------- */
+const BK_LAST='omni-gacha-last-backup';
+const fmtDate=t=>{try{return new Date(t).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'})}catch(e){return ''}};
+const andList=a=>a.length<2?(a[0]||''):a.slice(0,-1).join(', ')+' and '+a[a.length-1];
+const charsText=db=>{const n=db.meta.order.map(id=>db.chars[id].name);return n.length<=4?andList(n):`${n.slice(0,3).join(', ')} and ${n.length-3} more`};
+const backupName=()=>{const d=new Date(),p=n=>String(n).padStart(2,'0');return `Omni Gacha backup ${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}.json`};
+function lastBackup(){try{return +localStorage.getItem(BK_LAST)||0}catch(e){return 0}}
+function backedUp(msg){try{localStorage.setItem(BK_LAST,String(Date.now()))}catch(e){}toast(msg,false);if(!$('#drawer').hidden)keepFocus(renderDrawer)}
+function backup(){
+  const txt=JSON.stringify({app:'omni-gacha-roller',kind:'backup',version:1,saved:new Date().toISOString(),data:DB}),name=backupName();
+  let file=null;try{file=new File([txt],name,{type:'application/json'})}catch(e){}
+  if(IOS&&file&&navigator.share&&navigator.canShare){
+    let ok=false;try{ok=navigator.canShare({files:[file]})}catch(e){}
+    if(ok){navigator.share({files:[file]}).then(()=>backedUp('Backup saved. Keep the file somewhere safe, like Files.'),e=>{if(!e||e.name!=='AbortError')showBackupText(txt)});return}
+  }
+  try{
+    const url=URL.createObjectURL(new Blob([txt],{type:'application/json'})),a=document.createElement('a');
+    a.href=url;a.download=name;a.hidden=true;document.body.appendChild(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),5000);
+    backedUp(`Saved ${name}`);
+  }catch(e){showBackupText(txt)}
+}
+function showBackupText(txt){
+  if($('#drawer').hidden)openDrawer();
+  const box=$('#bbox');if(!box)return;
+  box.hidden=false;box.value=txt;box.focus();box.select();
+  const shown=()=>toast("Couldn't save a file here, so the backup is shown as text in the menu",false);
+  try{const p=navigator.clipboard&&navigator.clipboard.writeText(txt);if(p&&p.then)p.then(()=>toast('Copied the backup as text. Paste it somewhere safe.',false),shown);else shown()}catch(e){shown()}
+}
+function readBackup(txt){
+  let o;try{o=JSON.parse(txt)}catch(e){return null}
+  if(!o||typeof o!=='object')return null;
+  const d=o.app==='omni-gacha-roller'&&o.data&&typeof o.data==='object'?o.data:o;
+  if(!d||typeof d!=='object'||!d.meta||typeof d.meta!=='object'||!d.chars||typeof d.chars!=='object'||!Object.keys(d.chars).length)return null;
+  return {db:normDB(d),saved:Date.parse(o.saved)||+d.meta.updated||0};
+}
+function pickBackup(file){
+  if(!file)return;
+  if(file.size>25*1048576){toast("That file is too big to be a backup",false);return}
+  file.text().then(t=>{
+    const r=readBackup(t);
+    if(!r){toast("That file isn't an Omni Gacha backup",false);return}
+    V.restore=r;sfx('tick',true);
+    if($('#drawer').hidden)openDrawer();else renderDrawer();
+    const b=$('#bok');if(b)b.focus({preventScroll:false});
+  },()=>toast("Couldn't read that file",false));
+}
+function applyRestore(){
+  const r=V.restore;if(!r)return;
+  V.undo=JSON.stringify(DB);
+  DB=r.db;S=DB.chars[DB.meta.active];
+  V.restore=null;V.cf=null;V.r=noRes();V.open=new Set();V.fresh=new Set();V.avPop=true;
+  save();applyAnim();renderAll();syncHash();sfx('keep');
+  const n=DB.meta.order.length;toast(`Restored ${n} character${n>1?'s':''}`,true);
+}
+const restoreAsk=()=>{const r=V.restore,n=r.db.meta.order.length,cur=DB.meta.order.length;
+  return `<div class="nsask askbox" role="group" aria-labelledby="bkq"><p id="bkq"><b>Restore this backup?</b> It's ${r.saved?`from ${esc(fmtDate(r.saved))}, `:''}with ${n} character${n>1?'s':''}: ${esc(charsText(r.db))}. It replaces ${cur===1?'the character':`all ${cur} characters`} on this device, along with your settings. You can undo it straight after.</p><div class="acts"><button type="button" class="btn" id="bok" data-act="bok">Restore</button><button type="button" class="btn sec" id="bno" data-act="bno">Cancel</button></div></div>`};
+
 /* ---------- events ---------- */
 const STAGE_OWN=new Set(['sclose','sound','tdis','skeep','sdisc','sdisall','fdef','tinfo','tback','tmark']);
 const arm=()=>{SND.armed=true};
@@ -2386,6 +2451,10 @@ document.addEventListener('click',e=>{
   if(a==='endchal'){sfx('minus');act('Ended the challenge',()=>{S.chal=null});return}
   if(a==='add'){const f=focusAfterDiscard(b);addManual(+b.dataset.id);f();return}
   if(a==='copy'){copyRun();return}
+  if(a==='bsave'){backup();return}
+  if(a==='bload'){const f=$('#bfile');if(f){f.value='';f.click()}return}
+  if(a==='bok'){applyRestore();const n=$('#bsave');if(n)n.focus({preventScroll:true});return}
+  if(a==='bno'){V.restore=null;sfx('tick',false);renderDrawer();const n=$('#bload');if(n)n.focus({preventScroll:true});return}
   if(a==='clear'){
     if(V.clearArm&&Date.now()-V.clearArm<4000){V.clearArm=0;sfx('discard');act(`Cleared the run for ${S.name}`,()=>{Object.assign(S,freshRun())})}
     else{V.clearArm=Date.now();b.textContent='Tap again to clear this run';setTimeout(()=>{V.clearArm=0;const c=$('#clr');if(c)c.textContent='Clear this run'},4000)}
@@ -2395,6 +2464,7 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('change',e=>{
   const t=e.target;if(!t)return;
+  if(t.id==='bfile'){const f=t.files&&t.files[0];t.value='';pickBackup(f);return}
   if(t.id==='skip'){PR().skip=t.checked;sfx('tick',t.checked);save();keepFocus(renderControls);paintMachine();return}
   if(t.id==='isort'){V.isort=SORTS.some(s=>s[0]===t.value)?t.value:'rank';sfx('tick',true);renderItemList();return}
   if(t.id==='esort'){const L=ESORTS[E.tab];if(L&&L.some(x=>x[0]===t.value)){E[E.tab].sort=t.value;E.limit=60;sfx('tick',true);renderEntList()}return}

@@ -44,7 +44,9 @@ python3 tools/export.py sheet.xlsx . --approve items:1234 "curses:Curse Name"
 
 ## Saving
 
-Runs save in your browser's local storage, so they stay on the device and browser you used. Clearing the site's data removes them. If you want to keep a record, the **Copy run as text** button on a character's run page gives you the whole run as text.
+Runs save in your browser's local storage, so they stay on the device and browser you used. A copy added to an iPhone or iPad Home Screen keeps its own storage, separate from Safari. Clearing the site's data, or deleting the Home Screen icon, removes them.
+
+**Back up to a file**, in the menu, saves every character and your settings to one file, and **Restore from a file** loads it back on any device. On an iPhone or iPad, Back up opens the share sheet so you can save the file to Files. Restoring replaces what's on the device, and Undo takes it back. The **Copy run as text** button on a character's run page gives you a readable record of one run.
 
 ## Running it on your computer
 
