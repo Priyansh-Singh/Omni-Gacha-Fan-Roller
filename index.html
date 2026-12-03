@@ -75,6 +75,11 @@ a{color:inherit;text-underline-offset:3px}
 .sa .sbar{display:block;position:fixed;z-index:29;top:0;left:0;right:0;height:var(--sb);background:#e5332a}
 @media (prefers-color-scheme:dark){:root.sa:not([data-theme=light]) .sbar{background:#8c2119}}
 :root.sa[data-theme=dark] .sbar{background:#8c2119}
+/* In the home screen app the page doesn't bounce past its ends, and if it ever does, the area behind it is red, not white */
+html.sa{background:#e5332a;overscroll-behavior-y:none}
+.sa body{overscroll-behavior-y:none;min-height:100vh}
+@media (prefers-color-scheme:dark){html.sa:not([data-theme=light]){background:#8c2119}}
+html.sa[data-theme=dark]{background:#8c2119}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .top{--hb:#8c2119}}
 :root[data-theme=dark] .top{--hb:#8c2119}
 .top .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"t r" "n n";gap:10px 12px;align-items:center;padding-top:14px;padding-bottom:12px}
