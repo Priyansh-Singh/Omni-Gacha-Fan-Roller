@@ -1,0 +1,75 @@
+# Builds the site from the Omni Gacha Developer Sheet and publishes it on GitHub Pages.
+# Runs on every push to main, once a day to pick up changes to the sheet, and on demand
+# from the Actions tab. The entry files are made here and never stored in the repository.
+name: Build and deploy
+
+on:
+  push:
+    branches: ["main"]
+  schedule:
+    - cron: "17 3 * * *"  # 03:17 UTC every day
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+env:
+  SHEET_ID: 1YxfI5xpi_q5IEi0L2-3fW_GzCba1SnpS_nOzWVIBwO4
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@v6
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Install openpyxl
+        run: python -m pip install openpyxl
+
+      - name: Download the developer sheet
+        run: |
+          curl -fsSL --retry 3 -o sheet.xlsx "https://docs.google.com/spreadsheets/d/${SHEET_ID}/export?format=xlsx"
+          if [ "$(head -c 2 sheet.xlsx)" != "PK" ]; then
+            echo "::error::Google didn't send the sheet as an Excel file. Downloads may be turned off for people who view it."
+            exit 1
+          fi
+          ls -l sheet.xlsx
+
+      - name: Build the site
+        run: |
+          mkdir -p site
+          cp index.html LICENSE site/
+          python tools/export.py sheet.xlsx site
+          size=$(stat -c %s site/items.json)
+          sed -i "s/const ITEM_BYTES=[0-9]*;/const ITEM_BYTES=${size};/" site/index.html
+          grep -q "const ITEM_BYTES=${size};" site/index.html
+
+      - name: Set up Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload the site
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

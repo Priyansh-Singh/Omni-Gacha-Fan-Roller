@@ -1,0 +1,7 @@
+# Made by the build, never stored here: the downloaded sheet and the entry files.
+*.xlsx
+site/
+items.json
+curses.json
+quests.json
+challenges.json
