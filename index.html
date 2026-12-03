@@ -54,7 +54,7 @@ try{if(navigator.standalone===true||matchMedia('(display-mode: standalone)').mat
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html.lock{overflow:hidden}
-html{-webkit-tap-highlight-color:transparent}
+html{-webkit-tap-highlight-color:transparent;overflow-x:hidden}
 .coin:active i{transform:scale(.92)}
 .btn:active,.tg button:active,.seg button:active,.rtabs button:active,.tabs button:active,.jump:active,.fchip:active,.mlink:active,.mini:active,.sq:active,.igt:active,.hb:active,.av:active,.tmain:active,.tinfo:active,.sndt:active{opacity:.78}
 body{--mc:#e5332a;--mcd:#a3231c;--mi:#fff;margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "M PLUS Rounded 1c",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
@@ -112,9 +112,11 @@ h1{margin:0;font:400 clamp(24px,7vw,46px)/1.05 "Dela Gothic One",system-ui,sans-
 .p1{font:400 24px "Dela Gothic One",system-ui,sans-serif;fill:#18141b}.p2{font:400 15px "Dela Gothic One",system-ui,sans-serif;fill:#18141b}
 #crank,.cp{transform-box:fill-box;transform-origin:center}
 #cap1{opacity:0}.drop #cap1,.shown #cap1{opacity:1}
-.info{display:grid;gap:2px;align-content:center}
+.info{display:grid;gap:2px;align-content:center;container-type:inline-size}
 .info .sub{margin:0;font-size:14px;font-weight:700;color:var(--mut)}
-.info .big{font:400 clamp(28px,7vw,38px)/1.05 "Dela Gothic One",system-ui,sans-serif;margin:2px 0 4px}
+.info .big{font:400 clamp(28px,7vw,38px)/1.05 "Dela Gothic One",system-ui,sans-serif;margin:2px 0 4px;white-space:nowrap}
+/* a long title shrinks to fit its column */
+.info .big.long{font-size:min(clamp(28px,7vw,38px),14.5cqi)}
 .info .pool{margin:8px 0 0;font-size:13px;color:var(--mut)}
 .rates{display:flex;height:12px;border-radius:99px;overflow:hidden;background:var(--line);margin-top:6px}
 .rates span{background:var(--rc);height:100%}
@@ -1429,7 +1431,7 @@ ${chipsHTML(P)}
       <p class="note">Rolling for ${nm}, leaving out quests already accepted. ${hasCD?`${nm} has Challenge Dailies, which opens daily quests under the official rules.`:'Under the official rules, daily quests open once a character has the Challenge Dailies item, a B-rank Passive.'} Add any tokens a reward gives in the wallet on the run page.</p>`;
   }else{
     const pool=loaded?chalPool():[];
-    info=`<p class="sub">A whole run with a twist</p><div class="big">Challenges</div><p class="pool">${loaded?`${fmt(pool.length)} challenges to roll from`:'Loading…'}</p>`;
+    info=`<p class="sub">A whole run with a twist</p><div class="big long">Challenges</div><p class="pool">${loaded?`${fmt(pool.length)} challenges to roll from`:'Loading…'}</p>`;
     ctl=`${nsChips(P)}<div class="prow one"><button type="button" class="pull" id="rollh" data-act="roll"${!loaded||!pool.length||V.busy?' disabled':''}>Roll a challenge</button></div>
       <p class="note">Rolling for ${nm}. Starting a challenge adds its starting items and curses to this character. Its curses don't pay tokens. Add any tokens its boon grants in the wallet on the run page.</p>`;
   }
