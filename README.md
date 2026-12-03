@@ -65,6 +65,7 @@ Then visit http://localhost:8000.
 ## Files
 
 - `index.html`: the whole app, with its markup, styles and script in one file
+- `apple-touch-icon.png`: the icon iPhones and iPads use when the page is added to the home screen
 - `tools/export.py`: the exporter that turns the developer sheet into the entry files
 - `tools/nsfw_reviewed.json`: fingerprints of the NSFW entries that have been reviewed, with no entry text
 - `.github/workflows/deploy.yml`: the workflow that builds and publishes the site

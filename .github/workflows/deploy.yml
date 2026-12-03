@@ -49,7 +49,7 @@ jobs:
       - name: Build the site
         run: |
           mkdir -p site
-          cp index.html LICENSE site/
+          cp index.html LICENSE apple-touch-icon.png site/
           python tools/export.py sheet.xlsx site
           size=$(stat -c %s site/items.json)
           sed -i "s/const ITEM_BYTES=[0-9]*;/const ITEM_BYTES=${size};/" site/index.html

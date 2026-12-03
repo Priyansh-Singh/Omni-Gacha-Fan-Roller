@@ -23,7 +23,12 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Omni Gacha">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>Omni Gacha Roller</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23e5332a'/%3E%3Cpath d='M2 16a14 14 0 0 1 28 0z' fill='%23fff'/%3E%3Crect x='2' y='14.6' width='28' height='2.8' fill='%23a3231c'/%3E%3C/svg%3E">
 <meta name="description" content="An unofficial fan-made roller for the Omni Gacha. Pull items with tokens, roll curses, quests and challenges, and keep a run for each character.">
@@ -59,7 +64,11 @@ button,select{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 a{color:inherit;text-underline-offset:3px}
 .wrap{max-width:1240px;margin:0 auto;padding-left:max(16px,4vw,env(safe-area-inset-left,0px));padding-right:max(16px,4vw,env(safe-area-inset-right,0px))}
-.top{--hb:#e5332a;--hi:#fff;background:var(--hb);color:var(--hi)}
+.top{--hb:#e5332a;--hi:#fff;background:var(--hb);color:var(--hi);padding-top:env(safe-area-inset-top,0px)}
+/* added to the home screen, the page runs under the status bar: keep that strip red */
+body::before{content:"";position:fixed;z-index:29;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:#e5332a;pointer-events:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) body::before{background:#8c2119}}
+:root[data-theme=dark] body::before{background:#8c2119}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .top{--hb:#8c2119}}
 :root[data-theme=dark] .top{--hb:#8c2119}
 .top .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"t r" "n n";gap:10px 12px;align-items:center;padding-top:14px;padding-bottom:12px}
@@ -84,7 +93,7 @@ h1{margin:0;font:400 clamp(24px,7vw,46px)/1.05 "Dela Gothic One",system-ui,sans-
 .avn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @media (max-width:600px){#hb{display:none}.avn{display:none}.av{padding:3px;border-width:0}.av .mono{width:38px;height:38px}.rb{padding:3px 12px 3px 3px}.rbn{top:-7px;left:25px}}
 .play{display:grid;gap:24px 40px;padding-top:20px;padding-bottom:36px}
-@media (min-width:760px){.play{grid-template-columns:minmax(300px,440px) minmax(0,1fr);align-items:start}.mcol{position:sticky;top:12px}}
+@media (min-width:760px){.play{grid-template-columns:minmax(300px,440px) minmax(0,1fr);align-items:start}.mcol{position:sticky;top:calc(12px + env(safe-area-inset-top,0px))}}
 .rig{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:14px;align-items:center}
 .mach{height:clamp(230px,26vw,330px)}
 .mach svg{display:block;width:100%;height:100%}
@@ -221,7 +230,7 @@ div.mini{cursor:default}
 .rstat div{background:var(--pan);border-radius:14px;padding:10px 12px}
 .rstat dt{font-size:13px;font-weight:700;color:var(--mut)}
 .rstat dd{margin:2px 0 0;font:400 22px/1.15 "Dela Gothic One",system-ui,sans-serif}
-.rtabs{position:sticky;top:0;z-index:5;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-top:18px;padding:10px 0;background:var(--bg);border-bottom:1px solid var(--line)}
+.rtabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-top:18px;padding:10px 0;background:var(--bg);border-bottom:1px solid var(--line)}
 .rtabs::-webkit-scrollbar{display:none}
 .rtabs button{flex:none;appearance:none;border:1.5px solid var(--line);background:var(--bg);border-radius:99px;min-height:42px;padding:0 15px;font-weight:800;font-size:15px;cursor:pointer;white-space:nowrap}
 .rtabs button[aria-selected=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
@@ -271,7 +280,7 @@ details.more summary span{margin-left:auto}
 .btn.sm{min-height:40px;padding:0 14px;font-size:14px}
 /* run page item sections */
 #ilist{display:grid;gap:18px}
-.igrp{display:grid;gap:8px;scroll-margin-top:80px}
+.igrp{display:grid;gap:8px;scroll-margin-top:calc(80px + env(safe-area-inset-top,0px))}
 .igh{margin:0}
 .igt{appearance:none;width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"n c" "s c";column-gap:12px;align-items:center;min-height:50px;padding:6px 2px 8px;border:0;border-bottom:1.5px solid var(--line);background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
 .ign{grid-area:n;display:flex;align-items:center;gap:8px;font-size:18px;font-weight:800;line-height:1.2}
@@ -308,7 +317,7 @@ details.more summary span{margin-left:auto}
   .runpg>*{max-width:none}
   .runpg .rph,.aboutpg>*{max-width:900px}
   .md{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;align-items:start}
-  .mdd{display:block;position:sticky;top:78px;max-height:calc(100vh - 92px);overflow:auto;overscroll-behavior:contain;border-radius:20px}
+  .mdd{display:block;position:sticky;top:calc(78px + env(safe-area-inset-top,0px));max-height:calc(100vh - 92px - env(safe-area-inset-top,0px));overflow:auto;overscroll-behavior:contain;border-radius:20px}
   .mini.picked{border-color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink);background:var(--pan)}
   .md .itool{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
   .md .itool input[type=search]{grid-column:1/-1}
@@ -362,7 +371,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .foot2 .fcred{color:var(--ink);font-size:14px}
 .foot2 .lnk{min-height:0;font-size:inherit;color:inherit}
 .credl{margin:0;padding-left:1.15em;display:grid;gap:6px}
-#credbox{scroll-margin-top:84px}
+#credbox{scroll-margin-top:calc(84px + env(safe-area-inset-top,0px))}
 .tags .nst{background:var(--rf);color:var(--rc);border-color:var(--rf)}
 .nsm{display:inline-block;margin-left:7px;padding:2px 6px 1px;border-radius:99px;background:var(--ink);color:var(--bg);font-size:10.5px;font-weight:800;letter-spacing:.04em;line-height:1.25;vertical-align:2px}
 .fchip.nsc{background:var(--ink);color:var(--bg)}
@@ -393,7 +402,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .scrim{position:fixed;inset:0;z-index:30;background:rgba(10,6,14,.5);opacity:0}
 .scrim.open{opacity:1}
 .drawer{position:fixed;z-index:31;background:var(--bg);color:var(--ink);display:flex;flex-direction:column;box-shadow:0 12px 44px rgba(0,0,0,.28)}
-@media (min-width:760px){.drawer{top:0;right:0;bottom:0;width:min(440px,100vw);border-left:1px solid var(--line);transform:translateX(105%)}}
+@media (min-width:760px){.drawer{top:0;right:0;bottom:0;padding-top:env(safe-area-inset-top,0px);width:min(440px,100vw);border-left:1px solid var(--line);transform:translateX(105%)}}
 @media (max-width:759px){.drawer{left:0;right:0;bottom:0;max-height:90vh;max-height:90svh;border-radius:22px 22px 0 0;transform:translateY(105%)}}
 .drawer.open{transform:none}
 .dh{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 10px 10px 20px;border-bottom:1px solid var(--line)}
