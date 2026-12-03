@@ -239,16 +239,26 @@ div.mini{cursor:default}
 .rpc p{margin:4px 0 0;color:var(--mut);font-size:15px;font-weight:700;overflow-wrap:anywhere}
 .rpc .acts{grid-column:1/-1}
 @media (min-width:700px){.rpc{grid-template-columns:auto minmax(0,1fr) auto}.rpc .acts{grid-column:auto}}
-.rstat{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:8px;margin:16px 0 0}
-.rstat div{background:var(--pan);border-radius:14px;padding:10px 12px}
-.rstat dt{font-size:13px;font-weight:700;color:var(--mut)}
-.rstat dd{margin:2px 0 0;font:400 22px/1.15 "Dela Gothic One",system-ui,sans-serif}
+.rstat{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:14px 0 0}
+.rstat div{background:var(--pan);border-radius:12px;padding:8px 4px 7px;text-align:center;display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:3px}
+.rstat dt{font-size:11px;line-height:1.2;font-weight:700;color:var(--mut)}
+.rstat dd{margin:0;font:400 19px/1.1 "Dela Gothic One",system-ui,sans-serif}
+.rx{margin-top:8px;background:var(--bg);border-radius:14px;padding:2px 12px}
+.rxr{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;padding:7px 0;border-top:1px solid var(--line)}
+.rxr:first-child{border-top:0}
+.rxl{font-size:13px;font-weight:800}
+.rxv{font-size:13px;color:var(--mut);overflow-wrap:anywhere;line-height:1.3}
+.rxv b{color:var(--ink)}
+.rxa{display:flex;gap:6px}
+.rxa .btn.sm{min-height:34px;padding:0 12px;font-size:13px}
+.rxn{margin:0 0 9px;font-size:12px;line-height:1.4}
+.rxc{margin-top:12px}
 .rtabs{position:sticky;top:var(--sb);z-index:5;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-top:18px;padding:10px 0;background:var(--bg);border-bottom:1px solid var(--line)}
 .rtabs::-webkit-scrollbar{display:none}
 .rtabs button{flex:none;appearance:none;border:1.5px solid var(--line);background:var(--bg);border-radius:99px;min-height:42px;padding:0 15px;font-weight:800;font-size:15px;cursor:pointer;white-space:nowrap}
 .rtabs button[aria-selected=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 .rtabs i{font-style:normal;font-weight:700;opacity:.75;margin-left:3px}
-@media (max-width:519px){.rtabs{display:grid;grid-template-columns:repeat(4,auto);overflow:visible}.rtabs button{display:grid;place-items:center;align-content:center;gap:1px;padding:6px 4px;border-radius:14px;min-height:54px;font-size:14px;line-height:1.15}.rtabs i{display:block;margin:0;font-size:13px}}
+@media (max-width:519px){.rtabs{display:grid;grid-auto-flow:column;grid-auto-columns:auto;overflow:visible}.rtabs button{display:grid;place-items:center;align-content:center;gap:1px;padding:6px 4px;border-radius:14px;min-height:54px;font-size:14px;line-height:1.15}.rtabs i{display:block;margin:0;font-size:13px}}
 .rpanel{display:grid;gap:16px;padding-top:16px;align-content:start}
 .rsec{display:grid;gap:10px;align-content:start}
 .rsec h3{margin:0;font-size:18px;font-weight:800;display:flex;align-items:center;gap:8px}
@@ -430,7 +440,9 @@ button.cpick{cursor:pointer}
 .cpick b{display:block;font-size:16px;font-weight:800;line-height:1.25;overflow-wrap:anywhere}
 .cpick small{display:block;font-size:13px;color:var(--mut)}
 .crow .mono{width:46px;height:46px;font-size:16px;background:var(--pc);color:var(--pf);border:0}
-.dset{display:grid;gap:8px}
+.dset{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px}
+.dset>.note,.dset>.nsask{flex-basis:100%}
+.dset .seg button{min-height:38px;padding:0 13px}
 .dset h4{margin:0;font-size:16px;font-weight:800}
 .dsec{display:grid;gap:12px}
 .dsec+.dsec{padding-top:16px;border-top:1px solid var(--line)}
@@ -590,6 +602,28 @@ button.cpick{cursor:pointer}
 @keyframes tin{from{opacity:0;transform:scale(.5)}to{opacity:1;transform:none}}
 @keyframes tglow{0%{background:rgba(255,255,255,.08)}35%{background:color-mix(in srgb,var(--rp) 45%,transparent)}100%{background:rgba(255,255,255,.08)}}
 .flycoin{position:fixed;z-index:45;pointer-events:none;display:grid;place-items:center;border-radius:50%;border:5px solid transparent;background:linear-gradient(var(--ink),var(--ink)) padding-box,var(--cg) border-box;color:var(--bg);font:400 13px/1 "Dela Gothic One",system-ui,sans-serif}
+/* the Run tab, with the item count */
+.tabs .trun{position:relative}
+.tabs .rbn{left:auto;right:-8px;top:-8px}
+/* ten-pull: nine capsules in a grid, the best one across the bottom */
+.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}
+.tbest{display:none}
+.tile.feat{grid-column:1/-1;box-shadow:inset 0 0 0 2px var(--rp),0 0 30px -8px var(--rp)}
+.tile.feat .tmain{min-height:0;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto auto;justify-items:start;align-items:center;text-align:left;column-gap:14px;row-gap:1px;padding:14px 50px 14px 14px}
+.tile.feat .bd{grid-column:1;grid-row:1/span 3;width:60px;height:60px;font-size:18px}
+.tile.feat .tcap{left:18px;top:50%;margin:-26px 0 0}
+.tile.feat .tbest{display:block;grid-column:2;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--rp)}
+.tile.feat b{grid-column:2;font-size:16px}
+.tile.feat .tcat{grid-column:2}
+.tile.feat .tx{left:44px;top:50%}
+@media (min-width:640px){.tiles{grid-template-columns:repeat(5,minmax(0,1fr))}.tile.feat{grid-column:auto}.tile.feat .tmain{grid-template-columns:none;grid-template-rows:none;justify-items:center;text-align:center;min-height:150px;padding:14px 8px 12px;row-gap:6px}.tile.feat .bd{grid-row:auto;width:48px;height:48px;font-size:15px}.tile.feat .tcap{left:50%;top:12px;margin-left:-26px;margin-top:0}.tile.feat .tbest{grid-column:auto;order:3}.tile.feat b,.tile.feat .tcat{grid-column:auto}.tile.feat .tx{left:50%;top:38px}}
+/* curse cards show the token they pay, like the wallet */
+.ctok{position:relative;display:grid;place-items:center}
+.ctok .cn{width:56px;height:56px;font-size:15px;background:linear-gradient(var(--rc),var(--rc)) padding-box,var(--cg) border-box;color:var(--rf)}
+.ctok b{position:absolute;right:-8px;bottom:-4px;min-width:26px;height:22px;padding:0 6px;border-radius:11px;background:var(--rf);color:var(--rc);font-size:12px;line-height:22px;text-align:center;font-weight:800}
+/* entries: the rank chips sit in two rows of five */
+#echips{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+#echips button{flex-direction:column;justify-content:center;gap:3px;padding:6px 2px;min-height:54px;border-radius:14px;font-size:13px}
 </style>
 </head>
 <body data-mode="items">
@@ -600,15 +634,14 @@ button.cpick{cursor:pointer}
       <h1>Omni Gacha</h1>
       <p>An unofficial roller for the Omni Gacha. Insert a token, turn the crank, keep what drops.</p>
     </div>
-    <nav class="tabs" id="tabs" role="tablist" aria-label="Machines">
+    <nav class="tabs" id="tabs" role="tablist" aria-label="Machines and run">
       <button role="tab" id="tab-items" data-act="mode" data-m="items" aria-selected="true">Items</button>
       <button role="tab" id="tab-curses" data-act="mode" data-m="curses" aria-selected="false">Curses</button>
-      <button role="tab" id="tab-quests" data-act="mode" data-m="quests" aria-selected="false">Quests</button>
-      <button role="tab" id="tab-challenges" data-act="mode" data-m="challenges" aria-selected="false">Challenges</button>
+      <button role="tab" id="tab-quests" data-act="mode" data-m="quests" aria-selected="false" hidden>Quests</button>
+      <button role="tab" id="tab-run" class="trun" data-act="view" data-v="run" aria-selected="false">Run<b class="rbn" id="rbn" aria-hidden="true" hidden></b></button>
     </nav>
     <div class="tr">
       <button type="button" class="hb" id="hb" data-act="about"><span class="qm" aria-hidden="true">?</span><span class="hbl">How it works</span><span class="sr-only">How the Omni Gacha works</span></button>
-      <button type="button" class="hb rb" id="rb" data-act="view" data-v="run" aria-label="Your run page"><span class="qm" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M8.3 9V7.4a3.7 3.7 0 0 1 7.4 0V9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M5 9h14l-1.1 10.4a2.2 2.2 0 0 1-2.2 2H8.3a2.2 2.2 0 0 1-2.2-2z" fill="currentColor"/></svg></span><span class="hbl" aria-hidden="true">Run</span><b class="rbn" id="rbn" aria-hidden="true" hidden></b></button>
       <button type="button" class="av" id="av" data-act="dopen" aria-haspopup="dialog" aria-controls="drawer" aria-expanded="false"><span class="mono" id="avm" aria-hidden="true">C1</span><span class="avn" id="avn">Character 1</span><span class="mm" aria-hidden="true"><i></i><i></i><i></i></span><span class="sr-only" id="avs">Menu, playing as Character 1</span></button>
     </div>
   </div>
@@ -737,8 +770,8 @@ button.cpick{cursor:pointer}
         <p>Each curse says who it hits (you, others or the world), what part of life it affects, and how to get rid of it. The rules don't cap how many you take.</p>
       </div></details>
       <details class="more"><summary>Quests and challenges</summary><div class="in">
-        <p>Daily quests open up once a character has the Challenge Dailies item. Their rewards are usually items, money or resources, and only rarely tokens.</p>
-        <p>Challenges are whole runs with a twist: a boon, a complication, set starting items and curses, and a goal. Curses that come with a challenge don't pay any tokens.</p>
+        <p>Daily quests open up once a character has the Challenge Dailies item. Their rewards are usually items, money or resources, and only rarely tokens. The Quests tab appears when a character has the item, or when you turn daily quests on from their run page.</p>
+        <p>Challenges are whole runs with a twist: a boon, a complication, set starting items and curses, and a goal. Curses that come with a challenge don't pay any tokens. Roll one from the run page.</p>
       </div></details>
       <details class="more"><summary>Living with your items</summary><div class="in">
         <ul>
@@ -755,7 +788,7 @@ button.cpick{cursor:pointer}
       </div></details>
       <details class="more"><summary>Using this roller</summary><div class="in">
         <p>The round button in the top corner opens the menu. It holds your characters, and each one keeps their own token wallet, items, curses, quests and challenge, so switching never mixes runs.</p>
-        <p>The bag button opens the run page. It lists everything the character has kept, with copies of the same item grouped together, along with their active and resolved curses, the quests they're on or have finished, and the wallet.</p>
+        <p>The Run tab opens the run page. It lists everything the character has kept, with copies of the same item grouped together, along with their active and resolved curses, the quests they're on or have finished, and the wallet. You roll a challenge and turn daily quests on or off there too.</p>
         <p>Keep or discard each pull on its reveal screen. On a ten-pull, tap the capsules you don't want. A discarded pull still spends its token, and you can keep it after all from the bottom of the Items tab.</p>
         <p>Taking a curse pays its tokens into the wallet. Pulls spend wallet tokens first and roll free once the wallet is empty. Your runs save as you go, and the note beside the run's name says where they're kept. Undo takes back a mistake, and Copy gives you the whole run as text. Back up, in the menu, saves every character to a file, and Restore loads one back, so you can move your runs to another device or keep them safe before reinstalling.</p>
         <p>The menu also opens All entries, where you can browse and filter every item, curse, quest and challenge on the sheet and add one by hand. Its settings turn sound effects and animations down or off, and show or hide NSFW entries. The speaker on the reveal screen mutes sound in one tap.</p>
@@ -839,7 +872,7 @@ const INTS=['Minor','Moderate','Major'];
 const TARGETS=['You','World','Others'];
 const GENDERS=['Female','Male','Nonbinary','Other','N/A'];
 const PHYS=new Set(['Arsenal','Consumable','Farmable','Novelty','Vehicle','Wearable']);
-const MODES={items:'',curses:'CURSES',quests:'QUESTS',challenges:'CHALLENGES'};
+const MODES={items:'',curses:'CURSES',quests:'QUESTS'};
 const STARTS=[
   ['Isekai by a god, eldritch being or wizard',[0,0,2,1,0,0,0,0],'Starts with 1× 4★ and 2× 3★.'],
   ['Isekai some other way, like a truck or bad luck',[3,0,2,0,0,0,0,0],'Starts with 2× 3★ and 3× 1★.'],
@@ -851,7 +884,7 @@ const STARTS=[
   ['A side character gets the gacha',[0,0,3,0,0,0,0,0],'Starts with 3× 3★.'],
   ['One of your built characters moves to a new world',[0,0,0,0,0,0,0,0],'No starting tokens. They keep the build they already have, and curses can still pay tokens.'],
   ['A familiar did it',[0,0,0,0,0,0,0,0],'No tokens. Instead, roll one Familiar of any rank up to SSS.'],
-  ['Start with a challenge instead',[0,0,0,0,0,0,0,0],'No tokens. After you create the character, you go to the challenge machine to roll one.']
+  ['Start with a challenge instead',[0,0,0,0,0,0,0,0],'No tokens. After you create the character, roll one from their run page.']
 ];
 const CHALLENGE_START=10;
 const RM=matchMedia('(prefers-reduced-motion: reduce)');
@@ -869,7 +902,7 @@ let keyN=0;
 const newKey=()=>Date.now().toString(36)+'-'+(keyN++).toString(36)+'-'+Math.floor(Math.random()*1e6).toString(36);
 const newCid=()=>'c'+Date.now().toString(36)+(keyN++).toString(36)+Math.floor(Math.random()*46656).toString(36);
 const GONE_MAX=400;
-const freshRun=()=>({wallet:[0,0,0,0,0,0,0,0],items:[],curses:[],quests:[],chal:null,pulls:0,gone:[]});
+const freshRun=()=>({wallet:[0,0,0,0,0,0,0,0],items:[],curses:[],quests:[],chal:null,pulls:0,gone:[],dq:null});
 function normChar(c){
   const o=Object.assign({id:'',name:'Character 1',world:'',notes:'',color:0,created:Date.now(),updated:0},freshRun(),c&&typeof c==='object'?c:{});
   o.id=String(o.id||'').replace(/[^A-Za-z0-9_-]/g,'').slice(0,40)||newCid();
@@ -881,6 +914,7 @@ function normChar(c){
   if(!Array.isArray(o.wallet)||o.wallet.length!==8)o.wallet=[0,0,0,0,0,0,0,0];
   o.wallet=o.wallet.map(n=>Math.max(0,n|0));o.pulls=Math.max(0,o.pulls|0);
   if(!o.chal||typeof o.chal!=='object'||!o.chal.name)o.chal=null;
+  o.dq=o.dq===true?true:o.dq===false?false:null;
   return o;
 }
 function normPrefs(p){
@@ -925,7 +959,7 @@ function isFresh(d){
 let DB=loadLocal(),S=DB.chars[DB.meta.active];
 const PR=()=>DB.meta.prefs;
 function setActive(id){if(DB.chars[id])DB.meta.active=id;S=DB.chars[DB.meta.active]}
-const noRes=()=>({items:null,curses:null,quests:null,challenges:null});
+const noRes=()=>({items:null,curses:null,quests:null,chal:null});
 let localOK=true,cloud=null,base='',cloudState='off',cloudBusy=false,cloudT=0,cloudTries=0;
 const dirty=new Set();
 const V={r:noRes(),open:new Set(),fopen:false,undo:null,clearArm:0,busy:false,cf:null,delArm:null,fresh:new Set(),pop:null,bump:null,pour:false,avPop:false,stage:null,stageRun:false,
@@ -1194,6 +1228,9 @@ const nsOK=x=>{const m=PR().nsfw;return m==='only'?!!x.nsfw:m==='on'||!x.nsfw};
 const vis=a=>a.filter(nsOK),nAll=a=>vis(a).length;
 const nsM=x=>x&&x.nsfw?'<span class="nsm">NSFW</span>':'';
 const nsT=x=>x&&x.nsfw?'<span class="nst">NSFW</span>':'';
+/* Daily quests open with the Challenge Dailies passive; the player can also switch them on or off per character */
+const hasCD=c=>c.items.some(e=>{const it=lookup(e);return it?it.lc==='challenge dailies':String(e.name).toLowerCase()==='challenge dailies'});
+const dqOn=c=>c.dq===true||(c.dq!==false&&hasCD(c));
 function setNsfw(v,focusSel){
   const P=PR();if(!NS_NOTE[v])return;
   P.nsfw=v;save();sfx('tick',v!=='off');
@@ -1245,7 +1282,7 @@ function paintMachine(){
   if(pour){clearTimeout(paintMachine.t);paintMachine.t=setTimeout(()=>g.classList.remove('pour'),1200)}
   const p=$('#plq');
   if(m==='items'){p.textContent=TIERS[PR().tier].k;p.setAttribute('class','p1');p.removeAttribute('textLength');p.removeAttribute('lengthAdjust')}
-  else{p.textContent=MODES[m];p.setAttribute('class','p2');p.setAttribute('textLength',m==='challenges'?'116':String(MODES[m].length*14));p.setAttribute('lengthAdjust','spacingAndGlyphs')}
+  else{p.textContent=MODES[m];p.setAttribute('class','p2');p.setAttribute('textLength',String(MODES[m].length*14));p.setAttribute('lengthAdjust','spacingAndGlyphs')}
   $('#machT').textContent=`Capsule machine for ${m}`;
 }
 function flyCoin(){
@@ -1318,8 +1355,10 @@ function openStage(sp){
   }else{
     sp.dis=new Set();
     const best=sp.list.reduce((m,x)=>Math.max(m,x.it.rank),0);
+    const fi=sp.list.reduce((m,x,i)=>{const y=sp.list[m].it;return x.it.rank>y.rank||(x.it.rank===y.rank&&x.it.tot>y.tot)?i:m},0);
+    const order=sp.list.map((x,i)=>i).filter(i=>i!==fi).concat([fi]);
     if(mode==='full'&&best>=5)html+=`<div class="orb rays-only" aria-hidden="true"><div class="rays"></div></div>`;
-    html+=`<div class="stage-in" id="stageIn"><p class="stage-t">${sp.title}</p><p class="stage-h">Tap a capsule to discard it.</p><div class="tiles">${sp.list.map((x,i)=>`<div class="tile r${x.it.rank}${x.it.rank===best?' top':''}" id="tw${i}" style="--d:${(i*.14).toFixed(2)}s"><button type="button" class="tmain" id="tl${i}" data-act="tdis" data-k="${esc(x.k)}" aria-pressed="false" aria-label="Discard ${esc(x.it.name)}, rank ${RANKS[x.it.rank]}"><span class="tcap" aria-hidden="true"><i class="tt"></i><i class="tb"></i></span><span class="bd">${RANKS[x.it.rank]}</span><b>${esc(x.it.name)}</b><small class="tcat">${esc(x.it.category)}${x.it.nsfw?', NSFW':''}</small><span class="tx" aria-hidden="true">Discard</span></button><button type="button" class="tinfo" id="ti${i}" data-act="tinfo" data-i="${i}" aria-label="Details for ${esc(x.it.name)}">i</button></div>`).join('')}</div><div class="acts"><button type="button" class="btn" id="skeep" data-act="skeep">${keepLabel(sp)}</button><button type="button" class="btn sec" id="sdisall" data-act="sdisall">Discard all</button></div></div>`;
+    html+=`<div class="stage-in" id="stageIn"><p class="stage-t">${sp.title}</p><p class="stage-h">Tap a capsule to discard it.</p><div class="tiles">${order.map((i,pos)=>{const x=sp.list[i],feat=i===fi;return `<div class="tile r${x.it.rank}${x.it.rank===best?' top':''}${feat?' feat':''}" id="tw${i}" style="--d:${(pos*.14).toFixed(2)}s"><button type="button" class="tmain" id="tl${i}" data-act="tdis" data-k="${esc(x.k)}" aria-pressed="false" aria-label="Discard ${esc(x.it.name)}, rank ${RANKS[x.it.rank]}${feat?', your best pull':''}"><span class="tcap" aria-hidden="true"><i class="tt"></i><i class="tb"></i></span><span class="bd">${RANKS[x.it.rank]}</span>${feat?'<span class="tbest">Best pull</span>':''}<b>${esc(x.it.name)}</b><small class="tcat">${esc(x.it.category)}${x.it.nsfw?', NSFW':''}</small><span class="tx" aria-hidden="true">Discard</span></button><button type="button" class="tinfo" id="ti${i}" data-act="tinfo" data-i="${i}" aria-label="Details for ${esc(x.it.name)}">i</button></div>`}).join('')}</div><div class="acts"><button type="button" class="btn" id="skeep" data-act="skeep">${keepLabel(sp)}</button><button type="button" class="btn sec" id="sdisall" data-act="sdisall">Discard all</button></div></div>`;
   }
   st.innerHTML=html;
   st.hidden=false;document.documentElement.classList.add('lock');
@@ -1365,7 +1404,7 @@ function closeStage(res){
   V.busy=false;
   if(sp.after)sp.after(sp,res);
   renderControls();V.pop=null;
-  const f=$('#pull1')||$('#rollc')||$('#rollq')||$('#rollh');if(f&&!sp.keepFocus)f.focus({preventScroll:true});
+  const f=$('#pull1')||$('#rollc')||$('#rollq');if(f&&!sp.keepFocus)f.focus({preventScroll:true});
 }
 
 /* ---------- controls beside the machine ---------- */
@@ -1424,16 +1463,10 @@ ${chipsHTML(P)}
       <p class="note">${pool.length||!loaded?`Rolling for ${nm}, leaving out curses already taken.`:'Nothing left to roll with these settings.'} Rewards follow the Info Page, from 1× 2★ for a Minor Inconvenience up to 2× 5★ for a Major Existential Erasure.</p>`;
   }else if(m==='quests'){
     const pool=loaded?questPool():[],cnt=rankCounts(pool),rs=RANKS.map((r,i)=>i);
-    const hasCD=S.items.some(e=>{const it=lookup(e);return it&&it.lc==='challenge dailies'});
     info=`<p class="sub">Finish one for its reward</p><div class="big">Quests</div><div class="legend">${rs.filter(r=>cnt[r]).map(r=>`<span class="r${r}"><i></i>${RANKS[r]} ${cnt[r]}</span>`).join('')}</div><p class="pool">${loaded?`${fmt(pool.length)}${pool.length<nAll(QUESTS)?` of ${fmt(nAll(QUESTS))}`:''} quests to roll from`:'Loading…'}</p>`;
     ctl=`<div class="fg plain"><div><h4>Quest rank</h4>${tg('xqr',rs,v=>!P.xqr.includes(v),v=>RANKS[v])}</div></div>
       ${nsChips(P)}<div class="prow one"><button type="button" class="pull" id="rollq" data-act="roll"${!loaded||!pool.length||V.busy?' disabled':''}>Roll a quest</button></div>
-      <p class="note">Rolling for ${nm}, leaving out quests already accepted. ${hasCD?`${nm} has Challenge Dailies, which opens daily quests under the official rules.`:'Under the official rules, daily quests open once a character has the Challenge Dailies item, a B-rank Passive.'} Add any tokens a reward gives in the wallet on the run page.</p>`;
-  }else{
-    const pool=loaded?chalPool():[];
-    info=`<p class="sub">A whole run with a twist</p><div class="big long">Challenges</div><p class="pool">${loaded?`${fmt(pool.length)} challenges to roll from`:'Loading…'}</p>`;
-    ctl=`${nsChips(P)}<div class="prow one"><button type="button" class="pull" id="rollh" data-act="roll"${!loaded||!pool.length||V.busy?' disabled':''}>Roll a challenge</button></div>
-      <p class="note">Rolling for ${nm}. Starting a challenge adds its starting items and curses to this character. Its curses don't pay tokens. Add any tokens its boon grants in the wallet on the run page.</p>`;
+      <p class="note">Rolling for ${nm}, leaving out quests already accepted. ${hasCD(S)?`${nm} has Challenge Dailies, so daily quests are open.`:`Daily quests are switched on for ${nm}. Under the official rules they open with Challenge Dailies, a B-rank Passive.`} Add any tokens a reward gives in the wallet on the run page.</p>`;
   }
   $('#info').innerHTML=info;$('#ctl').innerHTML=ctl;
   if(aid){const b=document.getElementById(aid);if(b&&b!==a)b.focus({preventScroll:true})}
@@ -1476,7 +1509,7 @@ const nfRow=(name,why)=>`<div class="mini nf"><span class="bd">?</span><span><b>
 const tierOf=c=>TIERS[c.ti]||TIERS[0];
 function curseCard(c,acts){
   const T=tierOf(c);
-  return `<article class="card f${c.fi}"><div class="ch"><div class="rk sm">${c.n}×${T.k}</div><div><h3>${esc(c.name)}</h3><div class="tags"><span>${esc(c.level)}</span><span>${esc(c.target)}</span><span>${esc(c.affects)}</span>${nsT(c)}</div><div class="sev">${pips(c.fi)}<span>Severity ${c.fi+1} of 5</span></div></div></div>
+  return `<article class="card f${c.fi}"><div class="ch"><div class="ctok" aria-label="Pays ${c.n} ${T.k} token${c.n>1?'s':''}"><span class="cn" style="--cg:${TCG[c.ti]};--cf:${TCF[c.ti]}${T.k.length>2?';font-size:12px':''}">${T.k}</span>${c.n>1?`<b>×${c.n}</b>`:''}</div><div><h3>${esc(c.name)}</h3><div class="tags"><span>${esc(c.target)}</span><span>${esc(c.affects)}</span>${nsT(c)}</div><div class="sev">${pips(c.fi)}<span><span class="sr-only">Severity ${c.fi+1} of 5: </span>${esc(c.level)}</span></div></div></div>
   <div class="cb"><p class="desc">${esc(c.desc)}</p><dl class="facts"><div><dt>Resolve</dt><dd>${esc(c.resolution)}</dd></div><div><dt>Reward</dt>${factDD(`${c.n}× ${T.k} token${c.n>1?'s':''}`,`${aan(T.k)==='an'?'An':'A'} ${T.k} token pulls ranks ${RANKS[T.lo]} to ${RANKS[T.hi]}.`)}</div></dl>${acts||''}</div></article>`;
 }
 function questCard(q,acts){
@@ -1524,17 +1557,11 @@ function resQuest(r){
   if(r.gone&&!S.quests.some(x=>x.name===q.name))return `<p class="lab">You discarded this roll</p><div class="isgone">${questCard(q,`<div class="acts"><button type="button" class="btn" id="again" data-act="roll">Roll again</button>${acceptBtn(q,'accept',1)}</div>`)}</div>`;
   return `<p class="lab">Your roll</p>${questCard(q,`<div class="acts">${acceptBtn(q)}<button type="button" class="btn sec" id="again" data-act="roll">Roll again</button></div>`)}`;
 }
-function resChal(r){
-  let c=r&&CHALL.find(x=>x.name===r.name);
-  if(!c){c=CHALL.find(x=>!x.nsfw);if(!c)return '';return `<p class="lab">Example challenge. Roll to get one.</p>${chalCard(c,'','xe')}`}
-  if(r.gone&&!(S.chal&&S.chal.name===c.name))return `<p class="lab">You discarded this roll</p><div class="isgone">${chalCard(c,`<div class="acts"><button type="button" class="btn" id="again" data-act="roll">Roll again</button>${startBtn(c,'start',1)}</div>`,'xi')}</div>`;
-  return `<p class="lab">Your roll</p>${chalCard(c,`<div class="acts">${startBtn(c)}<button type="button" class="btn sec" id="again" data-act="roll">Roll again</button></div>`,'xi')}`;
-}
 function renderResult(reveal){
   const el=$('#result'),m=PR().mode;let h;
   if(loadErr)h=`<p class="empty">The sheet's data didn't load. Reload the page to try again.</p>`;
   else if(!loaded)h=`<p class="lab">Loading the item list</p><div class="bar"><span style="width:${Math.min(100,lb/ITEM_BYTES*100).toFixed(1)}%"></span></div><p class="note" id="lp">${(lb/1048576).toFixed(1)} of ${(ITEM_BYTES/1048576).toFixed(1)} MB</p>`;
-  else h=m==='items'?resItems(V.r.items):m==='curses'?resCurse(V.r.curses):m==='quests'?resQuest(V.r.quests):resChal(V.r.challenges);
+  else h=m==='items'?resItems(V.r.items):m==='curses'?resCurse(V.r.curses):resQuest(V.r.quests);
   el.innerHTML=h;
   if(reveal){
     el.classList.remove('reveal');void el.offsetWidth;el.classList.add('reveal');
@@ -1574,9 +1601,10 @@ const IGPAGE=24;
 const MIXED=new Set(['gear','supp','self']);
 function renderRun(){renderSummary();renderRunPage();renderRunBtn()}
 function renderRunBtn(){
-  const b=$('#rb'),n=$('#rbn');if(!b)return;
+  const b=$('#tab-run'),n=$('#rbn');if(!b)return;
   if(n){n.textContent=S.items.length?fmt(S.items.length):'';n.hidden=!S.items.length}
-  b.setAttribute('aria-label',`${S.name}'s run page, ${plural(S.items.length,'item')}`);
+  b.setAttribute('aria-label',`${S.name}'s run, ${plural(S.items.length,'item')}`);
+  const tq=$('#tab-quests');if(tq)tq.hidden=!dqOn(S);
 }
 function renderSummary(){
   const el=$('#rsum');if(!el)return;
@@ -1587,23 +1615,30 @@ function renderSummary(){
   <p class="chips">${chips.map(s=>`<span>${esc(s)}</span>`).join('')}</p>
   ${latest.length?`<p class="lab">Latest</p><div class="latest">${latest.map(e=>{const it=lookup(e);return `<button type="button" class="mini${it?' r'+it.rank:' nf'}" id="lt-${esc(e.k)}" data-act="goitem" data-k="${esc(e.k)}"><span class="bd">${it?RANKS[it.rank]:'?'}</span><span><b>${esc(e.name)}${nsM(it)}</b><small>${esc(srcText(e))}</small></span><span class="chev">Open</span></button>`}).join('')}</div>`
     :S.items.length?'':`<p class="empty">Nothing yet. Everything ${nm} pulls, takes or accepts goes on the run page.</p>`}
-  <div class="acts"><button type="button" class="btn" id="openrun" data-act="view" data-v="run">Open the run page</button></div>`;
+  <div class="acts"><button type="button" class="btn sec" id="openrun" data-act="view" data-v="run">Open the run page</button></div>`;
 }
 const RTABS=[['items','Items'],['curses','Curses'],['quests','Quests'],['wallet','Wallet']];
 function renderRunPage(){
   const el=$('#runpg');if(!el||V.view!=='run')return;
-  const st=runStats(),[bg,fg]=CHC[S.color],nm=esc(S.name);
+  const st=runStats(),[bg,fg]=CHC[S.color],nm=esc(S.name),dq=dqOn(S);
+  const tabs=RTABS.filter(([k])=>k!=='quests'||dq||S.quests.length);
+  if(!tabs.some(([k])=>k===V.rtab))V.rtab='items';
   const cnt={items:S.items.length,curses:st.ac,quests:st.qg,wallet:st.tok};
-  const tiles=[['Items',fmt(S.items.length)],['Best rank',st.best>=0?RANKS[st.best]:'None'],['Tokens held',fmt(st.tok)],['Tokens pulled',fmt(S.pulls)],['Ability slots',fmt(st.slots)]];
+  const tiles=[['Items',fmt(S.items.length)],['Best rank',st.best>=0?RANKS[st.best]:'–'],['Tokens held',fmt(st.tok)],['Pulled',fmt(S.pulls)],['Ability slots',fmt(st.slots)]];
+  const chal=S.chal&&CHALL.find(x=>x.name===S.chal.name),cpool=loaded?chalPool().length:0,pick=!S.chal&&V.r.chal&&loaded&&CHALL.find(x=>x.name===V.r.chal);
+  const extras=`<div class="rx">
+    <div class="rxr"><span class="rxl">Challenge</span><span class="rxv">${S.chal?`<b>${esc(S.chal.name)}</b>`:'None'}</span><span class="rxa">${S.chal?`${chal?`<button type="button" class="btn sec sm" id="chalshow" data-act="chalshow" aria-expanded="${!!V.chalOpen}">${V.chalOpen?'Hide':'Show'}</button>`:''}<button type="button" class="btn sec sm" id="endchal" data-act="endchal">End</button>`:`<button type="button" class="btn sec sm" id="rollchal" data-act="rollchal"${!loaded||!cpool||V.busy?' disabled':''}>${pick?'Roll again':'Roll one'}</button>`}</span></div>
+    <div class="rxr"><span class="rxl">Daily quests</span><span class="rxv">${dq?(hasCD(S)&&S.dq!==true?'On, from Challenge Dailies':'On'):'Off'}</span><span class="rxa"><button type="button" class="btn sec sm" id="dqt" data-act="dq" aria-pressed="${dq}">${dq?'Turn off':'Turn on'}</button></span></div>
+    ${dq?'':`<p class="note rxn">Under the official rules, daily quests open once ${nm} has Challenge Dailies, a B-rank Passive.</p>`}
+  </div>${S.chal&&chal&&V.chalOpen?`<div class="rxc">${chalCard(chal,'','xs')}</div>`:''}${pick?`<div class="rxc" id="chalpick"><p class="lab">Your challenge roll</p>${chalCard(pick,`<div class="acts">${startBtn(pick,'cpstart')}<button type="button" class="btn sec" id="cpdisc" data-act="chaldisc">Discard</button></div>`,'xs')}</div>`:''}`;
   const panel=!loaded&&V.rtab!=='wallet'?`<p class="note">Loading the lists…</p>`:V.rtab==='items'?itemsPanel():V.rtab==='curses'?cursesPanel():V.rtab==='quests'?questsPanel():walletPanel();
   el.innerHTML=`<div class="rph">
-    <button type="button" class="lnk back" id="rback" data-act="view" data-v="machines"><span aria-hidden="true">← </span>Back to the machines</button>
     <div class="pban"><div class="shelf" aria-hidden="true">${loaded?runShelf():''}</div>
-    <div class="rpc" style="--pc:${bg};--pf:${fg}"><span class="mono" aria-hidden="true">${esc(initials(S.name))}</span><div class="rpn"><h2 id="runH" tabindex="-1">${nm}'s run</h2><p>${S.world?esc(S.world):'No world set'}${S.chal?`. Challenge: ${esc(S.chal.name)}`:''}</p></div>
+    <div class="rpc" style="--pc:${bg};--pf:${fg}"><span class="mono" aria-hidden="true">${esc(initials(S.name))}</span><div class="rpn"><h2 id="runH" tabindex="-1">${nm}'s run</h2><p>${S.world?esc(S.world):'No world set'}</p></div>
     <div class="acts"><button type="button" class="btn sec" id="redit" data-act="cedit" data-id="${esc(S.id)}">Edit</button><button type="button" class="btn sec" id="rswitch" data-act="dopen">Switch</button></div></div>
-    <dl class="rstat">${tiles.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl></div>
+    <dl class="rstat">${tiles.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>${extras}</div>
   </div>
-  <div class="rtabs" role="tablist" aria-label="Parts of the run">${RTABS.map(([k,l],i)=>`<button type="button" role="tab" id="rt-${k}" data-act="rtab" data-v="${k}" data-i="${i}" aria-selected="${V.rtab===k}" aria-controls="rpanel">${l}${cnt[k]?` <i>${fmt(cnt[k])}</i>`:''}</button>`).join('')}</div>
+  <div class="rtabs" role="tablist" aria-label="Parts of the run">${tabs.map(([k,l],i)=>`<button type="button" role="tab" id="rt-${k}" data-act="rtab" data-v="${k}" data-i="${i}" aria-selected="${V.rtab===k}" aria-controls="rpanel">${l}${cnt[k]?` <i>${fmt(cnt[k])}</i>`:''}</button>`).join('')}</div>
   <div class="rpanel" id="rpanel" role="tabpanel" aria-labelledby="rt-${V.rtab}">${panel}</div>`;
   if(loaded&&V.rtab==='items'){renderItemList();const q=$('#q');if(q&&V.qv){q.value=V.qv;renderSearch()}}
   else renderRunDetail();
@@ -1631,7 +1666,7 @@ function filteredGroups(all){
   const q=V.iq.trim().toLowerCase(),rk=V.irank,R=g=>g.it?g.it.rank:-1;
   const gs=(all||itemGroups()).filter(g=>(!q||g.name.toLowerCase().includes(q)||(g.it&&g.it.series.toLowerCase().includes(q)))&&(!rk.length||(g.it&&rk.includes(g.it.rank))));
   const s=V.isort;
-  gs.sort(s==='new'?(a,b)=>b.last-a.last:s==='old'?(a,b)=>a.first-b.first:s==='name'?(a,b)=>a.name.localeCompare(b.name):s==='count'?(a,b)=>b.list.length-a.list.length||R(b)-R(a):(a,b)=>R(b)-R(a)||b.last-a.last);
+  gs.sort(s==='new'?(a,b)=>b.last-a.last:s==='old'?(a,b)=>a.first-b.first:s==='name'?byName:s==='count'?(a,b)=>b.list.length-a.list.length||R(b)-R(a):(a,b)=>R(b)-R(a)||b.last-a.last);
   return gs;
 }
 const addHandHTML=()=>`<details class="more" id="addbox"${V.hopen?' open':''}><summary>Add an item by hand</summary><div class="in"><p class="note">For items a story event hands you. Adding one doesn't spend a token.</p><input id="q" type="search" placeholder="Search ${fmt(ITEMS.length||6655)} items" autocomplete="off" aria-label="Search items by name"><div id="qres" class="list"></div></div></details>`;
@@ -1648,12 +1683,13 @@ function itemsPanel(){
   if(!S.items.length)return `<p class="empty">${S.gone.length?'Every item in this run has been discarded.':'No items yet. Pull from the item machine and they land here.'}</p><div class="acts"><button type="button" class="btn" id="goitems" data-act="mode" data-m="items">Go to the item machine</button></div>${addHandHTML()}${goneHTML()}`;
   const st=runStats();
   V.irank=V.irank.filter(r=>st.rc[r]);
-  return `<div class="md"><div class="mdl"><div class="itool">
+  const few=itemGroups().length<=12&&!V.iq&&!V.irank.length,hid=few?' hidden':'';
+  return `<div class="md"><div class="mdl"><div class="itool"${hid}>
     <input type="search" id="iq" placeholder="Find by name or series" autocomplete="off" aria-label="Find an item by name or series" value="${esc(V.iq)}">
     <label class="sel sortl"><span aria-hidden="true">Sort by</span><select id="isort" aria-label="Sort by">${SORTS.map(([v,l])=>`<option value="${v}"${V.isort===v?' selected':''}>${l}</option>`).join('')}</select></label>
   </div>
-  <div class="tg rkf" role="group" aria-label="Only show these ranks">${st.rc.map((n,r)=>n?`<button type="button" id="irk${r}" data-act="irk" data-v="${r}" aria-pressed="${V.irank.includes(r)}"><i class="pill r${r}">${RANKS[r]}</i>${fmt(n)}</button>`:'').reverse().join('')}</div>
-  <div class="jumps" id="ijump" role="group" aria-label="Jump to a section"></div>
+  <div class="tg rkf" role="group" aria-label="Only show these ranks"${hid}>${st.rc.map((n,r)=>n?`<button type="button" id="irk${r}" data-act="irk" data-v="${r}" aria-pressed="${V.irank.includes(r)}"><i class="pill r${r}">${RANKS[r]}</i>${fmt(n)}</button>`:'').reverse().join('')}</div>
+  <div class="jumps" id="ijump" role="group" aria-label="Jump to a section"${hid}></div>
   <p class="icount" id="icount"></p>
   <div id="ilist"></div>
   ${addHandHTML()}${goneHTML()}</div><aside class="mdd" id="rdet" aria-label="Selected item"></aside></div>`;
@@ -1758,7 +1794,6 @@ function walletPanel(){
   const st=runStats();
   const wal=`<div class="wal">${TIERS.map((t,i)=>`<div class="wc"><span class="cn" style="--cg:${TCG[i]};--cf:${TCF[i]}${t.k.length>2?';font-size:11px':''}">${t.k}</span>${S.wallet[i]?`<b${V.pop===i?' class="pop"':''}>${S.wallet[i]}</b>`:''}<div class="pm"><button type="button" class="sq" id="wm${i}" data-act="wal" data-i="${i}" data-d="-1" aria-label="Remove a ${t.k} token"${S.wallet[i]?'':' disabled'}>−</button><button type="button" class="sq" id="wp${i}" data-act="wal" data-i="${i}" data-d="1" aria-label="Add a ${t.k} token">+</button></div></div>`).join('')}</div>`;
   return `<section class="rsec"><h3>Token wallet</h3>${wal}<p class="note">Pulls spend these first. Add tokens here when a quest reward or a story event gives you some.</p></section>
-  ${S.chal?`<div class="chal"><span>Current challenge: </span><b>${esc(S.chal.name)}</b><button type="button" class="lnk" id="endchal" data-act="endchal">End it</button></div>`:''}
   <section class="rsec"><h3>Numbers</h3><dl class="facts">
     <div><dt>Pulled</dt><dd>${plural(S.pulls,'token')}<small>Token-growth items grow with this. Discarded pulls count too.</small></dd></div>
     <div><dt>Ability slots</dt><dd>${fmt(st.slots)}<small>One to start, plus one for every 5 Abilities (${fmt(st.abil)} so far).</small></dd></div>
@@ -1793,11 +1828,13 @@ const ESORTS={
   quests:[['name','Name, A to Z'],['rank','Highest rank first'],['rankup','Lowest rank first']],
   challenges:[['name','Name, A to Z'],['items','Most starting items'],['id','Sheet order']]
 };
+const sortKey=s=>{const t=String(s).replace(/^[^\p{L}\p{N}]+/u,'');return t||String(s)};
+const byName=(a,b)=>COLL.compare(a.sk||(a.sk=sortKey(a.name)),b.sk||(b.sk=sortKey(b.name)));
 const COLL=(()=>{try{return new Intl.Collator(undefined,{sensitivity:'base',numeric:true})}catch(e){return {compare:(a,b)=>a<b?-1:a>b?1:0}}})();
 const ESORTED={};
 function itemsBy(k){
   if(ESORTED[k]&&ESORTED[k].n===ITEMS.length)return ESORTED[k].a;
-  const nm=(a,b)=>COLL.compare(a.name,b.name),a=ITEMS.slice();
+  const nm=byName,a=ITEMS.slice();
   a.sort(k==='rank'?(x,y)=>y.rank-x.rank||y.tot-x.tot||nm(x,y):k==='rankup'?(x,y)=>x.rank-y.rank||x.tot-y.tot||nm(x,y):k==='total'?(x,y)=>y.tot-x.tot||nm(x,y):k==='id'?(x,y)=>x.id-y.id:nm);
   ESORTED[k]={n:ITEMS.length,a};return a;
 }
@@ -1816,7 +1853,7 @@ function entItems(){
 function entCurses(){
   const F=E.curses,q=F.q.trim().toLowerCase(),ii=c=>INTS.indexOf(c.int);
   const list=CURSES.filter(c=>nsOK(c)&&(!q||c.name.toLowerCase().includes(q)||String(c.desc).toLowerCase().includes(q)||String(c.affects).toLowerCase().includes(q))&&(!F.fam.length||F.fam.includes(c.fam))&&(!F.int.length||F.int.includes(c.int))&&(!F.tgt.length||F.tgt.includes(c.target)));
-  list.sort(F.sort==='mild'?(a,b)=>a.fi-b.fi||ii(a)-ii(b)||COLL.compare(a.name,b.name):F.sort==='harsh'?(a,b)=>b.fi-a.fi||ii(b)-ii(a)||COLL.compare(a.name,b.name):(a,b)=>COLL.compare(a.name,b.name));
+  list.sort(F.sort==='mild'?(a,b)=>a.fi-b.fi||ii(a)-ii(b)||byName(a,b):F.sort==='harsh'?(a,b)=>b.fi-a.fi||ii(b)-ii(a)||byName(a,b):(a,b)=>byName(a,b));
   return {list,on:!!(q||F.fam.length||F.int.length||F.tgt.length)};
 }
 function entQuests(){
@@ -1824,14 +1861,14 @@ function entQuests(){
   const base=QUESTS.filter(x=>nsOK(x)&&(!q||x.name.toLowerCase().includes(q)||String(x.fandom).toLowerCase().includes(q)||String(x.desc).toLowerCase().includes(q)));
   const rc=new Array(10).fill(0);for(const x of base)rc[x.rank]++;
   const list=F.qr.length?base.filter(x=>F.qr.includes(x.rank)):base.slice();
-  list.sort(F.sort==='rank'?(a,b)=>b.rank-a.rank||COLL.compare(a.name,b.name):F.sort==='rankup'?(a,b)=>a.rank-b.rank||COLL.compare(a.name,b.name):(a,b)=>COLL.compare(a.name,b.name));
+  list.sort(F.sort==='rank'?(a,b)=>b.rank-a.rank||byName(a,b):F.sort==='rankup'?(a,b)=>a.rank-b.rank||byName(a,b):(a,b)=>byName(a,b));
   return {list,rc,on:!!(q||F.qr.length)};
 }
 function entChal(){
   const F=E.challenges,q=F.q.trim().toLowerCase();
   const list=CHALL.filter(c=>nsOK(c)&&(!q||c.name.toLowerCase().includes(q)||String(c.desc).toLowerCase().includes(q)));
-  if(F.sort==='name')list.sort((a,b)=>COLL.compare(a.name,b.name));
-  else if(F.sort==='items')list.sort((a,b)=>b.items.length-a.items.length||COLL.compare(a.name,b.name));
+  if(F.sort==='name')list.sort(byName);
+  else if(F.sort==='items')list.sort((a,b)=>b.items.length-a.items.length||byName(a,b));
   return {list,on:!!q};
 }
 const entBody={
@@ -2021,16 +2058,15 @@ function renderDrawer(){
   el.innerHTML=`<section class="dsec" aria-labelledby="ds-c"><h3 id="ds-c">Character</h3>
     <div class="dl"><p class="lab">Playing as</p>${crow(S,true)}</div>
     ${others.length?`<div class="dl"><p class="lab">Switch to</p>${others.map(c=>crow(c,false)).join('')}</div>`:`<p class="note" style="margin:0">Make another character to keep a second run separate.</p>`}
-    <button type="button" class="pull" id="cnew" data-act="cnew">New character</button>
+    <button type="button" class="btn sec" id="cnew" data-act="cnew">New character</button>
   </section>
   <section class="dsec" aria-labelledby="ds-b"><h3 id="ds-b">Browse</h3><div class="mlinks">
-    ${mlink('drun','run',ICON.bag,`${esc(S.name)}'s run`,'Items, curses, quests and the wallet')}
     ${mlink('dent','entries',ICON.grid,'All entries','Browse and filter the whole sheet')}
     ${mlink('dabout','about','?','How it works','The rules and the reference tables')}
   </div></section>
   <section class="dsec" aria-labelledby="ds-s"><h3 id="ds-s">Settings</h3>
-    <div class="dset"><h4>Sound effects</h4><div class="seg" role="radiogroup" aria-label="Sound effects">${['full','soft','off'].map(v=>`<button type="button" role="radio" id="sn-${v}" data-act="snd" data-v="${v}" aria-checked="${sd===v}">${{full:'Full',soft:'Soft',off:'Off'}[v]}</button>`).join('')}</div><p class="note">${SND_NOTE[sd]}${IOS&&sd!=='off'?' On an iPhone or iPad, the silent switch mutes them too.':''}</p></div>
-    <div class="dset"><h4>Animations</h4><div class="seg" role="radiogroup" aria-label="Animations">${['full','gentle','off'].map(v=>`<button type="button" role="radio" id="an-${v}" data-act="anim" data-v="${v}" aria-checked="${am===v}">${{full:'Full',gentle:'Gentle',off:'Off'}[v]}</button>`).join('')}</div><p class="note">${ANIM_NOTE[am]}${PR().anim==='auto'&&RM.matches?' Your device asks for reduced motion, so Gentle is on until you pick another.':''}</p></div>
+    <div class="dset"><h4>Sound effects</h4><div class="seg" role="radiogroup" aria-label="Sound effects">${['full','soft','off'].map(v=>`<button type="button" role="radio" id="sn-${v}" data-act="snd" data-v="${v}" aria-checked="${sd===v}">${{full:'Full',soft:'Soft',off:'Off'}[v]}</button>`).join('')}</div>${IOS&&sd!=='off'?'<p class="note">The silent switch on an iPhone or iPad mutes them too.</p>':''}</div>
+    <div class="dset"><h4>Animations</h4><div class="seg" role="radiogroup" aria-label="Animations">${['full','gentle','off'].map(v=>`<button type="button" role="radio" id="an-${v}" data-act="anim" data-v="${v}" aria-checked="${am===v}">${{full:'Full',gentle:'Gentle',off:'Off'}[v]}</button>`).join('')}</div>${PR().anim==='auto'&&RM.matches?'<p class="note">Your device asks for reduced motion, so Gentle is on until you pick another.</p>':''}</div>
     <div class="dset"><h4>NSFW entries</h4><div class="seg" role="radiogroup" aria-label="NSFW entries">${['off','on','only'].map(v=>`<button type="button" role="radio" id="ns-${v}" data-act="nsfw" data-v="${v}" aria-checked="${PR().nsfw===v}">${{off:'Hidden',on:'Included',only:'Only'}[v]}</button>`).join('')}</div>${V.nsAsk?`<div class="nsask" role="group" aria-labelledby="nsq"><p id="nsq"><b>Are you 18 or older?</b> NSFW entries describe sexual content.</p><div class="acts"><button type="button" class="btn" id="nsyes" data-act="nsyes">I'm 18 or older</button><button type="button" class="btn sec" id="nsno" data-act="nsno">Cancel</button></div></div>`:`<p class="note">${NS_NOTE[PR().nsfw]}</p>`}</div>
   </section>
   <section class="dsec" aria-labelledby="ds-k"><h3 id="ds-k">Backup</h3>
@@ -2080,10 +2116,10 @@ function saveCharForm(){
   if(f.mode==='new'){
     const nc=normChar({name,world:f.world.trim(),notes:f.notes.trim(),color:f.color,wallet:f.tok.map(n=>Math.min(99,Math.max(0,parseInt(n,10)||0)))});
     const goChal=f.start===CHALLENGE_START;
-    V.view='machines';V.cf=null;V.r=noRes();V.open.clear();V.avPop=true;V.pour=true;resetRunView();sfx('flip');
-    act(`Created ${nc.name}`,()=>{DB.chars[nc.id]=nc;DB.meta.order.push(nc.id);setActive(nc.id);DB.meta.prefs.mode=goChal?'challenges':'items'});
+    V.view=goChal?'run':'machines';V.cf=null;V.r=noRes();V.open.clear();V.avPop=true;V.pour=true;resetRunView();sfx('flip');
+    act(`Created ${nc.name}`,()=>{DB.chars[nc.id]=nc;DB.meta.order.push(nc.id);setActive(nc.id);DB.meta.prefs.mode='items'});
     closeDrawer(true);syncHash();window.scrollTo(0,0);
-    const p=$(goChal?'#rollh':'#pull1');if(p)p.focus({preventScroll:true});
+    const p=$(goChal?'#rollchal':'#pull1');if(p)p.focus({preventScroll:true});
   }else{
     const c=DB.chars[f.id];V.cf=null;
     if(!c){renderDrawer();return}
@@ -2118,10 +2154,10 @@ function playAs(id){
   const c=DB.chars[id];if(!c)return;
   setActive(c.id);V.r=noRes();V.open.clear();V.avPop=true;V.pour=true;resetRunView();sfx('flip');
   save();renderAll();closeDrawer(true);toast(`Playing as ${c.name}`,false);
-  const p=V.view==='run'?$('#runH'):$('#pull1')||$('#rollc')||$('#rollq')||$('#rollh');if(p)p.focus({preventScroll:true});
+  const p=V.view==='run'?$('#runH'):$('#pull1')||$('#rollc')||$('#rollq');if(p)p.focus({preventScroll:true});
 }
 
-/* ---------- views: the four machines, the run page, or all entries ---------- */
+/* ---------- views: the machines, the run page, or all entries ---------- */
 const VIEWS=['machines','run','entries','about'];
 const PAGES={run:'#runpg',entries:'#entpg',about:'#aboutpg'};
 function syncHash(){try{const h=V.view==='machines'?PR().mode:V.view;if(location.hash!=='#'+h)location.replace('#'+h)}catch(e){}}
@@ -2131,8 +2167,9 @@ function applyView(){
   $('#play').hidden=!mach;$('#rsum').hidden=!mach;
   for(const k of Object.keys(PAGES)){const el=$(PAGES[k]);if(el)el.hidden=v!==k}
   const m=PR().mode;
-  document.querySelectorAll('#tabs button').forEach(t=>t.setAttribute('aria-selected',String(mach&&t.dataset.m===m)));
-  for(const [id,page] of [['#rb','run'],['#hb','about']]){const el=$(id);if(el){if(v===page)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current')}}
+  document.querySelectorAll('#tabs button').forEach(t=>t.setAttribute('aria-selected',String(t.id==='tab-run'?v==='run':mach&&t.dataset.m===m)));
+  const tq=$('#tab-quests');if(tq)tq.hidden=!dqOn(S);
+  for(const [id,page] of [['#hb','about']]){const el=$(id);if(el){if(v===page)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current')}}
 }
 const backName=v=>v==='run'?`Back to ${S.name}'s run`:v==='entries'?'Back to All entries':v==='about'?'Back to How it works':'Back to the machines';
 function renderAbout(){
@@ -2141,6 +2178,7 @@ function renderAbout(){
   const sh=$('#ashelf');if(sh&&!sh.firstChild)sh.innerHTML=shelfSVG(LADDER,'as');
 }
 function renderView(){
+  if(PR().mode==='quests'&&!dqOn(S))PR().mode='items';
   const m=PR().mode;
   document.body.dataset.mode=m;
   applyView();
@@ -2159,7 +2197,7 @@ function setView(v,quiet){
   if(changed){
     swapIn(v==='machines'?$('#play'):$(PAGES[v]));
     window.scrollTo(0,0);
-    const f=v==='run'?$('#runH'):v==='entries'?$('#entH'):v==='about'?$('#aboutH'):($('#pull1')||$('#rollc')||$('#rollq')||$('#rollh'));
+    const f=v==='run'?$('#runH'):v==='entries'?$('#entH'):v==='about'?$('#aboutH'):($('#pull1')||$('#rollc')||$('#rollq'));
     if(f)f.focus({preventScroll:true});
   }
 }
@@ -2253,6 +2291,17 @@ function doPull(n){
     else openStage({kind:'multi',cls:'r'+best.rank,list:inOrder,title:`${list.length} capsules`,sfx:['chime',best.rank],after});
   });
 }
+function rollChallenge(){
+  if(V.busy||!loaded)return;const p=chalPool();if(!p.length)return;
+  const c=p[rnd(p.length)];V.r.chal=c.name;
+  /* a roll waits on the run page until it is started or discarded; with animations off it shows there straight away */
+  openStage({kind:'single',cls:'cx',rank:5,hi:false,keepFocus:true,html:chalCard(c,'','xs'),acts:startBtn(c,'sstart')+SDISC,sfx:['fanfare'],after:(sp,res)=>{
+    if(res==='start')return;
+    if(res==='discard'){V.r.chal=null;sfx('discard')}
+    if(V.view==='run')renderRunPage();
+    const f=$('#cpstart')||$('#rollchal')||$('#runH');if(f)f.focus({preventScroll:true});
+  }});
+}
 function rollAfter(key){return (sp,res)=>{const r=V.r[key];if(res==='discard'&&r){r.gone=true;sfx('discard')}renderResult(true)}}
 function doRoll(){
   if(V.busy||!loaded)return;const m=PR().mode;
@@ -2260,13 +2309,12 @@ function doRoll(){
     machinePhase(FAMC[c.fi],false,()=>openStage({kind:'single',cls:'f'+c.fi,rank:c.fi>=3?5:0,hi:c.fi>=3,html:curseCard(c,''),acts:takeBtn(c,'stake')+SDISC,sfx:['curse',c.fi],after:rollAfter('curses')}))}
   else if(m==='quests'){const p=questPool();if(!p.length)return;const q=p[rnd(p.length)];V.r.quests={name:q.name};renderResult(false);
     machinePhase(CAPC[q.rank],false,()=>openStage({kind:'single',cls:'r'+q.rank,rank:q.rank,hi:q.rank>=6,html:questCard(q,''),acts:acceptBtn(q,'saccept')+SDISC,sfx:['chime',q.rank],after:rollAfter('quests')}))}
-  else if(m==='challenges'){const p=chalPool();if(!p.length)return;const c=p[rnd(p.length)];V.r.challenges={name:c.name};renderResult(false);
-    machinePhase('#ffffff',false,()=>openStage({kind:'single',cls:'cx',rank:5,hi:false,html:chalCard(c,'','xs'),acts:startBtn(c,'sstart')+SDISC,sfx:['fanfare'],after:rollAfter('challenges')}))}
 }
 function takeCurse(name){const c=CBYN.get(String(name).toLowerCase());if(!c||S.curses.some(x=>x.name===c.name))return;const k=newKey();V.fresh=new Set([k]);V.pop=c.ti;sfx('payout',c.n);act(`Took ${c.name}: +${c.n} ${tierOf(c).k}`,()=>{S.curses.push({k,name:c.name,at:Date.now(),done:false,free:false});S.wallet[c.ti]+=c.n})}
 function acceptQuest(name){const q=QBYN.get(String(name).toLowerCase());if(!q||S.quests.some(x=>x.name===q.name))return;const k=newKey();V.fresh=new Set([k]);sfx('keep');act(`Accepted ${q.name}`,()=>{S.quests.push({k,name:q.name,at:Date.now(),done:false})})}
 function startChal(name){
   const c=CHALL.find(x=>x.name===name);if(!c)return;
+  V.r.chal=null;
   const keys=new Set();
   sfx('keep');
   act(`Started ${c.name}`,()=>{
@@ -2371,7 +2419,7 @@ function focusAfterDiscard(b){
   const sm=sib&&sib.querySelector&&sib.querySelector('.mini[id]'),ids=[mini&&mini.id,sm&&sm.id].filter(Boolean);
   return ()=>{
     const ae=document.activeElement;if(ae&&ae!==document.body&&ae.offsetParent!==null)return;
-    const c=[$('#rkeep')].concat(ids.map(id=>document.getElementById(id)),[$('#ilist .mini'),$('#elist .mini'),$('#runH'),$('#entH'),$('#again'),$('#pull1'),$('#rollc'),$('#rollq'),$('#rollh')]);
+    const c=[$('#rkeep')].concat(ids.map(id=>document.getElementById(id)),[$('#ilist .mini'),$('#elist .mini'),$('#runH'),$('#entH'),$('#again'),$('#pull1'),$('#rollc'),$('#rollq'),$('#rollchal')]);
     for(const t of c){if(!t||t.offsetParent===null)continue;t.focus({preventScroll:true});if(document.activeElement===t)return}
   };
 }
@@ -2451,10 +2499,14 @@ document.addEventListener('click',e=>{
   if(a==='open'){const k=b.dataset.k;if(V.open.has(k))V.open.delete(k);else V.open.add(k);const c=k[0];keepFocus(c==='m'||c==='x'?renderResult:c==='s'?renderSearch:c==='g'?renderItemList:'euwz'.includes(c)?renderEntList:renderRunPage);return}
   if(a==='take'){const f=focusAfterDiscard(b);takeCurse(b.dataset.v);f();return}
   if(a==='accept'){const f=focusAfterDiscard(b);acceptQuest(b.dataset.v);f();return}
-  if(a==='start'){const f=focusAfterDiscard(b);startChal(b.dataset.v);f();return}
+  if(a==='start'){const f=focusAfterDiscard(b);startChal(b.dataset.v);const cs=V.view==='run'&&$('#chalshow');if(cs)cs.focus({preventScroll:true});else f();return}
   if(a==='wal'){const i=+b.dataset.i,d=+b.dataset.d;if(!(i>=0&&i<8))return;S.wallet[i]=Math.max(0,S.wallet[i]+d);if(d>0){V.pop=i;sfx('block',i+1)}else sfx('minus');save();keepFocus(()=>{renderRun();renderControls()});V.pop=null;return}
   if(a==='rm'){const t=b.dataset.t,k=b.dataset.k;if(!['items','curses','quests'].includes(t))return;const en=S[t].find(x=>x.k===k);const f=focusAfterDiscard(b);sfx('minus');act(`Removed ${en?en.name:'entry'}`,()=>{S[t]=S[t].filter(x=>x.k!==k)});f();return}
   if(a==='done'){const t=b.dataset.t,en=(S[t]||[]).find(x=>x.k===b.dataset.k);if(en){en.done=!en.done;if(en.done)sfx('keep');else sfx('tick',false);V.fresh=new Set([en.k]);save();renderRun();const o=document.getElementById('o-'+(t==='curses'?'c':'q')+en.k);if(o)o.focus({preventScroll:true})}return}
+  if(a==='rollchal'){rollChallenge();return}
+  if(a==='chaldisc'){V.r.chal=null;sfx('discard');renderRunPage();const r=$('#rollchal');if(r)r.focus({preventScroll:true});return}
+  if(a==='chalshow'){V.chalOpen=!V.chalOpen;sfx('tick',V.chalOpen);keepFocus(renderRunPage);return}
+  if(a==='dq'){const on=!dqOn(S);S.dq=on;save();sfx('tick',on);renderAll();toast(on?'Daily quests are on. Quests is now in the top row.':'Daily quests are off',false);return}
   if(a==='endchal'){sfx('minus');act('Ended the challenge',()=>{S.chal=null});return}
   if(a==='add'){const f=focusAfterDiscard(b);addManual(+b.dataset.id);f();return}
   if(a==='copy'){copyRun();return}
@@ -2521,13 +2573,13 @@ document.addEventListener('keydown',e=>{
   }
 });
 document.addEventListener('toggle',e=>{const t=e.target;if(!t||!t.id)return;if(t.id==='fl')V.fopen=t.open;else if(t.id==='gonebox')V.gopen=t.open;else if(t.id==='addbox')V.hopen=t.open;else if(t.id==='efl')E.fopen=t.open},true);
-window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h==='characters'){openDrawer();return}if(h==='run'||h==='entries'||h==='about'){if(V.view!==h)setView(h,true);return}if(isMode(h)&&(h!==PR().mode||V.view!=='machines'))setMode(h)});
+window.addEventListener('hashchange',()=>{let h=location.hash.slice(1);if(h==='challenges')h='run';if(h==='characters'){openDrawer();return}if(h==='run'||h==='entries'||h==='about'){if(V.view!==h)setView(h,true);return}if(isMode(h)&&(h!==PR().mode||V.view!=='machines'))setMode(h)});
 try{WIDE.addEventListener('change',()=>{if(V.view==='run')keepFocus(renderRunPage);else if(V.view==='entries')keepFocus(renderEntries)})}catch(e){}
 try{RM.addEventListener('change',()=>{if(PR().anim==='auto'){applyAnim();if(!$('#drawer').hidden)renderDrawer()}})}catch(e){}
 
 function start(d){
   try{if(d&&d.r&&typeof d.r==='object')Object.assign(V.r,d.r)}catch(e){}
-  const h=(location.hash||'').slice(1);if(isMode(h))PR().mode=h;if(h==='run'||h==='entries'||h==='about')V.view=h;
+  let h=(location.hash||'').slice(1);if(h==='challenges')h='run';if(isMode(h))PR().mode=h;if(h==='run'||h==='entries'||h==='about')V.view=h;
   applyAnim();renderAll();load();connectCloud();
   if(h==='characters')openDrawer();
   try{const hh=window.claude&&window.claude.hot;if(hh&&hh.snapshot)hh.snapshot(()=>({r:V.r}))}catch(e){}
