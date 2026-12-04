@@ -5,8 +5,8 @@
    - The entry lists open from the cache straight away and are refreshed in the background, so a launch never waits
      on the 2.6 MB item list once it has been fetched.
    - The two web fonts are kept too, so the app looks the same offline. */
-const CACHE = 'omni-gacha-v1';
-const CORE = ['./', 'items.json', 'curses.json', 'quests.json', 'challenges.json', 'apple-touch-icon.png'];
+const CACHE = 'omni-gacha-v2';
+const CORE = ['./', 'items.json', 'curses.json', 'quests.json', 'challenges.json', 'apple-touch-icon.png?v=2'];
 const PAGE_WAIT = 3500;
 
 self.addEventListener('install', e => {
@@ -56,7 +56,8 @@ self.addEventListener('fetch', e => {
   if (url.origin === self.location.origin) {
     if (req.mode === 'navigate') { e.respondWith(page(e)); return; }
     if (/\.json$/.test(url.pathname)) { e.respondWith(lists(e)); return; }
-    if (/apple-touch-icon\.png$/.test(url.pathname)) { e.respondWith(caches.match(req).then(hit => hit || fetch(req))); return; }
+    /* the icon opens from the cache and refreshes behind it, like the lists, so a new icon reaches the Home Screen */
+    if (/apple-touch-icon\.png$/.test(url.pathname)) { e.respondWith(lists(e)); return; }
     return;
   }
   if (url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com') e.respondWith(fonts(e));
