@@ -781,7 +781,7 @@ div.hhead{cursor:default}
    gives up a little height, so the Pull button is in view without scrolling. When the title, tabs and buttons
    can't share that row (large text, a long name, a narrow window), fitHdr adds .h2 and the header keeps two rows. */
 @media (min-width:760px) and (max-height:880px){
-  header.top .wrap{grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"t n r";gap:8px 16px;padding-top:10px;padding-bottom:10px}
+  header.top .wrap{grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"t n r";gap:8px 16px;padding-top:max(10px,calc(var(--sb) + 4px));padding-bottom:10px}
   header.top:not(.h2) .tabs{justify-self:start}
   header.top.h2 .wrap{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"t r" "n n"}
   header.top h1{font-size:calc(30px * var(--ts));white-space:nowrap}
