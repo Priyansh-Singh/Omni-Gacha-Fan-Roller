@@ -746,6 +746,28 @@ div.hhead{cursor:default}
 .tcard .tstep{margin:0;font-size:calc(12px * var(--ts));font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--mut)}
 .anim-full .tcard.in{animation:tin .32s cubic-bezier(.3,1.4,.6,1) both}
 .anim-gentle .tcard.in{animation:fade .2s ease-out both}
+/* cards tilt like trading cards: a glare that follows the finger, a foil on rare ranks */
+.card{position:relative;isolation:isolate;touch-action:pan-y;touch-action:pan-y pinch-zoom;transform-origin:50% 50%}
+.card.tilting{box-shadow:0 22px 46px -18px rgba(0,0,0,.45)}
+.card>.glare{position:absolute;inset:0;z-index:6;pointer-events:none;border-radius:inherit;mix-blend-mode:soft-light;
+  background:radial-gradient(farthest-corner circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,calc(.65 * var(--go,0))) 0%,rgba(255,255,255,calc(.22 * var(--go,0))) 28%,rgba(255,255,255,0) 62%)}
+.card::after{content:"";position:absolute;inset:0;z-index:5;pointer-events:none;border-radius:inherit;opacity:0;mix-blend-mode:color-dodge;background-position:var(--fx,50%) var(--fy,50%)}
+/* A: a faint shimmer. S: a warm sparkle. SS: gold foil. SSS: silver prism. EX: full rainbow holo */
+.card.r5::after{opacity:calc(.06 + .3 * var(--go,0));background-image:linear-gradient(115deg,transparent 30%,rgba(255,170,220,.75) 45%,rgba(190,220,255,.75) 55%,transparent 70%);background-size:250% 250%}
+.card.r6::after{opacity:calc(.14 + .34 * var(--go,0));background-image:radial-gradient(circle at 30% 30%,#fff 0 1px,transparent 1.6px),linear-gradient(115deg,transparent 25%,rgba(255,190,110,.8) 45%,rgba(255,240,180,.85) 52%,transparent 72%);background-size:14px 14px,250% 250%;background-position:0 0,var(--fx,50%) var(--fy,50%)}
+.card.r7::after{opacity:calc(.18 + .38 * var(--go,0));background-image:repeating-linear-gradient(115deg,#fff1b8 0%,#f2b632 6%,#fff6d6 12%,#d79a1c 18%,#fff1b8 24%);background-size:300% 300%}
+.card.r8::after{opacity:calc(.18 + .4 * var(--go,0));background-image:repeating-linear-gradient(115deg,#e8e8ee 0%,#9aa0ad 6%,#f4f4f8 11%,#c8b8ff 15%,#9ad8ff 19%,#e8e8ee 24%);background-size:300% 300%}
+.card.r9::after{opacity:calc(.24 + .45 * var(--go,0));background-image:radial-gradient(circle,#fff 0 1px,transparent 1.6px),repeating-linear-gradient(115deg,#ff5f6d 0%,#ffc371 5%,#47e891 10%,#4fa8ff 15%,#c76bff 20%,#ff5f6d 25%);background-size:12px 12px,320% 320%;background-position:0 0,var(--fx,50%) var(--fy,50%)}
+/* on the reveal screen a rare card's foil slowly drifts while it sits there */
+.anim-full #stage .card.r6::after,.anim-full #stage .card.r9::after{animation:foilDrift2 6s ease-in-out infinite alternate}
+.anim-full #stage .card.r7::after,.anim-full #stage .card.r8::after{animation:foilDrift 6s ease-in-out infinite alternate}
+@keyframes foilDrift{from{background-position:20% 30%}to{background-position:80% 70%}}
+@keyframes foilDrift2{from{background-position:0 0,20% 30%}to{background-position:0 0,80% 70%}}
+.card.tilting::after{animation:none!important}
+/* the card on the reveal screen floats gently while you look at it */
+.anim-full #stage .rv .card{animation:cfloat 4.5s ease-in-out .6s infinite}
+@keyframes cfloat{50%{translate:0 -6px}}
+.anim-gentle .card>.glare,.anim-off .card>.glare,.anim-gentle .card::after,.anim-off .card::after{display:none}
 /* ---------- themes: each sets the page, the header, the dome and the three machines. Rank colours never change. ---------- */
 /* Midnight Arcade: always dark, neon pink and cyan */
 :root[data-skin=arcade]{--bg:#0b0a16;--ink:#f4f1ff;--mut:#aaa4cd;--line:#2c2752;--pan:#151231;--err:#ff6b8a;--g1:#2e2468;--g2:#0c0a20;--sh:rgba(0,0,0,.6);--de:rgba(255,79,216,.6);--hbar:#120f2b;--hink:#ff4fd8;--stg:rgba(8,6,22,.97)}
@@ -1073,7 +1095,7 @@ html.vt-theme::view-transition-new(hdr),html.vt-theme::view-transition-group(hdr
       <details class="more"><summary>Using this roller</summary><div class="in">
         <p>The round button in the top corner opens the menu. It holds your characters, and each one keeps their own token wallet, items, curses, quests and challenge, so switching never mixes runs.</p>
         <p>The Run tab opens the run page. It lists everything the character has kept, with copies of the same item grouped together, along with their active and resolved curses, the quests they're on or have finished, and the wallet. You roll a challenge and turn daily quests on or off there too. The Pulls tab shows how lucky you've been and every pull you've made, and Share copies the run as text or as a build code that someone else can open.</p>
-        <p>Keep or discard each pull on its reveal screen. On a ten-pull, tap the capsules you don't want, and hold one to read its whole card. A discarded pull still spends its token, and you can keep it after all from the bottom of the Items tab.</p>
+        <p>Keep or discard each pull on its reveal screen. On a ten-pull, tap the capsules you don't want, and hold one to read its whole card. Drag any card sideways to tilt it like a trading card; the rarer the rank, the more it shines. A discarded pull still spends its token, and you can keep it after all from the bottom of the Items tab.</p>
         <p>Taking a curse pays its tokens into the wallet. Pulls spend wallet tokens first and roll free once the wallet is empty. Your runs save as you go, and the note beside the run's name says where they're kept. Undo takes back a mistake, and Copy gives you the whole run as text. Back up, in the menu, saves every character to a file, and Restore loads one back, so you can move your runs to another device or keep them safe before reinstalling.</p>
         <p>The menu also opens All entries, where you can browse and filter every item, curse, quest and challenge on the sheet and add one by hand. Its settings pick one of eight themes, light or dark (or follow your device) and a text size, turn sound effects and animations down or off, show or hide NSFW entries, and switch the extras on or off. You can open a build code or take the tour again from there too. The speaker on the reveal screen mutes sound in one tap.</p>
         <p>The official rules ask you to treat them as flexible guidelines, so change anything that gets in the way of a good story.</p>
@@ -1184,7 +1206,7 @@ const LS2='omni-gacha-v2',LS1='omni-gacha-run-v1';
 const CHC=[['#e5332a','#fff','Red','#a3231c'],['#f97316','#1f0d00','Orange','#c2410c'],['#f2b705','#1d1600','Yellow','#b88400'],['#16a34a','#fff','Green','#166534'],['#0891b2','#fff','Teal','#155e75'],['#2563eb','#fff','Blue','#1e40af'],['#7c3aed','#fff','Violet','#5b21b6'],['#db2777','#fff','Pink','#9d174d']];
 /* themes: four of them are always dark */
 const SKINS=[{id:'classic',name:'Classic'},{id:'arcade',name:'Midnight Arcade',dark:1},{id:'shop',name:'Capsule Shop'},{id:'eldritch',name:'Eldritch',dark:1},{id:'paper',name:'Paper Catalogue'},{id:'cosmic',name:'Cosmic',dark:1},{id:'terminal',name:'Terminal',dark:1},{id:'contrast',name:'High Contrast'}];
-const blankPrefs=()=>({skin:'classic',scheme:'auto',ts:'m',hist:true,luck:true,share:true,tour:false,mode:'items',tier:2,anim:'auto',sound:'full',nsfw:'off',adult:false,xcats:[],xgen:[],tags:[],series:[],smode:'only',skip:false,xfam:[],xint:[],xtgt:[],xqr:[]});
+const blankPrefs=()=>({skin:'classic',scheme:'auto',ts:'m',motion:false,hist:true,luck:true,share:true,tour:false,mode:'items',tier:2,anim:'auto',sound:'full',nsfw:'off',adult:false,xcats:[],xgen:[],tags:[],series:[],smode:'only',skip:false,xfam:[],xint:[],xtgt:[],xqr:[]});
 let keyN=0;
 const newKey=()=>Date.now().toString(36)+'-'+(keyN++).toString(36)+'-'+Math.floor(Math.random()*1e6).toString(36);
 const newCid=()=>'c'+Date.now().toString(36)+(keyN++).toString(36)+Math.floor(Math.random()*46656).toString(36);
@@ -1211,7 +1233,7 @@ function normPrefs(p){
   if(!['auto','full','gentle','off'].includes(o.anim))o.anim='auto';
   if(!['full','soft','off'].includes(o.sound))o.sound='full';
   if(!SKINS.some(x=>x.id===o.skin))o.skin='classic';if(!['auto','light','dark'].includes(o.scheme))o.scheme='auto';
-  if(!['s','m','l'].includes(o.ts))o.ts='m';o.hist=o.hist!==false;o.luck=o.luck!==false;o.share=o.share!==false;o.tour=!!o.tour;
+  if(!['s','m','l'].includes(o.ts))o.ts='m';o.hist=o.hist!==false;o.luck=o.luck!==false;o.share=o.share!==false;o.tour=!!o.tour;o.motion=!!o.motion;
   o.adult=!!o.adult;if(!['off','on','only'].includes(o.nsfw)||!o.adult)o.nsfw='off';
   o.tier=Math.min(7,Math.max(0,o.tier|0));o.skip=!!o.skip;o.smode=o.smode==='skip'?'skip':'only';
   return o;
@@ -1885,7 +1907,7 @@ function itemCard(it,o){
   <dl class="facts">${f.map(([a,b,c])=>`<div><dt>${a}</dt>${factDD(b,c)}</div>`).join('')}</dl>
   <div class="stx"><div class="sw">${radar(st)}<dl class="st">${STATS.map(([n],i)=>`<div><dt>${n}</dt><dd><span class="pill r${st[i]}">${RANKS[st[i]]}</span></dd></div>`).join('')}</dl></div>
   <p class="sum">Stats add up to ${fmt(tot)}, which is rank ${RANKS[r]} (${rng}). ${pk?`Strongest is ${STATS[pi][0]} at ${RANKS[pk]}, ${SMEAN[pk]} level.`:'Every stat is F, below average human.'}</p></div>
-  <p class="foot">${foot.join(' ')}</p>${copyBtn('i',it.id)}</div></article>`;
+  <p class="foot">${foot.join(' ')}</p>${copyBtn('i',it.id)}</div><i class="glare" aria-hidden="true"></i></article>`;
 }
 function miniBtn(it,k,op,extra){return `<button type="button" class="mini r${it.rank}" id="o-${k}" data-act="open" data-k="${k}" aria-expanded="${op}"><span class="bd">${RANKS[it.rank]}</span><span><b>${esc(it.name)}${nsM(it)}</b><small>${esc(it.series)}, ${esc(it.category)}${extra?'. '+esc(extra):''}</small></span><span class="chev">${op?'Hide':'Show'}</span></button>`}
 const nfRow=(name,why)=>`<div class="mini nf"><span class="bd">?</span><span><b>${esc(name)}</b><small>${esc(why)}</small></span><span></span></div>`;
@@ -1893,18 +1915,18 @@ const tierOf=c=>TIERS[c.ti]||TIERS[0];
 function curseCard(c,acts){
   const T=tierOf(c);
   return `<article class="card f${c.fi}"><div class="ch"><div class="ctok" aria-label="Pays ${c.n} ${T.k} token${c.n>1?'s':''}"><span class="cn" style="--cg:${TCG[c.ti]};--cf:${TCF[c.ti]}${T.k.length>2?';font-size:12px':''}">${T.k}</span>${c.n>1?`<b>×${c.n}</b>`:''}</div><div><h3>${esc(c.name)}</h3><div class="tags"><span>${esc(c.target)}</span><span>${esc(c.affects)}</span>${nsT(c)}</div><div class="sev">${pips(c.fi)}<span><span class="sr-only">Severity ${c.fi+1} of 5: </span>${esc(c.level)}</span></div></div></div>
-  <div class="cb"><p class="desc">${esc(c.desc)}</p><dl class="facts"><div><dt>Resolve</dt><dd>${esc(c.resolution)}</dd></div><div><dt>Reward</dt>${factDD(`${c.n}× ${T.k} token${c.n>1?'s':''}`,`${aan(T.k)==='an'?'An':'A'} ${T.k} token pulls ranks ${RANKS[T.lo]} to ${RANKS[T.hi]}.`)}</div></dl>${acts||''}${copyBtn('c',c.name)}</div></article>`;
+  <div class="cb"><p class="desc">${esc(c.desc)}</p><dl class="facts"><div><dt>Resolve</dt><dd>${esc(c.resolution)}</dd></div><div><dt>Reward</dt>${factDD(`${c.n}× ${T.k} token${c.n>1?'s':''}`,`${aan(T.k)==='an'?'An':'A'} ${T.k} token pulls ranks ${RANKS[T.lo]} to ${RANKS[T.hi]}.`)}</div></dl>${acts||''}${copyBtn('c',c.name)}</div><i class="glare" aria-hidden="true"></i></article>`;
 }
 function questCard(q,acts){
   return `<article class="card r${q.rank}"><div class="ch"><div class="rk" aria-label="Rank ${RANKS[q.rank]}">${RANKS[q.rank]}</div><div><h3>${esc(q.name)}</h3><div class="tags"><span>${esc(q.fandom)}</span><span>${esc(q.time)}</span>${nsT(q)}</div></div></div>
-  <div class="cb"><p class="desc">${esc(q.desc)}</p><dl class="facts"><div><dt>Reward</dt><dd>${esc(q.reward)}</dd></div></dl>${acts||''}${copyBtn('q',q.name)}</div></article>`;
+  <div class="cb"><p class="desc">${esc(q.desc)}</p><dl class="facts"><div><dt>Reward</dt><dd>${esc(q.reward)}</dd></div></dl>${acts||''}${copyBtn('q',q.name)}</div><i class="glare" aria-hidden="true"></i></article>`;
 }
 function chalCard(c,acts,pre){
   const items=c.items.map((n,i)=>{const it=BYNAME.get(n.toLowerCase());if(!it)return nfRow(n,'Not on the Item List under this name');if(pre==='xs')return `<div class="mini r${it.rank}"><span class="bd">${RANKS[it.rank]}</span><span><b>${esc(it.name)}${nsM(it)}</b><small>${esc(it.series)}, ${esc(it.category)}</small></span><span></span></div>`;const k=pre+i,op=V.open.has(k);return `<div>${miniBtn(it,k,op,'')}${op?itemCard(it,{}):''}</div>`}).join('');
   const curses=c.curses.map(n=>{const cu=CBYN.get(n.toLowerCase());return cu?`<div class="mini f${cu.fi}" style="cursor:default"><span class="bd">${tierOf(cu).k}</span><span><b>${esc(cu.name)}${nsM(cu)}</b><small>${pips(cu.fi)}${esc(cu.level)}. ${esc(cu.desc)}</small></span><span></span></div>`:nfRow(n,'Not on the Curses list under this name')}).join('');
   return `<article class="card cx"><div class="ch nr"><div><h3>${esc(c.name)}</h3><div class="tags"><span>Challenge</span>${nsT(c)}${c.items.length?`<span>${c.items.length} starting item${c.items.length>1?'s':''}</span>`:''}${c.curses.length?`<span>${c.curses.length} curse${c.curses.length>1?'s':''}</span>`:''}</div></div></div>
   <div class="cb"><p class="desc">${esc(c.desc)}</p><dl class="facts">${c.boon?`<div><dt>Boon</dt><dd>${esc(c.boon)}</dd></div>`:''}${c.complication?`<div><dt>Twist</dt><dd>${esc(c.complication)}</dd></div>`:''}${c.goal?`<div><dt>Goal</dt><dd>${esc(c.goal)}</dd></div>`:''}</dl>
-  ${items?`<div class="list"><p class="lab">Starts with</p>${items}</div>`:''}${curses?`<div class="list"><p class="lab">Starting curses, no token reward</p>${curses}</div>`:''}${acts||''}${copyBtn('h',c.name)}</div></article>`;
+  ${items?`<div class="list"><p class="lab">Starts with</p>${items}</div>`:''}${curses?`<div class="list"><p class="lab">Starting curses, no token reward</p>${curses}</div>`:''}${acts||''}${copyBtn('h',c.name)}</div><i class="glare" aria-hidden="true"></i></article>`;
 }
 const takeBtn=(c,id='take',sec)=>{const taken=S.curses.some(x=>x.name===c.name);return `<button type="button" class="btn${sec?' sec':''}" id="${id}" data-act="take" data-v="${esc(c.name)}"${taken?' disabled':''}>${taken?'Already taken':`Take it${sec?' anyway':''}, get ${c.n}× ${tierOf(c).k}`}</button>`};
 const acceptBtn=(q,id='accept',sec)=>{const got=S.quests.some(x=>x.name===q.name);return `<button type="button" class="btn${sec?' sec':''}" id="${id}" data-act="accept" data-v="${esc(q.name)}"${got?' disabled':''}>${got?'Already accepted':sec?'Accept it anyway':'Accept quest'}</button>`};
@@ -2181,6 +2203,102 @@ function renderRunDetail(){
   else if(c==='q'&&V.rtab==='quests'){const e=S.quests.find(x=>x.k===id);if(e)h=questBody(e)}
   d.innerHTML=h?`<div class="gx">${h}</div>`:`<p class="empty">Pick something from the list to see it here.</p>`;
 }
+/* ---------- cards you can tilt, like a trading card: drag on a phone, hover with a mouse.
+   They spring back with a little wobble, a flick swings them harder, the glare follows your finger,
+   and rare ranks have a foil that shifts as they turn. Full animations only. ---------- */
+const TILT=new Map();let tiltRaf=0,tiltT=0,swallowClick=null;
+const soft=(v,m)=>m*Math.tanh(v/m);
+function tiltState(el){
+  let s=TILT.get(el);
+  if(!s){const r=el.getBoundingClientRect(),h=r.height,mY=h>650?11:h>460?15:20;s={el,rx:0,ry:0,vx:0,vy:0,tx:0,ty:0,mx:50,my:50,mode:'',maxY:mY,maxX:mY*.72,per:Math.max(900,Math.round(h*2.2)),lift:0};TILT.set(el,s)}
+  return s;
+}
+function tiltDraw(s){
+  const el=s.el;if(!el.isConnected){TILT.delete(el);return}
+  el.style.transform=`perspective(${s.per}px) rotateX(${s.rx.toFixed(2)}deg) rotateY(${s.ry.toFixed(2)}deg) scale(${(1+s.lift*.02).toFixed(4)})`;
+  const g=Math.min(1,Math.hypot(s.rx,s.ry)/10+s.lift*.4);
+  el.style.setProperty('--mx',(s.mode?s.mx:50+s.ry*2.2).toFixed(1)+'%');el.style.setProperty('--my',(s.mode?s.my:50-s.rx*2.2).toFixed(1)+'%');
+  el.style.setProperty('--fx',(50+s.ry*3).toFixed(1)+'%');el.style.setProperty('--fy',(50-s.rx*3).toFixed(1)+'%');
+  el.style.setProperty('--go',g.toFixed(3));
+}
+function tiltRest(s){const el=s.el;TILT.delete(el);el.style.transform='';el.style.removeProperty('--go');el.classList.remove('tilting')}
+function tiltLoop(now){
+  const dt=Math.min(.034,tiltT?(now-tiltT)/1000:.016);tiltT=now;tiltRaf=0;
+  for(const s of [...TILT.values()]){
+    if(!s.el.isConnected){TILT.delete(s.el);continue}
+    if(s.mode==='drag'||s.mode==='hover'||s.mode==='motion'){
+      /* follow the target closely, with a touch of lag */
+      const k=s.mode==='drag'?.5:.18;s.vx=(s.tx-s.rx)/dt*k;s.vy=(s.ty-s.ry)/dt*k;s.rx+=(s.tx-s.rx)*k;s.ry+=(s.ty-s.ry)*k;
+      s.lift+=((s.mode==='drag'?1:s.mode==='hover'?.6:0)-s.lift)*.2;
+    }else{
+      /* a damped spring back to flat */
+      const K=170,C=11;
+      s.vx+=(-K*s.rx-C*s.vx)*dt;s.vy+=(-K*s.ry-C*s.vy)*dt;s.rx+=s.vx*dt;s.ry+=s.vy*dt;s.lift*=.85;
+      if(Math.abs(s.rx)<.05&&Math.abs(s.ry)<.05&&Math.abs(s.vx)<.6&&Math.abs(s.vy)<.6){tiltRest(s);continue}
+    }
+    tiltDraw(s);
+  }
+  if(TILT.size)tiltRaf=requestAnimationFrame(tiltLoop);else tiltT=0;
+}
+const tiltKick=()=>{if(!tiltRaf)tiltRaf=requestAnimationFrame(tiltLoop)};
+const tiltCard=t=>{const c=t&&t.closest&&t.closest('.card');return c&&animMode()==='full'?c:null};
+let drag=null;
+document.addEventListener('pointerdown',e=>{
+  if(e.pointerType==='mouse'||e.button>0)return;
+  const c=tiltCard(e.target);if(!c)return;
+  const s=tiltState(c);s.mode='drag';c.classList.add('tilting');
+  const r=c.getBoundingClientRect();
+  drag={s,id:e.pointerId,x0:e.clientX,y0:e.clientY,rx0:s.rx,ry0:s.ry,moved:false,r,h:[{x:e.clientX,y:e.clientY,t:e.timeStamp}]};
+  s.tx=s.rx;s.ty=s.ry;s.mx=(e.clientX-r.left)/r.width*100;s.my=(e.clientY-r.top)/r.height*100;tiltKick();
+},{passive:true});
+document.addEventListener('pointermove',e=>{
+  if(drag&&e.pointerId===drag.id){
+    const s=drag.s,dx=e.clientX-drag.x0,dy=e.clientY-drag.y0;
+    if(!drag.moved&&Math.hypot(dx,dy)>8)drag.moved=true;
+    s.ty=soft(drag.ry0+dx*.32,s.maxY*1.6);s.tx=soft(drag.rx0-dy*.26,s.maxX*1.6);
+    s.mx=(e.clientX-drag.r.left)/drag.r.width*100;s.my=(e.clientY-drag.r.top)/drag.r.height*100;
+    drag.h.push({x:e.clientX,y:e.clientY,t:e.timeStamp});if(drag.h.length>6)drag.h.shift();
+    tiltKick();return;
+  }
+  if(e.pointerType!=='mouse')return;
+  const c=tiltCard(e.target);
+  for(const s of TILT.values())if(s.mode==='hover'&&s.el!==c)s.mode='';
+  if(!c)return;
+  const s=tiltState(c),r=c.getBoundingClientRect(),px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;
+  s.mode='hover';s.ty=(px-.5)*2*s.maxY*.8;s.tx=-(py-.5)*2*s.maxX*.8;s.mx=px*100;s.my=py*100;tiltKick();
+},{passive:true});
+function dragEnd(e){
+  if(!drag||e.pointerId!==drag.id)return;
+  const s=drag.s,h=drag.h,a=h[0],b=h[h.length-1],dt=Math.max(16,b.t-a.t);
+  /* let go: the finger's speed becomes the card's spin, so a flick swings it */
+  s.mode='';s.vy=Math.max(-700,Math.min(700,(b.x-a.x)/dt*1000*.32));s.vx=Math.max(-500,Math.min(500,-(b.y-a.y)/dt*1000*.26));
+  if(e.type==='pointercancel'){s.vx*=.3;s.vy*=.3}
+  s.el.classList.remove('tilting');
+  if(drag.moved&&e.type!=='pointercancel'){swallowClick=s.el;setTimeout(()=>{if(swallowClick===s.el)swallowClick=null},400)}
+  drag=null;tiltKick();
+}
+document.addEventListener('pointerup',dragEnd,{passive:true});
+document.addEventListener('pointercancel',dragEnd,{passive:true});
+/* a drag that tilted a card isn't a tap on whatever button was under the finger */
+document.addEventListener('click',e=>{if(swallowClick&&e.target.closest&&e.target.closest('.card')===swallowClick){swallowClick=null;e.preventDefault();e.stopImmediatePropagation()}},true);
+/* optional: the card on the reveal screen also tilts with the phone */
+const MOT={on:false,b0:null,g0:null};
+function motionCard(){const st=$('#stage');if(!st||st.hidden)return null;const tv=st.querySelector('#tview:not([hidden]) .card');return tv||st.querySelector('.rv .card')}
+function onOrient(e){
+  if(e.beta==null||e.gamma==null||animMode()!=='full')return;
+  if(MOT.b0==null){MOT.b0=e.beta;MOT.g0=e.gamma}
+  MOT.b0+=(e.beta-MOT.b0)*.015;MOT.g0+=(e.gamma-MOT.g0)*.015;
+  const c=motionCard();if(!c)return;const s=tiltState(c);if(s.mode==='drag')return;
+  s.mode='motion';s.ty=soft((e.gamma-MOT.g0)*.9,s.maxY);s.tx=soft(-(e.beta-MOT.b0)*.7,s.maxX);s.mx=50+s.ty*2.2;s.my=50-s.tx*2.2;tiltKick();
+}
+function motionStart(){if(MOT.on)return;MOT.on=true;MOT.b0=null;addEventListener('deviceorientation',onOrient)}
+function motionStop(){MOT.on=false;removeEventListener('deviceorientation',onOrient);for(const s of TILT.values())if(s.mode==='motion')s.mode=''}
+const motionAvail=()=>typeof DeviceOrientationEvent!=='undefined'&&('ontouchstart' in window||navigator.maxTouchPoints>0);
+async function motionAsk(){
+  try{if(typeof DeviceOrientationEvent.requestPermission==='function'){const r=await DeviceOrientationEvent.requestPermission();if(r!=='granted')return false}}catch(e){return false}
+  return true;
+}
+
 /* ---------- the first-time tour: a spotlight on five things, skippable, and it can be replayed from the menu ---------- */
 const isNew=()=>Object.keys(DB.chars).length<=1&&!S.items.length&&!S.gone.length&&!S.curses.length&&!S.quests.length&&!S.pulls;
 const TOUR=[
@@ -2700,6 +2818,7 @@ function renderDrawer(){
     <div class="dset"><h4>Light or dark</h4><div class="seg" role="radiogroup" aria-label="Light or dark">${['auto','light','dark'].map(v=>`<button type="button" role="radio" id="sc-${v}" data-act="scheme" data-v="${v}" aria-checked="${PR().scheme===v}"${skinOf(PR().skin).dark?' disabled':''}>${{auto:'Device',light:'Light',dark:'Dark'}[v]}</button>`).join('')}</div>${skinOf(PR().skin).dark?`<p class="note">${skinOf(PR().skin).name} is always dark. This choice is for the other themes.</p>`:PR().scheme==='auto'?'<p class="note">Follows your device: light by day, dark at night if it switches.</p>':''}</div>
     <div class="dset"><h4>Text size</h4><div class="seg" role="radiogroup" aria-label="Text size">${['s','m','l'].map(v=>`<button type="button" role="radio" id="ts-${v}" data-act="tsize" data-v="${v}" aria-checked="${PR().ts===v}">${{s:'Small',m:'Normal',l:'Large'}[v]}</button>`).join('')}</div></div>
     <div class="dset"><h4 id="xt-h">Extras</h4><div class="seg" role="group" aria-labelledby="xt-h">${[['hist','Pull history'],['luck','Luck stats'],['share','Copy and share']].map(([v,t])=>`<button type="button" id="xt-${v}" data-act="feat" data-v="${v}" aria-pressed="${PR()[v]}">${t}</button>`).join('')}</div><p class="note">Pull history and luck stats share a Pulls tab on the run page. Copy and share adds copy buttons and build codes.</p></div>
+    ${motionAvail()?`<div class="dset"><h4>Card tilt</h4><div class="seg" role="radiogroup" aria-label="Card tilt">${[[false,'Touch only'],[true,'Touch and motion']].map(([v,t])=>`<button type="button" role="radio" id="mo-${v?'on':'off'}" data-act="motion" data-v="${v?1:0}" aria-checked="${PR().motion===v}">${t}</button>`).join('')}</div><p class="note">${V.motErr?esc(V.motErr):'Drag a card to tilt it. With motion on, the card on the reveal screen also tilts as you move your phone.'}</p></div>`:''}
     <div class="dset"><h4>Sound effects</h4><div class="seg" role="radiogroup" aria-label="Sound effects">${['full','soft','off'].map(v=>`<button type="button" role="radio" id="sn-${v}" data-act="snd" data-v="${v}" aria-checked="${sd===v}">${{full:'Full',soft:'Soft',off:'Off'}[v]}</button>`).join('')}</div>${IOS&&sd!=='off'?'<p class="note">The silent switch on an iPhone or iPad mutes them too.</p>':''}</div>
     <div class="dset"><h4>Animations</h4><div class="seg" role="radiogroup" aria-label="Animations">${['full','gentle','off'].map(v=>`<button type="button" role="radio" id="an-${v}" data-act="anim" data-v="${v}" aria-checked="${am===v}">${{full:'Full',gentle:'Gentle',off:'Off'}[v]}</button>`).join('')}</div>${PR().anim==='auto'&&RM.matches?'<p class="note">Your device asks for reduced motion, so Gentle is on until you pick another.</p>':''}</div>
     <div class="dset"><h4>NSFW entries</h4><div class="seg" role="radiogroup" aria-label="NSFW entries">${['off','on','only'].map(v=>`<button type="button" role="radio" id="ns-${v}" data-act="nsfw" data-v="${v}" aria-checked="${PR().nsfw===v}">${{off:'Hidden',on:'Included',only:'Only'}[v]}</button>`).join('')}</div>${V.nsAsk?`<div class="nsask" role="group" aria-labelledby="nsq"><p id="nsq"><b>Are you 18 or older?</b> NSFW entries describe sexual content.</p><div class="acts"><button type="button" class="btn" id="nsyes" data-act="nsyes">I'm 18 or older</button><button type="button" class="btn sec" id="nsno" data-act="nsno">Cancel</button></div></div>`:`<p class="note">${NS_NOTE[PR().nsfw]}</p>`}</div>
@@ -3206,6 +3325,10 @@ document.addEventListener('click',e=>{
   if(a==='nsno'){V.nsAsk=null;sfx('tick',false);renderDrawer();const o=$('#ns-'+P.nsfw);if(o)o.focus({preventScroll:true});return}
   if(a==='nsoff'){setNsfw('off');const n=$('#ctl .fchip')||$('#ctl .pull');if(n)n.focus({preventScroll:true});return}
   if(a==='anim'){P.anim=b.dataset.v;save();applyAnim();sfx('tick',true);keepFocus(renderDrawer);return}
+  if(a==='motion'){const on=b.dataset.v==='1';if(P.motion===on)return;V.motErr='';
+    if(on){motionAsk().then(ok=>{if(ok){P.motion=true;save();motionStart();sfx('tick',true)}else V.motErr='Motion access was turned down, so cards tilt by touch only. You can allow it in Safari settings.';keepFocus(renderDrawer)})}
+    else{P.motion=false;save();motionStop();sfx('tick',false);keepFocus(renderDrawer)}
+    return}
   if(a==='tsize'){const v=b.dataset.v;if(P.ts===v)return;P.ts=v;save();sfx('tick',true);applyLook();keepFocus(renderDrawer);placePill(true);return}
   if(a==='feat'){const v=b.dataset.v;if(!['hist','luck','share'].includes(v))return;P[v]=!P[v];save();sfx('tick',P[v]);if(!P.hist&&!P.luck&&V.rtab==='pulls')V.rtab='items';keepFocus(renderAll);return}
   if(a==='skin'||a==='scheme'){const v=b.dataset.v;if((a==='skin'?P.skin:P.scheme)===v)return;if(a==='skin')P.skin=v;else P.scheme=v;save();sfx('tick',true);changeLook(()=>{applyLook();keepFocus(renderDrawer)});return}
@@ -3335,6 +3458,7 @@ function start(d){
   try{if(d&&d.r&&typeof d.r==='object')Object.assign(V.r,d.r)}catch(e){}
   let h=(location.hash||'').slice(1);if(h==='challenges')h='run';if(isMode(h))PR().mode=h;if(h==='run'||h==='entries'||h==='about')V.view=h;
   applyAnim();applyLook();renderAll();load();connectCloud();
+  if(PR().motion&&motionAvail()){if(typeof DeviceOrientationEvent.requestPermission==='function'){const once=()=>{motionAsk().then(ok=>{if(ok)motionStart()})};document.addEventListener('pointerup',once,{once:true})}else motionStart()}
   if(h==='characters')openDrawer();
   if(h.startsWith('build='))openBuild(h);
   /* new visitors get the tour once; automated test browsers don't, so their clicks aren't blocked */
