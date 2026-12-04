@@ -1029,7 +1029,7 @@ html.vt-theme::view-transition-new(hdr),html.vt-theme::view-transition-group(hdr
             <rect x="186" y="314" width="56" height="12" rx="6" fill="#fff" opacity=".12"/>
             <g id="cap1" transform="translate(214 350)">
               <g class="cp">
-                <circle class="cb" r="15" fill="#f97316"/>
+                <circle class="cb" r="15" fill="#cfd2dc"/>
                 <path d="M-15 0A15 15 0 0 1 15 0Z" fill="#fff" opacity=".6"/>
                 <circle r="15" fill="none" stroke="#000" stroke-opacity=".22" stroke-width="1.2"/>
               </g>
@@ -1656,9 +1656,10 @@ function flyCoin(){
   const an=f.animate([{transform:'translate(0,0) scale(1)'},{transform:`translate(${dx*.55}px,${dy*.55-50}px) scale(.8) rotate(-90deg)`,offset:.55},{transform:`translate(${dx}px,${dy}px) scale(.25) rotate(-180deg)`,opacity:.3}],{duration:430,easing:'cubic-bezier(.4,0,.6,1)'});
   an.onfinish=()=>f.remove();an.oncancel=()=>f.remove();
 }
-function machinePhase(fill,coin,done){
+/* the capsule that drops into the chute is plain, like the one on the reveal screen: its colour would give the rank away */
+function machinePhase(coin,done){
   const svg=$('#mach'),tier=PR().tier;
-  svg.querySelector('#cap1 .cb').setAttribute('fill',fill);
+  svg.querySelector('#cap1 .cb').setAttribute('fill','#cfd2dc');
   if(animMode()!=='full'){svg.classList.add('shown');sfx(coin?'insert':'drop',tier);done();return}
   V.busy=true;
   document.querySelectorAll('.pull,[data-act=roll]').forEach(b=>{b.disabled=true});
@@ -3126,9 +3127,10 @@ function doPull(n){
   save();
   const best=BYID.get(list[0].id);
   const lab=list.length===1?`Pulled with ${aan(T.k)} ${T.k} token${spend?' from the wallet':', free'}`:`${list.length} pulls with ${T.k} tokens, best rank ${RANKS[best.rank]}. ${spend?`${spend} from the wallet${spend<list.length?`, ${list.length-spend} free`:''}`:'All free'}.`;
-  V.r.items={list,lab};['m0','m1','m2','m3','m4','m5','m6','m7','m8','m9'].forEach(k=>V.open.delete(k));if(list.length>1)V.open.add('m0');
-  renderResult(false);renderRun();
+  /* the result panel keeps showing the last pull until the reveal closes, so nothing behind it gives the new one away */
+  const showRes=()=>{V.r.items={list,lab};['m0','m1','m2','m3','m4','m5','m6','m7','m8','m9'].forEach(k=>V.open.delete(k));if(list.length>1)V.open.add('m0')};
   const after=(sp,res)=>{
+    showRes();
     const dis=sp.kind==='single'?(res==='discard'?keys.slice():[]):res==='discardAll'?keys.slice():keys.filter(k=>sp.dis&&sp.dis.has(k));
     V.fresh=new Set(keys.filter(k=>!dis.includes(k)));
     if(spend)V.pop=P.tier;
@@ -3147,7 +3149,7 @@ function doPull(n){
     if(sp.kind==='single'){const r=rectOf('#stage .rv .rk');return r?{items:[{r,html:capHTML(best.rank)}]}:null}
     return {items:(sp.order||sp.list.map((x,i)=>i)).filter(i=>!sp.dis.has(sp.list[i].k)).map(i=>({r:rectOf('#tw'+i+' .bd'),html:capHTML(sp.list[i].it.rank)})).filter(x=>x.r)};
   };
-  machinePhase(CAPC[best.rank],true,()=>{
+  machinePhase(true,()=>{
     if(list.length===1)openStage({kind:'single',cls:'r'+best.rank,rank:best.rank,hi:best.rank>=6,html:itemCard(best,list[0]),acts:`<button type="button" class="btn" id="skeep" data-act="skeep">Keep it</button>${SDISC}`,sfx:['chime',best.rank],after,fly});
     else openStage({kind:'multi',cls:'r'+best.rank,list:inOrder,title:`${list.length} capsules`,sfx:['chime',best.rank],after,fly});
   });
@@ -3163,13 +3165,13 @@ function rollChallenge(){
     const f=$('#cpstart')||$('#rollchal')||$('#runH');if(f)f.focus({preventScroll:true});
   }});
 }
-function rollAfter(key){return (sp,res)=>{const r=V.r[key];if(res==='discard'&&r){r.gone=true;sfx('discard')}renderResult(true)}}
+function rollAfter(key,val){return (sp,res)=>{if(val)V.r[key]=val;const r=V.r[key];if(res==='discard'&&r){r.gone=true;sfx('discard')}renderResult(true)}}
 function doRoll(){
   if(V.busy||!loaded)return;const m=PR().mode;
-  if(m==='curses'){const p=cursePool();if(!p.length)return;const c=p[rnd(p.length)];V.r.curses={name:c.name};renderResult(false);
-    machinePhase(FAMC[c.fi],false,()=>openStage({kind:'single',cls:'f'+c.fi,rank:c.fi>=3?5:0,hi:c.fi>=3,html:curseCard(c,''),acts:takeBtn(c,'stake')+SDISC,sfx:['curse',c.fi],after:rollAfter('curses'),fly:(sp,res)=>res==='take'?coinSpec(c,'#stage .rv .ctok .cn'):null}))}
-  else if(m==='quests'){const p=questPool();if(!p.length)return;const q=p[rnd(p.length)];V.r.quests={name:q.name};renderResult(false);
-    machinePhase(CAPC[q.rank],false,()=>openStage({kind:'single',cls:'r'+q.rank,rank:q.rank,hi:q.rank>=6,html:questCard(q,''),acts:acceptBtn(q,'saccept')+SDISC,sfx:['chime',q.rank],after:rollAfter('quests'),fly:(sp,res)=>{if(res!=='accept')return null;const r=rectOf('#stage .rv .rk');return r?{items:[{r,html:capHTML(q.rank)}]}:null}}))}
+  if(m==='curses'){const p=cursePool();if(!p.length)return;const c=p[rnd(p.length)];
+    machinePhase(false,()=>openStage({kind:'single',cls:'f'+c.fi,rank:c.fi>=3?5:0,hi:c.fi>=3,html:curseCard(c,''),acts:takeBtn(c,'stake')+SDISC,sfx:['curse',c.fi],after:rollAfter('curses',{name:c.name}),fly:(sp,res)=>res==='take'?coinSpec(c,'#stage .rv .ctok .cn'):null}))}
+  else if(m==='quests'){const p=questPool();if(!p.length)return;const q=p[rnd(p.length)];
+    machinePhase(false,()=>openStage({kind:'single',cls:'r'+q.rank,rank:q.rank,hi:q.rank>=6,html:questCard(q,''),acts:acceptBtn(q,'saccept')+SDISC,sfx:['chime',q.rank],after:rollAfter('quests',{name:q.name}),fly:(sp,res)=>{if(res!=='accept')return null;const r=rectOf('#stage .rv .rk');return r?{items:[{r,html:capHTML(q.rank)}]}:null}}))}
 }
 function takeCurse(name){const c=CBYN.get(String(name).toLowerCase());if(!c||S.curses.some(x=>x.name===c.name))return;const k=newKey();V.fresh=new Set([k]);V.pop=c.ti;if(V.quietPay)V.quietPay=false;else sfx('payout',c.n);act(`Took ${c.name}: +${c.n} ${tierOf(c).k}`,()=>{S.curses.push({k,name:c.name,at:Date.now(),done:false,free:false});S.wallet[c.ti]+=c.n})}
 function acceptQuest(name){const q=QBYN.get(String(name).toLowerCase());if(!q||S.quests.some(x=>x.name===q.name))return;const k=newKey();V.fresh=new Set([k]);sfx('keep');act(`Accepted ${q.name}`,()=>{S.quests.push({k,name:q.name,at:Date.now(),done:false})})}
