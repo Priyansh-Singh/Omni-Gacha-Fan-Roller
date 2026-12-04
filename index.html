@@ -492,10 +492,12 @@ button.cpick{cursor:pointer}
 
 /* pull reveal */
 .stage{position:fixed;inset:0;z-index:50;background:var(--stg);overflow-y:auto;overscroll-behavior:contain;color:#fff}
-.orb{position:fixed;left:50%;top:44%;width:min(240px,62vw);aspect-ratio:1;transform:translate(-50%,-50%);pointer-events:none;z-index:0}
+.orb{--ow:min(240px,62vw);position:fixed;left:50%;top:44%;width:var(--ow);aspect-ratio:1;transform:translate(-50%,-50%);pointer-events:none;z-index:0}
 .orb .glow{position:absolute;inset:-28%;border-radius:50%;background:radial-gradient(circle,var(--rp) 0%,transparent 64%);opacity:0}
-.orb .rays{position:absolute;inset:-130%;border-radius:50%;background:radial-gradient(circle,transparent 16%,rgba(9,6,14,.88) 60%),repeating-conic-gradient(var(--rp) 0 7deg,transparent 7deg 20deg);opacity:0}
-.stage.r9 .orb .rays{background:radial-gradient(circle,transparent 16%,rgba(9,6,14,.88) 60%),repeating-conic-gradient(#ff5f6d 0 7deg,transparent 7deg 20deg,#ffc371 20deg 27deg,transparent 27deg 40deg,#47e891 40deg 47deg,transparent 47deg 60deg,#4fa8ff 60deg 67deg,transparent 67deg 80deg,#c76bff 80deg 87deg,transparent 87deg 100deg)}
+/* the rays: as bright near the capsule as they always were, but the disc is sized from the screen too, so on a wide
+   screen it runs past the sides, and a mask fades the rays to nothing at its rim, so no edge ever shows */
+.orb .rays{--rw:min(max(calc(var(--ow) * 3.6),130vw),1700px);position:absolute;left:50%;top:50%;width:var(--rw);height:var(--rw);margin:calc(var(--rw) / -2) 0 0 calc(var(--rw) / -2);border-radius:50%;background:repeating-conic-gradient(var(--rp) 0 7deg,transparent 7deg 20deg);-webkit-mask-image:radial-gradient(closest-side,#000 calc(var(--ow) * .41),rgba(0,0,0,.12) calc(var(--ow) * 1.53),transparent 100%);mask-image:radial-gradient(closest-side,#000 calc(var(--ow) * .41),rgba(0,0,0,.12) calc(var(--ow) * 1.53),transparent 100%);opacity:0}
+.stage.r9 .orb .rays{background:repeating-conic-gradient(#ff5f6d 0 7deg,transparent 7deg 20deg,#ffc371 20deg 27deg,transparent 27deg 40deg,#47e891 40deg 47deg,transparent 47deg 60deg,#4fa8ff 60deg 67deg,transparent 67deg 80deg,#c76bff 80deg 87deg,transparent 87deg 100deg)}
 .orb .flash{position:absolute;inset:8%;border-radius:50%;background:radial-gradient(circle,#fff 0%,var(--rp) 42%,transparent 70%);opacity:0}
 .orb .big{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .capw,.cap-top,.cap-bot{transform-box:fill-box;transform-origin:center}
