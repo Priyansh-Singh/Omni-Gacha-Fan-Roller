@@ -31,14 +31,14 @@
 <script>/* iOS reports home screen apps without a manifest as display-mode: browser, so check navigator.standalone too */
 try{if(navigator.standalone===true||matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches)document.documentElement.classList.add('sa')}catch(e){}
 /* start in the chosen theme, light or dark, before anything is drawn */
-try{var L=JSON.parse(localStorage.getItem('omni-gacha-look')||'null');if(L&&typeof L==='object'){var K=['classic','arcade','shop','eldritch','paper','cosmic','terminal','contrast'],D=['arcade','eldritch','cosmic','terminal'],k=K.indexOf(L.skin)<0?'classic':L.skin,r=document.documentElement;r.setAttribute('data-skin',k);if(L.ts==='s'||L.ts==='l')r.setAttribute('data-ts',L.ts);r.setAttribute('data-theme',D.indexOf(k)>=0?'dark':L.scheme==='light'||L.scheme==='dark'?L.scheme:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}}catch(e){}</script>
+try{var L=JSON.parse(localStorage.getItem('omni-gacha-look')||'null');if(L&&typeof L==='object'){var K=['classic','arcade','shop','eldritch','paper','cosmic','terminal','contrast'],D=['arcade','eldritch','cosmic','terminal'],k=K.indexOf(L.skin)<0?'classic':L.skin,r=document.documentElement;r.setAttribute('data-skin',k);if(L.ts==='s'||L.ts==='l')r.setAttribute('data-ts',L.ts);if(L.hints===false)r.setAttribute('data-hints','off');r.setAttribute('data-theme',D.indexOf(k)>=0?'dark':L.scheme==='light'||L.scheme==='dark'?L.scheme:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}}catch(e){}</script>
 <title>Omni Gacha Roller</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23e5332a'/%3E%3Cpath d='M2 16a14 14 0 0 1 28 0z' fill='%23fff'/%3E%3Crect x='2' y='14.6' width='28' height='2.8' fill='%23a3231c'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23dc3128'/%3E%3Cpath d='M2 16a14 14 0 0 1 28 0z' fill='%23fff'/%3E%3Crect x='2' y='14.6' width='28' height='2.8' fill='%23a3231c'/%3E%3C/svg%3E">
 <meta name="description" content="An unofficial fan-made roller for the Omni Gacha. Pull items with tokens, roll curses, quests and challenges, and keep a run for each character.">
 <meta property="og:title" content="Omni Gacha Roller">
 <meta property="og:description" content="An unofficial fan-made roller for the Omni Gacha, built from the Omni Gacha Developer Sheet.">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#e5332a">
+<meta name="theme-color" content="#dc3128">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=M+PLUS+Rounded+1c:wght@400;700;800&display=swap">
@@ -49,7 +49,7 @@ try{var L=JSON.parse(localStorage.getItem('omni-gacha-look')||'null');if(L&&type
    COLOUR  white ground (night #141016); the machine's colour floods the top band; rank colours mark everything rolled
    TYPE    Dela Gothic One for marks, ranks and tokens + M PLUS Rounded 1c for reading
    LAYOUT  laptop: machine beside its odds, token rack and pull on the left (sticky), cards on the right, run and how-it-works below; phone: band, machine beside odds, rack, pull, card */
-:root{--err:#c81e1e;--bg:#fff;--ink:#18141b;--mut:#625b66;--line:#e8e3e5;--pan:#f7f3f2;--g1:#ffffff;--g2:#e4ebf0;--sh:rgba(60,20,20,.16);--de:rgba(0,0,0,.12);--hbar:#e5332a;--hink:#fff;--stg:rgba(9,6,14,.96);color-scheme:light dark}
+:root{--err:#c81e1e;--bg:#fff;--ink:#18141b;--mut:#625b66;--line:#e8e3e5;--pan:#f7f3f2;--g1:#ffffff;--g2:#e4ebf0;--sh:rgba(60,20,20,.16);--de:rgba(0,0,0,.12);--hbar:#dc3128;--hink:#fff;--stg:rgba(9,6,14,.96);color-scheme:light dark}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--err:#f87171;--bg:#141016;--ink:#f4f0f5;--mut:#aea5b2;--line:#322b36;--pan:#1e1922;--g1:#3d3744;--g2:#1c1820;--sh:rgba(0,0,0,.55);--de:rgba(255,255,255,.16);--hbar:#8c2119}}
 :root[data-theme=dark]{--err:#f87171;--bg:#141016;--ink:#f4f0f5;--mut:#aea5b2;--line:#322b36;--pan:#1e1922;--g1:#3d3744;--g2:#1c1820;--sh:rgba(0,0,0,.55);--de:rgba(255,255,255,.16);--hbar:#8c2119;color-scheme:dark}
 :root[data-theme=light]{color-scheme:light}
@@ -59,7 +59,7 @@ html.lock{overflow:hidden}
 html{-webkit-tap-highlight-color:transparent;overflow-x:hidden}
 .coin:active i{transform:scale(.92)}
 .btn:active,.tg button:active,.seg button:active,.rtabs button:active,.tabs button:active,.jump:active,.fchip:active,.mlink:active,.mini:active,.sq:active,.igt:active,.hb:active,.av:active,.tmain:active,.tinfo:active,.sndt:active{opacity:.78}
-body{--mc:#e5332a;--mcd:#a3231c;--mi:#fff;margin:0;background:var(--bg);color:var(--ink);font:calc(16px * var(--ts))/1.55 "M PLUS Rounded 1c",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+body{--mc:#dc3128;--mcd:#a3231c;--mi:#fff;margin:0;background:var(--bg);color:var(--ink);font:calc(16px * var(--ts))/1.55 "M PLUS Rounded 1c",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
 body[data-mode=curses]{--mc:#2d2633;--mcd:#141017}
 body[data-mode=quests]{--mc:#f2b705;--mcd:#b88400;--mi:#1d1600}
 body[data-mode=challenges]{--mc:#1f6feb;--mcd:#144fae}
@@ -68,6 +68,10 @@ button,select{font:inherit;color:inherit}
 a{color:inherit;text-underline-offset:3px}
 .wrap{max-width:1240px;margin:0 auto;padding-left:max(16px,4vw,env(safe-area-inset-left,0px));padding-right:max(16px,4vw,env(safe-area-inset-right,0px))}
 header.top{--hb:var(--hbar);--hi:var(--hink);background:var(--hb);color:var(--hi)}
+/* the header sticks with its tab row in view (pinHdr works out --hdrT), slides away while you scroll down and comes back on the way up */
+header.top{position:sticky;top:var(--hdrT,0px);z-index:28}
+header.top.hid{transform:translateY(-100%)}
+header.top.now,html.lock header.top{transition:none!important}
 /* Opened from the home screen (html.sa, set by the script in the head), iOS 26 colours the status bar
    from an opaque fixed bar at the top of the page, so a thin bar in the header red stays there.
    Sticky bars sit below it. */
@@ -102,7 +106,7 @@ header.top :focus-visible{outline-color:var(--hi)}
 .avn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @media (max-width:600px){#hb{display:none}.avn{display:none}.av{padding:3px;border-width:0}.av .mono{width:38px;height:38px}.rb{padding:3px 12px 3px 3px}.rbn{top:-7px;left:25px}}
 .play{display:grid;gap:24px 40px;padding-top:20px;padding-bottom:36px}
-@media (min-width:760px){.play{grid-template-columns:minmax(300px,440px) minmax(0,1fr);align-items:start}.mcol{position:sticky;top:calc(12px + var(--sb))}}
+@media (min-width:760px){.play{grid-template-columns:minmax(300px,440px) minmax(0,1fr);align-items:start}.mcol{position:sticky;top:calc(12px + max(var(--sb),var(--navh,0px)));transition:top .25s ease}}
 .rig{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:14px;align-items:center}
 .mach{height:clamp(230px,26vw,330px)}
 .mach svg{display:block;width:100%;height:100%}
@@ -138,6 +142,11 @@ header.top :focus-visible{outline-color:var(--hi)}
 .pull.alt{background:var(--bg);color:var(--ink);box-shadow:inset 0 0 0 2px var(--mc),0 4px 0 var(--mcd)}
 .pull:disabled{opacity:.5;cursor:default;transform:none}
 .note{margin:10px 0 0;font-size:calc(14px * var(--ts));color:var(--mut)}
+/* headings and short lines break evenly instead of leaving one word on a line of its own */
+h1,h2,h3,.eh,.stage-t,.stage-h,header.top p,.lede,.card h3{text-wrap:balance}
+p,li,dd{text-wrap:pretty}
+/* Help text: Hide in the menu's settings drops the grey notes that explain how things work */
+:root[data-hints=off] .hint{display:none!important}
 details.fl{margin-top:16px;border:1px solid var(--line);border-radius:16px;background:var(--pan)}
 details.fl summary{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:0 16px;min-height:48px;cursor:pointer;font-weight:800;list-style:none}
 details.fl summary::-webkit-details-marker{display:none}
@@ -251,7 +260,7 @@ div.mini{cursor:default}
 .rxa .btn.sm{min-height:34px;padding:0 12px;font-size:calc(13px * var(--ts))}
 .rxn{margin:0 0 9px;font-size:calc(12px * var(--ts));line-height:1.4}
 .rxc{margin-top:12px}
-.rtabs{position:sticky;top:var(--sb);z-index:5;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-top:18px;padding:10px 0;background:var(--bg);border-bottom:1px solid var(--line)}
+.rtabs{position:sticky;top:max(var(--sb),var(--navh,0px));transition:top .25s ease;z-index:5;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-top:18px;padding:10px 0;background:var(--bg);border-bottom:1px solid var(--line)}
 .rtabs::-webkit-scrollbar{display:none}
 .rtabs button{flex:none;appearance:none;border:1.5px solid var(--line);background:var(--bg);border-radius:99px;min-height:42px;padding:0 15px;font-weight:800;font-size:calc(15px * var(--ts));cursor:pointer;white-space:nowrap}
 .rtabs button[aria-selected=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
@@ -301,7 +310,7 @@ details.more summary span{margin-left:auto}
 .btn.sm{min-height:40px;padding:0 14px;font-size:calc(14px * var(--ts))}
 /* run page item sections */
 #ilist{display:grid;gap:18px}
-.igrp{display:grid;gap:8px;scroll-margin-top:calc(80px + var(--sb))}
+.igrp{display:grid;gap:8px;scroll-margin-top:calc(80px + max(var(--sb),var(--navh,0px)))}
 .igh{margin:0}
 .igt{appearance:none;width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"n c" "s c";column-gap:12px;align-items:center;min-height:50px;padding:6px 2px 8px;border:0;border-bottom:1.5px solid var(--line);background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
 .ign{grid-area:n;display:flex;align-items:center;gap:8px;font-size:calc(18px * var(--ts));font-weight:800;line-height:1.2}
@@ -310,6 +319,11 @@ details.more summary span{margin-left:auto}
 .igt .chev{grid-area:c;font-size:calc(13px * var(--ts));color:var(--mut);font-weight:700}
 .igm{justify-self:start}
 .jumps{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -2px;padding:2px}
+/* on a wide screen every chip fits on its rows; on a phone the row scrolls, and fades at an edge it can still scroll to */
+@media (min-width:760px){.jumps{flex-wrap:wrap;overflow:visible}}
+.jumps.fr{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 44px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 44px),transparent)}
+.jumps.fl{-webkit-mask-image:linear-gradient(90deg,transparent,#000 44px);mask-image:linear-gradient(90deg,transparent,#000 44px)}
+.jumps.fl.fr{-webkit-mask-image:linear-gradient(90deg,transparent,#000 44px,#000 calc(100% - 44px),transparent);mask-image:linear-gradient(90deg,transparent,#000 44px,#000 calc(100% - 44px),transparent)}
 .jumps:empty{display:none}
 .jumps::-webkit-scrollbar{display:none}
 .jump{flex:none;appearance:none;display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:99px;min-height:38px;padding:0 12px;font:inherit;font-size:calc(14px * var(--ts));font-weight:800;cursor:pointer;white-space:nowrap}
@@ -336,9 +350,11 @@ details.more summary span{margin-left:auto}
 .mdd{display:none}
 @media (min-width:1100px){
   .runpg>*{max-width:none}
-  .runpg .rph,.aboutpg>*{max-width:900px}
+  /* the run, entry and build pages' top box spans the page like the lists under it; How it works keeps a reading width */
+  .aboutpg>*{max-width:900px}
+  .pban .lede{max-width:72ch}
   .md{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;align-items:start}
-  .mdd{display:block;position:sticky;top:calc(78px + var(--sb));max-height:calc(100vh - 92px - var(--sb));overflow:auto;overscroll-behavior:contain;border-radius:20px}
+  .mdd{display:block;position:sticky;top:calc(78px + max(var(--sb),var(--navh,0px)));max-height:calc(100vh - 92px - max(var(--sb),var(--navh,0px)));transition:top .25s ease,max-height .25s ease;overflow:auto;overscroll-behavior:contain;border-radius:20px}
   .mini.picked{border-color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink);background:var(--pan)}
   .md .itool{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
   .md .itool input[type=search]{grid-column:1/-1}
@@ -392,7 +408,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .foot2 .fcred{color:var(--ink);font-size:calc(14px * var(--ts))}
 .foot2 .lnk{min-height:0;font-size:inherit;color:inherit}
 .credl{margin:0;padding-left:1.15em;display:grid;gap:6px}
-#credbox{scroll-margin-top:calc(84px + var(--sb))}
+#credbox{scroll-margin-top:calc(84px + max(var(--sb),var(--navh,0px)))}
 .tags .nst{background:var(--rf);color:var(--rc);border-color:var(--rf)}
 .nsm{display:inline-block;margin-left:7px;padding:2px 6px 1px;border-radius:99px;background:var(--ink);color:var(--bg);font-size:calc(10.5px * var(--ts));font-weight:800;letter-spacing:.04em;line-height:1.25;vertical-align:2px}
 .fchip.nsc{background:var(--ink);color:var(--bg)}
@@ -401,10 +417,19 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .nsask p{margin:0;font-size:calc(14px * var(--ts));line-height:1.45}
 .nsask .acts{display:flex;flex-wrap:wrap;gap:8px}
 .bbox{width:100%;min-height:140px;font:calc(12px * var(--ts))/1.4 ui-monospace,monospace;border:1.5px solid var(--line);border-radius:12px;padding:10px;background:var(--pan);color:var(--ink)}
-.toast{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom,0px));transform:translate(-50%,160%);visibility:hidden;display:flex;align-items:center;gap:10px;width:max-content;max-width:min(520px,calc(100% - 24px));background:var(--ink);color:var(--bg);padding:8px 8px 8px 16px;border-radius:16px;font-size:calc(14px * var(--ts));font-weight:700;transition:transform .25s ease,visibility .25s;z-index:60}
-.toast.on{transform:translate(-50%,0);visibility:visible}
+.toast{--tx:-50%;position:fixed;left:50%;right:auto;top:auto;bottom:max(16px,env(safe-area-inset-bottom,0px));transform:translate(var(--tx),160%);visibility:hidden;display:flex;align-items:center;gap:10px;width:max-content;max-width:min(520px,calc(100% - 24px));background:var(--ink);color:var(--bg);padding:8px 8px 8px 16px;border-radius:16px;font-size:calc(14px * var(--ts));font-weight:700;transition:transform .25s ease,visibility .25s,opacity .15s;z-index:60;box-shadow:0 8px 26px rgba(0,0,0,.25)}
+/* placeToast picks the spot: top or bottom, and on wide screens the middle or either edge of the content */
+.toast[data-at=top]{top:max(calc(10px + max(var(--sb),var(--navh,0px))),env(safe-area-inset-top,0px));bottom:auto;transform:translate(var(--tx),-180%)}
+.toast[data-x=end]{--tx:0px;left:auto;right:calc(max(0px,(100vw - 1240px) / 2) + max(16px,4vw))}
+.toast[data-x=start]{--tx:0px;left:calc(max(0px,(100vw - 1240px) / 2) + max(16px,4vw));right:auto}
+.toast[data-at=y]{top:var(--ty);bottom:auto;transform:translate(var(--tx),0) scale(.92);opacity:0}
+.toast[data-at=y].on{transform:translate(var(--tx),0);opacity:1}
+.toast.mv{opacity:0;transition:none}
+.toast.on{transform:translate(var(--tx),0);visibility:visible}
 .toast{cursor:pointer}
-@media (max-width:759px){.toast{top:max(calc(10px + var(--sb)),env(safe-area-inset-top,0px));bottom:auto;transform:translate(-50%,-180%);padding:6px 6px 6px 14px;font-size:calc(13px * var(--ts));border-radius:14px;box-shadow:0 8px 26px rgba(0,0,0,.25)}.toast.on{transform:translate(-50%,0)}.toast button{min-height:36px;padding:0 12px}}
+@media (max-width:759px){.toast{padding:6px 6px 6px 14px;font-size:calc(13px * var(--ts));border-radius:14px}.toast button{min-height:36px;padding:0 12px}
+  /* the result lands a little below the top, leaving room for a toast above it (the tab bar slides away as the page scrolls down to it) */
+  #result{scroll-margin-top:calc(74px + var(--sb))}}
 .toast button{appearance:none;border:0;border-radius:12px;min-height:40px;padding:0 14px;background:var(--bg);color:var(--ink);font-weight:800;cursor:pointer;flex:none}
 .r0{--rc:#d4d4d8;--rf:#18181b;--rp:#a1a1aa}.r1{--rc:#84cc16;--rf:#1a2e05;--rp:#84cc16}.r2{--rc:#14b8a6;--rf:#042f2e;--rp:#14b8a6}.r3{--rc:#2563eb;--rf:#fff;--rp:#3b82f6}.r4{--rc:#7c3aed;--rf:#fff;--rp:#8b5cf6}
 .r5{--rc:#db2777;--rf:#fff;--rp:#ec4899}.r6{--rc:#f97316;--rf:#1f0d00;--rp:#f97316}.r7{--rc:#fbbf24;--rf:#271a00;--rp:#f59e0b}.r8{--rc:#27272a;--rf:#fff;--rp:#a1a1aa}.r9{--rc:#120c1c;--rf:#fff;--rp:#c76bff}
@@ -522,6 +547,10 @@ button.cpick{cursor:pointer}
 .tmain{appearance:none;border:0;background:none;color:inherit;font:inherit;cursor:pointer;width:100%;min-height:150px;display:grid;justify-items:center;align-content:start;gap:6px;padding:14px 8px 12px;border-radius:16px;text-align:center}
 .tcat{font-size:calc(11.5px * var(--ts));font-weight:700;line-height:1.2;color:rgba(255,255,255,.62)}
 .tinfo{position:absolute;z-index:2;top:5px;right:5px;width:28px;height:28px;border-radius:50%;border:0;display:grid;place-items:center;background:rgba(255,255,255,.16);color:#fff;font:800 calc(14px * var(--ts))/1 "M PLUS Rounded 1c",system-ui,sans-serif;cursor:pointer}
+/* the corner button discards a capsule (×), and brings a marked one back (↺); bigger than it looks, for thumbs */
+.tdx{width:34px;height:34px;top:3px;right:3px;font-size:calc(19px * var(--ts));line-height:1}
+.tdx::after{content:"";position:absolute;inset:-6px}
+.tile.on .tdx{background:#fff;color:#18141b}
 .tinfo::after{content:"";position:absolute;inset:-7px}
 .tile.top{box-shadow:inset 0 0 0 2px var(--rp)}
 .tile .bd{width:48px;height:48px;font-size:calc(15px * var(--ts))}
@@ -543,7 +572,7 @@ button.cpick{cursor:pointer}
 .tcap .tb{bottom:0;border-radius:0 0 26px 26px;background:#cfd2dc}
 
 /* motion, set by the Animations choice */
-.anim-full header.top,.anim-gentle header.top{transition:background-color .35s}
+.anim-full header.top,.anim-gentle header.top{transition:background-color .35s,transform .25s ease}
 .anim-full .mc,.anim-full .mcd,.anim-gentle .mc,.anim-gentle .mcd{transition:fill .35s}
 .anim-full .turn #crank{animation:turn .65s cubic-bezier(.45,0,.25,1)}
 .anim-full .turn #caps{animation:jig .65s ease-in-out}
@@ -848,7 +877,6 @@ div.hhead{cursor:default}
 :root[data-skin=cosmic] body{--mc:#6b3dff;--mcd:#3b1fb3;--mi:#fff;background-image:radial-gradient(1.3px 1.3px at 20px 30px,#fff,transparent),radial-gradient(1px 1px at 90px 120px,rgba(255,255,255,.8),transparent),radial-gradient(1.6px 1.6px at 160px 60px,rgba(255,255,255,.95),transparent),radial-gradient(1px 1px at 215px 190px,rgba(255,255,255,.6),transparent),radial-gradient(1.3px 1.3px at 60px 222px,rgba(205,195,255,.9),transparent),radial-gradient(1px 1px at 250px 22px,rgba(255,255,255,.7),transparent),radial-gradient(900px 500px at 85% -10%,rgba(120,80,255,.2),transparent 60%),radial-gradient(700px 420px at 0% 100%,rgba(255,95,109,.11),transparent 60%);background-size:260px 260px,260px 260px,260px 260px,260px 260px,260px 260px,260px 260px,auto,auto}
 :root[data-skin=cosmic] body[data-mode=curses]{--mc:#241b5e;--mcd:#0b0826;--mi:#e0dbff}
 :root[data-skin=cosmic] body[data-mode=quests]{--mc:#ff8a3d;--mcd:#c7581a;--mi:#1a0a00}
-:root[data-skin=cosmic] header.top{position:relative}
 :root[data-skin=cosmic] header.top::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,#ff5f6d,#ffc371,#47e891,#4fa8ff,#c76bff)}
 :root[data-skin=cosmic] h1{background:linear-gradient(90deg,#ff8a95,#ffd59a,#8ff0b6,#9cc9ff,#dcaaff);-webkit-background-clip:text;background-clip:text;color:transparent}
 :root[data-skin=cosmic] .card,:root[data-skin=cosmic] .mini,:root[data-skin=cosmic] .pban{box-shadow:0 12px 32px -14px rgba(120,80,255,.5)}
@@ -896,7 +924,7 @@ div.hhead{cursor:default}
 .skin .skw{position:relative;display:block;width:100%;aspect-ratio:4/3;border-radius:12px;box-shadow:inset 0 0 0 1px rgba(128,128,128,.35)}
 .skin[aria-checked=true] .skw{box-shadow:0 0 0 2.5px var(--bg),0 0 0 5px var(--ink)}
 .skin[aria-checked=true] .skw::after{content:"✓";position:absolute;right:4px;bottom:4px;width:18px;height:18px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:calc(11px * var(--ts));line-height:18px;text-align:center}
-.sk-classic .skw{background:radial-gradient(circle at 26% 66%,#e5332a 0 5px,transparent 5.5px),radial-gradient(circle at 50% 66%,#2d2633 0 5px,transparent 5.5px),radial-gradient(circle at 74% 66%,#f2b705 0 5px,transparent 5.5px),linear-gradient(#e5332a 0 30%,#fff 30%)}
+.sk-classic .skw{background:radial-gradient(circle at 26% 66%,#dc3128 0 5px,transparent 5.5px),radial-gradient(circle at 50% 66%,#2d2633 0 5px,transparent 5.5px),radial-gradient(circle at 74% 66%,#f2b705 0 5px,transparent 5.5px),linear-gradient(#dc3128 0 30%,#fff 30%)}
 .sk-arcade .skw{background:radial-gradient(circle at 26% 66%,#ff2fbf 0 5px,transparent 5.5px),radial-gradient(circle at 50% 66%,#6d3bff 0 5px,transparent 5.5px),radial-gradient(circle at 74% 66%,#19e3ff 0 5px,transparent 5.5px),linear-gradient(#120f2b 0 28%,#ff4fd8 28% 31%,#0b0a16 31%)}
 .sk-shop .skw{background:radial-gradient(circle at 26% 66%,#ff8fbd 0 5px,transparent 5.5px),radial-gradient(circle at 50% 66%,#b9a3e3 0 5px,transparent 5.5px),radial-gradient(circle at 74% 66%,#8fe3c6 0 5px,transparent 5.5px),linear-gradient(#ffb3d1 0 30%,#fff8fb 30%)}
 .sk-eldritch .skw{background:radial-gradient(circle at 26% 66%,#4a2363 0 5px,transparent 5.5px),radial-gradient(circle at 50% 66%,#2f7a3c 0 5px,transparent 5.5px),radial-gradient(circle at 74% 66%,#9dff6b 0 5px,transparent 5.5px),linear-gradient(#170c20 0 30%,#0c0910 30%)}
@@ -1066,7 +1094,7 @@ html.vt-theme::view-transition-new(hdr),html.vt-theme::view-transition-group(hdr
     <ol class="flow" aria-label="How a pull works">
       <li><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M22 4l5.3 11.5 12.7 1.4-9.4 8.5 2.6 12.4L22 31.6l-11.2 6.2 2.6-12.4L4 16.9l12.7-1.4z" fill="#f59e0b"/></svg><b>Do something notable</b><span>Win a fight, rob a guarded bank, save a city.</span></li>
       <li><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="14" fill="#fff"/><g fill="none" stroke-width="6"><circle cx="22" cy="22" r="17" stroke="#14b8a6" stroke-dasharray="34.4 106.8" transform="rotate(92 22 22)"/><circle cx="22" cy="22" r="17" stroke="#2563eb" stroke-dasharray="34.4 106.8" transform="rotate(212 22 22)"/><circle cx="22" cy="22" r="17" stroke="#7c3aed" stroke-dasharray="34.4 106.8" transform="rotate(-28 22 22)"/></g><text x="22" y="27" text-anchor="middle" font-family="Dela Gothic One, sans-serif" font-size="12" fill="#042f2e">3★</text></svg><b>Earn a token</b><span>Harder deeds earn more stars, from 1★ up to EX★.</span></li>
-      <li><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="17" fill="#e5332a"/><path d="M5 22a17 17 0 0 1 34 0z" fill="#fff" fill-opacity=".88"/><rect x="4" y="20" width="36" height="4" rx="2" fill="#a3231c"/></svg><b>Pull</b><span>The token pulls one random item from its three ranks.</span></li>
+      <li><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="17" fill="#dc3128"/><path d="M5 22a17 17 0 0 1 34 0z" fill="#fff" fill-opacity=".88"/><rect x="4" y="20" width="36" height="4" rx="2" fill="#a3231c"/></svg><b>Pull</b><span>The token pulls one random item from its three ranks.</span></li>
       <li><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="9" y="4" width="26" height="36" rx="5" fill="#7c3aed"/><text x="22" y="29" text-anchor="middle" font-family="Dela Gothic One, sans-serif" font-size="16" fill="#fff">B</text></svg><b>Keep what drops</b><span>The item's rank comes from its eight stats.</span></li>
     </ol>
     <div class="rtabs" role="tablist" aria-label="How it works">
@@ -1150,7 +1178,7 @@ html.vt-theme::view-transition-new(hdr),html.vt-theme::view-transition-group(hdr
       </div></details>
     </div>
     <div class="rpanel" id="ap-tables" role="tabpanel" aria-labelledby="at-tables" hidden>
-      <p class="note lead">These come from the developer sheet's Info Page, with how many items, curses and quests each row covers.</p>
+      <p class="note lead hint">These come from the developer sheet's Info Page, with how many items, curses and quests each row covers.</p>
       <div id="rulesBody"><p class="note">Loading the sheet…</p></div>
     </div>
   </div>
@@ -1237,10 +1265,10 @@ const BYID=new Map(),BYNAME=new Map(),CBYN=new Map(),QBYN=new Map();
 
 /* ---------- saved state: characters, each with their own run ---------- */
 const LS2='omni-gacha-v2',LS1='omni-gacha-run-v1';
-const CHC=[['#e5332a','#fff','Red','#a3231c'],['#f97316','#1f0d00','Orange','#c2410c'],['#f2b705','#1d1600','Yellow','#b88400'],['#16a34a','#fff','Green','#166534'],['#0891b2','#fff','Teal','#155e75'],['#2563eb','#fff','Blue','#1e40af'],['#7c3aed','#fff','Violet','#5b21b6'],['#db2777','#fff','Pink','#9d174d']];
+const CHC=[['#dc3128','#fff','Red','#a3231c'],['#f97316','#1f0d00','Orange','#c2410c'],['#f2b705','#1d1600','Yellow','#b88400'],['#16a34a','#fff','Green','#166534'],['#0891b2','#fff','Teal','#155e75'],['#2563eb','#fff','Blue','#1e40af'],['#7c3aed','#fff','Violet','#5b21b6'],['#db2777','#fff','Pink','#9d174d']];
 /* themes: four of them are always dark */
 const SKINS=[{id:'classic',name:'Classic'},{id:'arcade',name:'Midnight Arcade',dark:1},{id:'shop',name:'Capsule Shop'},{id:'eldritch',name:'Eldritch',dark:1},{id:'paper',name:'Paper Catalogue'},{id:'cosmic',name:'Cosmic',dark:1},{id:'terminal',name:'Terminal',dark:1},{id:'contrast',name:'High Contrast'}];
-const blankPrefs=()=>({skin:'classic',scheme:'auto',ts:'m',motion:false,hist:true,luck:true,share:true,tour:false,mode:'items',tier:2,anim:'auto',sound:'full',nsfw:'off',adult:false,xcats:[],xgen:[],tags:[],series:[],smode:'only',skip:false,xfam:[],xint:[],xtgt:[],xqr:[]});
+const blankPrefs=()=>({skin:'classic',scheme:'auto',ts:'m',hints:true,motion:false,hist:true,luck:true,share:true,tour:false,mode:'items',tier:2,anim:'auto',sound:'full',nsfw:'off',adult:false,xcats:[],xgen:[],tags:[],series:[],smode:'only',skip:false,xfam:[],xint:[],xtgt:[],xqr:[]});
 let keyN=0;
 const newKey=()=>Date.now().toString(36)+'-'+(keyN++).toString(36)+'-'+Math.floor(Math.random()*1e6).toString(36);
 const newCid=()=>'c'+Date.now().toString(36)+(keyN++).toString(36)+Math.floor(Math.random()*46656).toString(36);
@@ -1267,7 +1295,7 @@ function normPrefs(p){
   if(!['auto','full','gentle','off'].includes(o.anim))o.anim='auto';
   if(!['full','soft','off'].includes(o.sound))o.sound='full';
   if(!SKINS.some(x=>x.id===o.skin))o.skin='classic';if(!['auto','light','dark'].includes(o.scheme))o.scheme='auto';
-  if(!['s','m','l'].includes(o.ts))o.ts='m';o.hist=o.hist!==false;o.luck=o.luck!==false;o.share=o.share!==false;o.tour=!!o.tour;o.motion=!!o.motion;
+  if(!['s','m','l'].includes(o.ts))o.ts='m';o.hints=o.hints!==false;o.hist=o.hist!==false;o.luck=o.luck!==false;o.share=o.share!==false;o.tour=!!o.tour;o.motion=!!o.motion;
   o.adult=!!o.adult;if(!['off','on','only'].includes(o.nsfw)||!o.adult)o.nsfw='off';
   o.tier=Math.min(7,Math.max(0,o.tier|0));o.skip=!!o.skip;o.smode=o.smode==='skip'?'skip':'only';
   return o;
@@ -1414,8 +1442,8 @@ const skinOf=id=>SKINS.find(x=>x.id===id)||SKINS[0];
 const lookScheme=()=>{const p=PR();return skinOf(p.skin).dark?'dark':p.scheme==='light'||p.scheme==='dark'?p.scheme:DM.matches?'dark':'light'};
 function applyLook(){
   const p=PR(),de=document.documentElement;
-  de.setAttribute('data-skin',skinOf(p.skin).id);de.setAttribute('data-theme',lookScheme());de.setAttribute('data-ts',p.ts);fitHdr();
-  try{localStorage.setItem('omni-gacha-look',JSON.stringify({skin:p.skin,scheme:p.scheme,ts:p.ts}))}catch(e){}
+  de.setAttribute('data-skin',skinOf(p.skin).id);de.setAttribute('data-theme',lookScheme());de.setAttribute('data-ts',p.ts);de.setAttribute('data-hints',p.hints?'on':'off');fitHdr();
+  try{localStorage.setItem('omni-gacha-look',JSON.stringify({skin:p.skin,scheme:p.scheme,ts:p.ts,hints:p.hints}))}catch(e){}
   const m=document.querySelector('meta[name=theme-color]');if(m){const c=getComputedStyle(de).getPropertyValue('--hbar').trim();if(c)m.setAttribute('content',c)}
 }
 function changeLook(fn){
@@ -1692,8 +1720,10 @@ const keepLabel=sp=>{const n=sp.list.length,m=sp.dis?sp.dis.size:0;return !m?`Ke
 function updKeep(sp){const k=$('#skeep'),d=$('#sdisall');if(k)k.textContent=keepLabel(sp);if(d)d.hidden=sp.dis.size===sp.list.length}
 function setMark(sp,k,on){
   if(on)sp.dis.add(k);else sp.dis.delete(k);
-  const i=sp.list.findIndex(x=>x.k===k),w=$('#tw'+i),t=$('#tl'+i);
-  if(w)w.classList.toggle('on',on);if(t)t.setAttribute('aria-pressed',String(on));
+  const i=sp.list.findIndex(x=>x.k===k),w=$('#tw'+i),t=$('#td'+i),x=sp.list[i];
+  if(w)w.classList.toggle('on',on);
+  /* the corner button discards, and once marked it brings the capsule back */
+  if(t&&x){t.setAttribute('aria-pressed',String(on));t.setAttribute('aria-label',`${on?'Keep':'Discard'} ${x.it.name}`);t.firstChild.textContent=on?'↺':'×'}
   updKeep(sp);
 }
 /* a ten-pull capsule's full card, shown over the tiles */
@@ -1710,7 +1740,7 @@ function openTView(i){
   v.classList.remove('grow');if(m!=='off'){void v.offsetWidth;v.classList.add('grow')}
   const b=$('#tback');if(b)b.focus({preventScroll:true});
 }
-function closeTView(){const v=$('#tview'),sp=V.stage;if(!v||v.hidden)return;v.hidden=true;v.innerHTML='';const i=sp?sp.tv:null;if(sp)sp.tv=null;const t=i!=null&&$('#ti'+i);if(t)t.focus({preventScroll:true})}
+function closeTView(){const v=$('#tview'),sp=V.stage;if(!v||v.hidden)return;v.hidden=true;v.innerHTML='';const i=sp?sp.tv:null;if(sp)sp.tv=null;const t=i!=null&&$('#tl'+i);if(t)t.focus({preventScroll:true})}
 function openStage(sp){
   const mode=animMode();
   if(mode==='off'){V.busy=false;setTimeout(()=>revealSfx(sp),220);sp.after&&sp.after(sp);renderControls();V.pop=null;return}
@@ -1735,7 +1765,7 @@ function openStage(sp){
     sp.order=order;sp.last=last;sp.lup=lup;
     if(last)st.style.cssText=`--rd:${rd}s`;
     if(mode==='full'&&best>=5)html+=`<div class="orb rays-only" aria-hidden="true"><div class="rays"></div></div>${best>=7?'<div class="sfl" aria-hidden="true"></div>':''}`;
-    html+=`<div class="stage-in" id="stageIn"><div class="stage-hd"><p class="stage-t">${sp.title}</p><p class="stage-h">Tap a capsule to discard it. Hold it to read it.</p></div><div class="tiles">${order.map((i,pos)=>{const x=sp.list[i],feat=i===fi;return `<div class="tile r${x.it.rank}${x.it.rank===best?' top':''}${feat?' feat':''}${feat&&last?` last${lup?' up':''}`:''}" id="tw${i}" style="--d:${(pos*.14).toFixed(2)}s${feat&&last?`;--k:${LAST_K}s`:''}"><button type="button" class="tmain" id="tl${i}" data-act="tdis" data-k="${esc(x.k)}" aria-pressed="false" aria-label="Discard ${esc(x.it.name)}, rank ${RANKS[x.it.rank]}${feat?', your best pull':''}"><span class="tcap" aria-hidden="true">${feat&&last?`<i class="tgl"></i>${lup?`<i class="tgl fk r${fakeRank(x.it.rank)}"></i>`:''}`:''}<i class="tt"></i><i class="tb"></i></span>${feat&&last?`<span class="tfx" aria-hidden="true"><i class="tburst"></i>${x.it.rank>=6?Array.from({length:8},(_,j)=>`<i class="tsp" style="--a:${j*45+15}deg"></i>`).join(''):''}</span>`:''}<span class="bd">${RANKS[x.it.rank]}</span>${feat?'<span class="tbest">Best pull</span>':''}<b>${esc(x.it.name)}</b><small class="tcat">${esc(x.it.category)}${x.it.nsfw?', NSFW':''}</small><span class="tx" aria-hidden="true">Discard</span></button><button type="button" class="tinfo" id="ti${i}" data-act="tinfo" data-i="${i}" aria-label="Details for ${esc(x.it.name)}">i</button></div>`}).join('')}</div><div class="acts"><button type="button" class="btn" id="skeep" data-act="skeep">${keepLabel(sp)}</button><button type="button" class="btn sec" id="sdisall" data-act="sdisall">Discard all</button></div></div>`;
+    html+=`<div class="stage-in" id="stageIn"><div class="stage-hd"><p class="stage-t">${sp.title}</p><p class="stage-h hint">Tap a capsule to read it. Tap its × to discard it.</p></div><div class="tiles">${order.map((i,pos)=>{const x=sp.list[i],feat=i===fi;return `<div class="tile r${x.it.rank}${x.it.rank===best?' top':''}${feat?' feat':''}${feat&&last?` last${lup?' up':''}`:''}" id="tw${i}" style="--d:${(pos*.14).toFixed(2)}s${feat&&last?`;--k:${LAST_K}s`:''}"><button type="button" class="tmain" id="tl${i}" data-act="tinfo" data-i="${i}" aria-label="${esc(x.it.name)}, rank ${RANKS[x.it.rank]}${feat?', your best pull':''}. Open its card"><span class="tcap" aria-hidden="true">${feat&&last?`<i class="tgl"></i>${lup?`<i class="tgl fk r${fakeRank(x.it.rank)}"></i>`:''}`:''}<i class="tt"></i><i class="tb"></i></span>${feat&&last?`<span class="tfx" aria-hidden="true"><i class="tburst"></i>${x.it.rank>=6?Array.from({length:8},(_,j)=>`<i class="tsp" style="--a:${j*45+15}deg"></i>`).join(''):''}</span>`:''}<span class="bd">${RANKS[x.it.rank]}</span>${feat?'<span class="tbest">Best pull</span>':''}<b>${esc(x.it.name)}</b><small class="tcat">${esc(x.it.category)}${x.it.nsfw?', NSFW':''}</small><span class="tx" aria-hidden="true">Discard</span></button><button type="button" class="tinfo tdx" id="td${i}" data-act="tdis" data-k="${esc(x.k)}" aria-pressed="false" aria-label="Discard ${esc(x.it.name)}"><span aria-hidden="true">×</span></button></div>`}).join('')}</div><div class="acts"><button type="button" class="btn" id="skeep" data-act="skeep">${keepLabel(sp)}</button><button type="button" class="btn sec" id="sdisall" data-act="sdisall">Discard all</button></div></div>`;
   }
   st.innerHTML=html;
   st.hidden=false;document.documentElement.classList.add('lock');
@@ -1829,6 +1859,7 @@ function plusAt(r,text){
   an.onfinish=an.oncancel=()=>el.remove();
 }
 function runFly(f){
+  hideHdr(false,true);
   const tab=$('#tab-run'),tr=rectOf(tab),fin=()=>{if(V.rbHold!=null){V.rbHold=null;renderRunBtn()}};
   if(!tr||!document.body.animate||animMode()!=='full'){fin();return}
   const tx=tr.left+tr.width/2,ty=Math.max(16,tr.top+tr.height/2),n=f.items.length;let landed=0;
@@ -1893,20 +1924,20 @@ function renderControls(){
 ${chipsHTML(P)}
       <p class="earn"><b>Earn ${aan(T.k)} ${T.k} token:</b> ${esc(T.earn)}.</p>
       <div class="prow"><button type="button" class="pull" id="pull1" data-act="pull" data-n="1"${dis}>${loaded?'Pull':'Loading…'}</button><button type="button" class="pull alt" id="pull10" data-act="pull" data-n="10" aria-label="Pull 10 times"${dis}>×10</button></div>
-      <p class="note">${have?`Pulling for ${nm}, who has ${have} ${T.k} token${have>1?'s':''}. Pulls spend those first.`:`Pulling for ${nm}, who has no ${T.k} tokens, so these pulls are free.`}</p>${filtersHTML()}`;
+      <p class="note hint">${have?`Pulling for ${nm}, who has ${have} ${T.k} token${have>1?'s':''}. Pulls spend those first.`:`Pulling for ${nm}, who has no ${T.k} tokens, so these pulls are free.`}</p>${filtersHTML()}`;
     V.bump=null;
   }else if(m==='curses'){
     const pool=loaded?cursePool():[],c=[0,0,0,0,0];pool.forEach(x=>c[x.fi]++);
     info=`<p class="sub">Take a curse, get tokens</p><div class="big">Curses</div><div class="legend">${FAMS.map((f,i)=>c[i]?`<span class="f${i}"><i></i>${f} ${c[i]}</span>`:'').join('')}</div><p class="pool">${loaded?`${fmt(pool.length)}${pool.length<nAll(CURSES)?` of ${fmt(nAll(CURSES))}`:''} curses to roll from`:'Loading…'}</p>`;
     ctl=`<div class="fg plain"><div><h4>Severity</h4>${tg('xfam',FAMS,v=>!P.xfam.includes(v))}</div><div><h4>Strength</h4>${tg('xint',INTS,v=>!P.xint.includes(v))}</div><div><h4>Target</h4>${tg('xtgt',TARGETS,v=>!P.xtgt.includes(v))}</div></div>
       ${nsChips(P)}<div class="prow one"><button type="button" class="pull" id="rollc" data-act="roll"${!loaded||!pool.length||V.busy?' disabled':''}>Roll a curse</button></div>
-      <p class="note">${pool.length||!loaded?`Rolling for ${nm}, leaving out curses already taken.`:'Nothing left to roll with these settings.'} Rewards follow the Info Page, from 1× 2★ for a Minor Inconvenience up to 2× 5★ for a Major Existential Erasure.</p>`;
+      <p class="note${pool.length||!loaded?' hint':''}">${pool.length||!loaded?`Rolling for ${nm}, leaving out curses already taken.`:'Nothing left to roll with these settings.'}<span class="hint"> Rewards follow the Info Page, from 1× 2★ for a Minor Inconvenience up to 2× 5★ for a Major Existential Erasure.</span></p>`;
   }else if(m==='quests'){
     const pool=loaded?questPool():[],cnt=rankCounts(pool),rs=RANKS.map((r,i)=>i);
     info=`<p class="sub">Finish one for its reward</p><div class="big">Quests</div><div class="legend">${rs.filter(r=>cnt[r]).map(r=>`<span class="r${r}"><i></i>${RANKS[r]} ${cnt[r]}</span>`).join('')}</div><p class="pool">${loaded?`${fmt(pool.length)}${pool.length<nAll(QUESTS)?` of ${fmt(nAll(QUESTS))}`:''} quests to roll from`:'Loading…'}</p>`;
     ctl=`<div class="fg plain"><div><h4>Quest rank</h4>${tg('xqr',rs,v=>!P.xqr.includes(v),v=>RANKS[v])}</div></div>
       ${nsChips(P)}<div class="prow one"><button type="button" class="pull" id="rollq" data-act="roll"${!loaded||!pool.length||V.busy?' disabled':''}>Roll a quest</button></div>
-      <p class="note">Rolling for ${nm}, leaving out quests already accepted. ${hasCD(S)?`${nm} has Challenge Dailies, so daily quests are open.`:`Daily quests are switched on for ${nm}. Under the official rules they open with Challenge Dailies, a B-rank Passive.`} Add any tokens a reward gives in the wallet on the run page.</p>`;
+      <p class="note hint">Rolling for ${nm}, leaving out quests already accepted. ${hasCD(S)?`${nm} has Challenge Dailies, so daily quests are open.`:`Daily quests are switched on for ${nm}. Under the official rules they open with Challenge Dailies, a B-rank Passive.`} Add any tokens a reward gives in the wallet on the run page.</p>`;
   }
   $('#info').innerHTML=info;$('#ctl').innerHTML=ctl;
   if(aid){const b=document.getElementById(aid);if(b&&b!==a)b.focus({preventScroll:true})}
@@ -1973,7 +2004,7 @@ function resItems(r){
     const newest=a=>a.reduce((m,e)=>e.src==='pull'&&(!m||(e.at||0)>=(m.at||0))?e:m,null);
     const lk=newest(S.items),lg=newest(S.gone),gone=!!(lg&&(!lk||(lg.at||0)>(lk.at||0))),last=gone?lg:lk,li=last&&lookup(last);
     if(li)return `<p class="lab">Your last pull</p>${gone?`<p class="gonebar">Discarded. The token stays spent.</p>`:''}<div class="${gone?'isgone':''}">${itemCard(li,{tok:last.tok,dup:countOf(li.id)})}</div><div class="acts">${gone?`<button type="button" class="btn sec" id="rkeep" data-act="restore" data-k="${esc(last.k)}">Keep it after all</button>`:`<button type="button" class="btn sec" id="rdisc" data-act="disc" data-k="${esc(last.k)}">Discard</button>`}${S.items.length?`<button type="button" class="btn sec" id="rrun" data-act="view" data-v="run">See all ${plural(S.items.length,'item')}</button>`:''}</div>`;
-    const ex=BYID.get(EXID);return ex?`<p class="lab">Example card. Pick a token and pull to get your own.</p>${itemCard(ex,{})}`:'';
+    const ex=BYID.get(EXID);return ex?`<p class="lab">Example card.<span class="hint"> Pick a token and pull to get your own.</span></p>${itemCard(ex,{})}`:'';
   }
   const list=r.list.filter(x=>BYID.has(x.id));
   if(!list.length)return '';
@@ -1987,13 +2018,13 @@ function resItems(r){
 }
 function resCurse(r){
   let c=r&&CBYN.get(r.name.toLowerCase());
-  if(!c){c=CBYN.get('the horse is here')||CURSES.find(x=>!x.nsfw);if(!c)return '';return `<p class="lab">Example curse. Roll to get one.</p>${curseCard(c,'')}`}
+  if(!c){c=CBYN.get('the horse is here')||CURSES.find(x=>!x.nsfw);if(!c)return '';return `<p class="lab">Example curse.<span class="hint"> Roll to get one.</span></p>${curseCard(c,'')}`}
   if(r.gone&&!S.curses.some(x=>x.name===c.name))return `<p class="lab">You discarded this roll</p><div class="isgone">${curseCard(c,`<div class="acts"><button type="button" class="btn" id="again" data-act="roll">Roll again</button>${takeBtn(c,'take',1)}</div>`)}</div>`;
   return `<p class="lab">Your roll</p>${curseCard(c,`<div class="acts">${takeBtn(c)}<button type="button" class="btn sec" id="again" data-act="roll">Roll again</button></div>`)}`;
 }
 function resQuest(r){
   let q=r&&QBYN.get(r.name.toLowerCase());
-  if(!q){q=QBYN.get('everyone loves cake!')||QUESTS.find(x=>!x.nsfw);if(!q)return '';return `<p class="lab">Example quest. Roll to get one.</p>${questCard(q,'')}`}
+  if(!q){q=QBYN.get('everyone loves cake!')||QUESTS.find(x=>!x.nsfw);if(!q)return '';return `<p class="lab">Example quest.<span class="hint"> Roll to get one.</span></p>${questCard(q,'')}`}
   if(r.gone&&!S.quests.some(x=>x.name===q.name))return `<p class="lab">You discarded this roll</p><div class="isgone">${questCard(q,`<div class="acts"><button type="button" class="btn" id="again" data-act="roll">Roll again</button>${acceptBtn(q,'accept',1)}</div>`)}</div>`;
   return `<p class="lab">Your roll</p>${questCard(q,`<div class="acts">${acceptBtn(q)}<button type="button" class="btn sec" id="again" data-act="roll">Roll again</button></div>`)}`;
 }
@@ -2075,14 +2106,14 @@ function renderRunPage(){
   const extras=`<div class="rx">
     <div class="rxr"><span class="rxl">Challenge</span><span class="rxv">${S.chal?`<b>${esc(S.chal.name)}</b>`:'None'}</span><span class="rxa">${S.chal?`${chal?`<button type="button" class="btn sec sm" id="chalshow" data-act="chalshow" aria-expanded="${!!V.chalOpen}">${V.chalOpen?'Hide':'Show'}</button>`:''}<button type="button" class="btn sec sm" id="endchal" data-act="endchal">End</button>`:`<button type="button" class="btn sec sm" id="rollchal" data-act="rollchal"${!loaded||!cpool||V.busy?' disabled':''}>${pick?'Roll again':'Roll one'}</button>`}</span></div>
     <div class="rxr"><span class="rxl">Daily quests</span><span class="rxv">${dq?(hasCD(S)&&S.dq!==true?'On, from Challenge Dailies':'On'):'Off'}</span><span class="rxa"><button type="button" class="btn sec sm" id="dqt" data-act="dq" aria-pressed="${dq}">${dq?'Turn off':'Turn on'}</button></span></div>
-    ${dq?'':`<p class="note rxn">Under the official rules, daily quests open once ${nm} has Challenge Dailies, a B-rank Passive.</p>`}
+    ${dq?'':`<p class="note rxn hint">Under the official rules, daily quests open once ${nm} has Challenge Dailies, a B-rank Passive.</p>`}
   </div>${S.chal&&chal&&V.chalOpen?`<div class="rxc">${chalCard(chal,'','xs')}</div>`:''}${pick?`<div class="rxc" id="chalpick"><p class="lab">Your challenge roll</p>${chalCard(pick,`<div class="acts">${startBtn(pick,'cpstart')}<button type="button" class="btn sec" id="cpdisc" data-act="chaldisc">Discard</button></div>`,'xs')}</div>`:''}`;
   const panel=!loaded&&V.rtab!=='wallet'?`<p class="note">Loading the lists…</p>`:V.rtab==='items'?itemsPanel():V.rtab==='curses'?cursesPanel():V.rtab==='quests'?questsPanel():V.rtab==='pulls'?pullsPanel():walletPanel();
   el.innerHTML=`<div class="rph">
     <div class="pban"><div class="shelf" aria-hidden="true">${loaded?runShelf(rs,seen&&seen.rs):''}</div>
     <div class="rpc" style="--pc:${bg};--pf:${fg}"><span class="mono" aria-hidden="true">${esc(initials(S.name))}</span><div class="rpn"><h2 id="runH" tabindex="-1">${nm}'s run</h2><p>${S.world?esc(S.world):'No world set'}</p></div>
     <div class="acts"><button type="button" class="btn sec" id="redit" data-act="cedit" data-id="${esc(S.id)}">Edit</button><button type="button" class="btn sec" id="rswitch" data-act="dopen">Switch</button>${PR().share?`<button type="button" class="btn sec" id="rshare" data-act="rshare" aria-expanded="${!!V.shareOpen}" aria-controls="rsharep">Share</button>`:''}</div></div>
-    ${PR().share&&V.shareOpen?`<div class="rshp" id="rsharep"><p class="note">Copy the run as a list to paste anywhere, or as a build code someone else can open and look through.</p><div class="tools"><button type="button" class="btn sec" id="rcopy" data-act="rcopy">Copy as text</button><button type="button" class="btn sec" id="bcopy" data-act="bcopy">Copy build code</button><button type="button" class="btn sec" id="blink" data-act="blink">Copy build link</button></div></div>`:''}
+    ${PR().share&&V.shareOpen?`<div class="rshp" id="rsharep"><p class="note hint">Copy the run as a list to paste anywhere, or as a build code someone else can open and look through.</p><div class="tools"><button type="button" class="btn sec" id="rcopy" data-act="rcopy">Copy as text</button><button type="button" class="btn sec" id="bcopy" data-act="bcopy">Copy build code</button><button type="button" class="btn sec" id="blink" data-act="blink">Copy build link</button></div></div>`:''}
     <dl class="rstat">${tiles.map(([a,b],i)=>`<div${seen&&seen.raw[i]!==raw[i]?' class="chg"':''}><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>${extras}</div>
   </div>
   <div class="rtabs" role="tablist" aria-label="Parts of the run">${tabs.map(([k,l],i)=>`<button type="button" role="tab" id="rt-${k}" data-act="rtab" data-v="${k}" data-i="${i}" aria-selected="${V.rtab===k}" aria-controls="rpanel">${l}${cnt[k]?` <i>${fmt(cnt[k])}</i>`:''}</button>`).join('')}</div>
@@ -2117,12 +2148,12 @@ function filteredGroups(all){
   gs.sort(s==='new'?(a,b)=>b.last-a.last:s==='old'?(a,b)=>a.first-b.first:s==='name'?byName:s==='count'?(a,b)=>b.list.length-a.list.length||R(b)-R(a):(a,b)=>R(b)-R(a)||b.last-a.last);
   return gs;
 }
-const addHandHTML=()=>`<details class="more" id="addbox"${V.hopen?' open':''}><summary>Add an item by hand</summary><div class="in"><p class="note">For items a story event hands you. Adding one doesn't spend a token.</p><input id="q" type="search" placeholder="Search ${fmt(ITEMS.length||6655)} items" autocomplete="off" aria-label="Search items by name"><div id="qres" class="list"></div></div></details>`;
+const addHandHTML=()=>`<details class="more" id="addbox"${V.hopen?' open':''}><summary>Add an item by hand</summary><div class="in"><p class="note hint">For items a story event hands you. Adding one doesn't spend a token.</p><input id="q" type="search" placeholder="Search ${fmt(ITEMS.length||6655)} items" autocomplete="off" aria-label="Search items by name"><div id="qres" class="list"></div></div></details>`;
 function goneHTML(){
   if(!S.gone.length)return '';
   const lim=V.glimit||40,lst=S.gone.slice().reverse().slice(0,lim);
   return `<details class="more" id="gonebox"${V.gopen?' open':''}><summary>Discarded<span>${fmt(S.gone.length)}</span></summary><div class="in">
-  <p class="note">Discarded pulls still spent their tokens, and they still count toward Token growth. Keep one to put it back in the run.</p>
+  <p class="note hint">Discarded pulls still spent their tokens, and they still count toward Token growth. Keep one to put it back in the run.</p>
   <div class="list">${lst.map(e=>{const it=lookup(e);return `<div class="row gone"><div class="mini${it?' r'+it.rank:' nf'}"><span class="bd">${it?RANKS[it.rank]:'?'}</span><span><b>${esc(e.name)}${nsM(it)}</b><small>${esc(srcText(e))}${e.gat?`, discarded ${esc(when(e.gat))}`:''}</small></span><span></span></div><button type="button" class="btn sec sm" id="gk-${esc(e.k)}" data-act="restore" data-k="${esc(e.k)}" aria-label="Keep ${esc(e.name)} after all">Keep</button></div>`}).join('')}</div>
   ${S.gone.length>lst.length?`<button type="button" class="btn sec" id="gmore" data-act="gmore">Show more</button>`:''}
   <button type="button" class="lnk" id="gforget" data-act="gforget">Forget the discarded list</button></div></details>`;
@@ -2165,9 +2196,9 @@ function renderItemList(){
     const L=buckets.get(id),col=V.igc.has(id),lim=V.igl[id]||IGPAGE,shown=col?[]:L.slice(0,lim);
     shownAll.push(...shown);
     const copies=L.reduce((n,g)=>n+g.list.length,0);
-    const sub=id==='abil'?`${plural(st.slots,'ability slot')}. ${IGNOTE.abil}`:IGNOTE[id];
+    const sub=(id==='abil'?`${plural(st.slots,'ability slot')}.`:'')+`<span class="hint">${id==='abil'?' ':''}${esc(IGNOTE[id])}</span>`;
     return `<section class="igrp" id="ig-${id}" aria-labelledby="igt-${id}">
-      <h3 class="igh"><button type="button" class="igt" id="igt-${id}" data-act="igrp" data-v="${id}" aria-expanded="${!col}" aria-controls="igl-${id}"><span class="ign">${label}<i>${fmt(L.length)}</i></span><small>${copies>L.length?`${plural(copies,'copy','copies')}. `:''}${esc(sub)}</small><span class="chev">${col?'Show':'Hide'}</span></button></h3>
+      <h3 class="igh"><button type="button" class="igt" id="igt-${id}" data-act="igrp" data-v="${id}" aria-expanded="${!col}" aria-controls="igl-${id}"><span class="ign">${label}<i>${fmt(L.length)}</i></span><small>${copies>L.length?`${plural(copies,'copy','copies')}. `:''}${sub}</small><span class="chev">${col?'Show':'Hide'}</span></button></h3>
       ${col?'':`<div class="list" id="igl-${id}">${shown.map(g=>groupRow(g,V.fresh)).join('')}</div>${L.length>shown.length?`<button type="button" class="btn sec sm igm" id="igm-${id}" data-act="igmore" data-v="${id}">Show ${fmt(Math.min(IGPAGE*2,L.length-shown.length))} more</button>`:''}`}
     </section>`;
   }).join(''):`<p class="empty">No items match. <button type="button" class="lnk" id="iclr0" data-act="iclr">Clear the filters</button></p>`;
@@ -2175,6 +2206,7 @@ function renderItemList(){
   if(wide()){const r=V.rsel&&document.getElementById('o-'+V.rsel);document.querySelectorAll('#ilist .mini.picked').forEach(m=>{if(m!==r){m.classList.remove('picked');m.removeAttribute('aria-current')}});if(r){r.classList.add('picked');r.setAttribute('aria-current','true')}}
   const j=$('#ijump');
   if(j)j.innerHTML=live.length>1?live.map(([id,label])=>`<button type="button" class="jump" id="ij-${id}" data-act="igjump" data-v="${id}">${label}<i>${fmt(buckets.get(id).length)}</i></button>`).join(''):'';
+  if(j)edgeFade(j);
   const c=$('#icount');
   if(c){
     const dup=S.items.length>all.length?`, ${plural(S.items.length,'copy','copies')} in all`:'';
@@ -2204,7 +2236,7 @@ function cursesPanel(){
   for(const e of S.curses){if(e.free)continue;const c=CBYN.get(String(e.name).toLowerCase());if(c)paid[c.ti]+=c.n}
   const pt=TIERS.map((t,i)=>paid[i]?`${paid[i]}× ${t.k}`:'').filter(Boolean);
   if(wide()){const all=on.concat(off);if(!all.some(e=>'c'+e.k===V.rsel))V.rsel='c'+all[0].k}
-  return `<div class="md"><div class="mdl"><p class="note lead">${pt.length?`These curses have paid ${pt.join(', ')} so far.`:'None of these curses paid tokens.'} Resolve one when the story gets rid of it.</p>
+  return `<div class="md"><div class="mdl"><p class="note lead">${pt.length?`These curses have paid ${pt.join(', ')} so far.`:'None of these curses paid tokens.'}<span class="hint"> Resolve one when the story gets rid of it.</span></p>
   <section class="rsec"><h3>Active <span>${fmt(on.length)}</span></h3>${on.length?`<div class="list">${on.map(e=>curseRow(e,fr)).join('')}</div>`:'<p class="empty">No active curses.</p>'}</section>
   ${off.length?`<section class="rsec"><h3>Resolved <span>${fmt(off.length)}</span></h3><div class="list">${off.map(e=>curseRow(e,fr)).join('')}</div></section>`:''}
   <div class="acts"><button type="button" class="btn sec" id="gocurses" data-act="mode" data-m="curses">Roll another curse</button></div></div><aside class="mdd" id="rdet" aria-label="Selected curse"></aside></div>`;
@@ -2224,7 +2256,7 @@ function questsPanel(){
   const fr=V.fresh,on=S.quests.filter(e=>!e.done),off=S.quests.filter(e=>e.done);
   if(!S.quests.length)return `<p class="empty">No quests accepted yet.</p><div class="acts"><button type="button" class="btn" id="goquests" data-act="mode" data-m="quests">Go to the quest machine</button></div>`;
   if(wide()){const all=on.concat(off);if(!all.some(e=>'q'+e.k===V.rsel))V.rsel='q'+all[0].k}
-  return `<div class="md"><div class="mdl"><p class="note lead">Mark a quest done when it's finished, then add any tokens its reward gives in the wallet.</p>
+  return `<div class="md"><div class="mdl"><p class="note lead hint">Mark a quest done when it's finished, then add any tokens its reward gives in the wallet.</p>
   <section class="rsec"><h3>Going <span>${fmt(on.length)}</span></h3>${on.length?`<div class="list">${on.map(e=>questRow(e,fr)).join('')}</div>`:'<p class="empty">Nothing in progress.</p>'}</section>
   ${off.length?`<section class="rsec"><h3>Completed <span>${fmt(off.length)}</span></h3><div class="list">${off.map(e=>questRow(e,fr)).join('')}</div></section>`:''}
   <div class="acts"><button type="button" class="btn sec" id="goquests" data-act="mode" data-m="quests">Roll another quest</button></div></div><aside class="mdd" id="rdet" aria-label="Selected quest"></aside></div>`;
@@ -2547,14 +2579,14 @@ function luckPanel(){
   const per=L.per.map((p,t)=>p.n?`<tr><th scope="row">${TIERS[t].k}</th><td>${fmt(p.n)}</td><td>${fmt(p.top)} <small>vs ${p.etop.toFixed(1)}</small></td><td>${Math.round(p.pct/p.n*100)}</td></tr>`:'').join('');
   const pill=x=>`<span class="bd r${x.it.rank}">${RANKS[x.it.rank]}</span><span><b>${esc(x.it.name)}</b><small>${TIERS[x.t].k} pull, ${oneIn(x.ob)} of ${RANKS[x.it.rank]} or better${x.kept?'':'. Discarded'}</small></span>`;
   return `<section class="rsec luckp" aria-labelledby="lk-h"><h3 id="lk-h">Luck</h3>
-    <div class="lscore"><b>${L.score}</b><span><span class="lw">${word}</span><small>50 is average, across ${plural(L.n,'pulled item')}</small></span></div>
+    <div class="lscore"><b>${L.score}</b><span><span class="lw">${word}</span><small class="hint">50 is average, across ${plural(L.n,'pulled item')}</small></span></div>
     <div class="lmeter" role="img" aria-label="Luck ${L.score} out of 100, where 50 is average"><i style="left:${L.score}%"></i></div>
     <div class="lfacts">
       <div class="lf">${pill(L.best)}<em>Best pull</em></div>
       ${L.luck&&L.luck!==L.best&&L.luck.it!==L.best.it?`<div class="lf">${pill(L.luck)}<em>Luckiest pull</em></div>`:''}
     </div>
     <dl class="lnums"><div><dt>Top of the range</dt><dd>${fmt(L.top)} <small>vs ${L.etop.toFixed(1)} expected</small></dd></div><div><dt>Longest dry spell</dt><dd>${plural(L.dry,'pull')}</dd></div><div><dt>Kept</dt><dd>${fmt(L.kept)} <small>of ${fmt(L.n)}</small></dd></div></dl>
-    <h4 class="lsub">Ranks you pulled <small>bars are yours, lines are what the odds expect</small></h4>
+    <h4 class="lsub">Ranks you pulled <small class="hint">bars are yours, lines are what the odds expect</small></h4>
     <div class="spread">${spread}</div>
     <h4 class="lsub">By token</h4>
     <table class="ltab"><thead><tr><th scope="col">Token</th><th scope="col">Pulled</th><th scope="col">Top rank</th><th scope="col">Luck</th></tr></thead><tbody>${per}</tbody></table>
@@ -2582,17 +2614,17 @@ function histPanel(){
     h+=body?`<div class="hev${op?' open':''}"><button type="button" class="hhead" data-act="hopen" data-k="${k}" aria-expanded="${!!op}"><time>${esc(tm(x.at))}</time><span class="htx"><span>${title}</span>${caps}</span><span class="chev" aria-hidden="true">${op?'Hide':'Show'}</span></button>${op?body:''}</div>`
       :`<div class="hev"><div class="hhead"><time>${esc(tm(x.at))}</time><span class="htx"><span>${title}</span>${caps}</span></div></div>`;
   }
-  return `<section class="rsec" aria-labelledby="hs-h"><h3 id="hs-h">History</h3><p class="note">${plural(ev.length,'entry','entries')}, newest first. Discarded pulls show faded.</p><div class="hist">${h}</div>${ev.length>lim?`<button type="button" class="btn sec" id="hmore" data-act="hmore">Show ${fmt(Math.min(40,ev.length-lim))} more</button>`:''}</section>`;
+  return `<section class="rsec" aria-labelledby="hs-h"><h3 id="hs-h">History</h3><p class="note">${plural(ev.length,'entry','entries')}, newest first.<span class="hint"> Discarded pulls show faded.</span></p><div class="hist">${h}</div>${ev.length>lim?`<button type="button" class="btn sec" id="hmore" data-act="hmore">Show ${fmt(Math.min(40,ev.length-lim))} more</button>`:''}</section>`;
 }
 function pullsPanel(){const P=PR();return (P.luck?luckPanel():'')+(P.hist?histPanel():'')}
 function walletPanel(){
   const st=runStats();
   const wal=`<div class="wal">${TIERS.map((t,i)=>`<div class="wc"><span class="cn" style="--cg:${TCG[i]};--cf:${TCF[i]}${t.k.length>2?';font-size:11px':''}">${t.k}</span>${S.wallet[i]?`<b${V.pop===i?' class="pop"':''}>${S.wallet[i]}</b>`:''}<div class="pm"><button type="button" class="sq" id="wm${i}" data-act="wal" data-i="${i}" data-d="-1" aria-label="Remove a ${t.k} token"${S.wallet[i]?'':' disabled'}>−</button><button type="button" class="sq" id="wp${i}" data-act="wal" data-i="${i}" data-d="1" aria-label="Add a ${t.k} token">+</button></div></div>`).join('')}</div>`;
-  return `<section class="rsec"><h3>Token wallet</h3>${wal}<p class="note">Pulls spend these first. Add tokens here when a quest reward or a story event gives you some.</p></section>
+  return `<section class="rsec"><h3>Token wallet</h3>${wal}<p class="note hint">Pulls spend these first. Add tokens here when a quest reward or a story event gives you some.</p></section>
   <section class="rsec"><h3>Numbers</h3><dl class="facts">
-    <div><dt>Pulled</dt><dd>${plural(S.pulls,'token')}<small>Token-growth items grow with this. Discarded pulls count too.</small></dd></div>
-    <div><dt>Ability slots</dt><dd>${fmt(st.slots)}<small>One to start, plus one for every 5 Abilities (${fmt(st.abil)} so far).</small></dd></div>
-    <div><dt>Discarded</dt><dd>${plural(S.gone.length,'item')}<small>${S.gone.length?'Listed at the bottom of the Items tab.':'Discard a pull from the reveal screen or from its row.'}</small></dd></div>
+    <div><dt>Pulled</dt><dd>${plural(S.pulls,'token')}<small class="hint">Token-growth items grow with this. Discarded pulls count too.</small></dd></div>
+    <div><dt>Ability slots</dt><dd>${fmt(st.slots)}<small class="hint">One to start, plus one for every 5 Abilities (${fmt(st.abil)} so far).</small></dd></div>
+    <div><dt>Discarded</dt><dd>${plural(S.gone.length,'item')}<small class="hint">${S.gone.length?'Listed at the bottom of the Items tab.':'Discard a pull from the reveal screen or from its row.'}</small></dd></div>
   </dl></section>
   <section class="rsec"><h3>Keep a record</h3><p class="note savestate">${esc(saveText())}</p><div class="tools"><button type="button" class="btn sec" id="bsave2" data-act="bsave">Back up all characters</button>${PR().share?'<button type="button" class="btn sec" id="copy" data-act="copy">Copy run as text</button>':''}<button type="button" class="btn sec warn" id="clr" data-act="clear">Clear this run</button></div></section>`;
 }
@@ -2733,7 +2765,7 @@ function renderEntries(){
     <button type="button" class="lnk back" id="eback" data-act="view" data-v="${to}"><span aria-hidden="true">← </span>${esc(backName(to))}</button>
     <div class="pban"><div class="shelf" aria-hidden="true">${shelfSVG(LADDER,'es')}</div>
     <h2 class="eh" id="entH" tabindex="-1">All entries</h2>
-    <p class="note lead">Everything on the Omni Gacha Developer Sheet that this roller can roll. Filter the lists, open any card, and add or take one for ${esc(S.name)} by hand.</p></div>
+    <p class="note lead hint">Everything on the Omni Gacha Developer Sheet that this roller can roll. Filter the lists, open any card, and add or take one for ${esc(S.name)} by hand.</p></div>
   </div>
   <div class="rtabs" role="tablist" aria-label="Kinds of entry">${ETABS.map(([k,l],i)=>`<button type="button" role="tab" id="et-${k}" data-act="etab" data-v="${k}" data-i="${i}" aria-selected="${E.tab===k}" aria-controls="epanel">${l}${loaded?` <i>${fmt(tot[k])}</i>`:''}</button>`).join('')}</div>
   <div class="rpanel" id="epanel" role="tabpanel" aria-labelledby="et-${E.tab}">${loaded?entPanelMD():'<p class="note">Loading the lists…</p>'}</div>`;
@@ -2841,7 +2873,7 @@ function charForm(){
     <fieldset><legend>Colour</legend><div class="sw8">${CHC.map(([cc,,n],i)=>`<label class="swc" style="--s:${cc}"><input type="radio" name="cf-col" id="cf-col-${i}" value="${i}"${f.color===i?' checked':''}><span></span><span class="sr-only">${n}</span></label>`).join('')}</div></fieldset>
     ${isNew?`<fieldset><legend>Starting tokens</legend><div class="tok8">${TIERS.map((t,i)=>`<label><span class="cn sm" style="--cg:${TCG[i]};--cf:${TCF[i]}">${t.k}</span><input id="cf-tok-${i}" type="number" inputmode="numeric" min="0" max="99" value="${esc(f.tok[i]||0)}" aria-label="Starting ${t.k} tokens"></label>`).join('')}</div></fieldset>`:''}
     <div class="acts"><button type="submit" class="btn" id="cf-save">${isNew?'Create and play':'Save changes'}</button><button type="button" class="btn sec" id="cf-cancel" data-act="ccancel">Cancel</button></div>
-    ${c?`<div class="dz"><h4>More for ${esc(c.name)}</h4><p class="note">A new run copies the name, world, notes and colour, with an empty wallet and no items.</p><button type="button" class="btn sec" id="crun" data-act="crun" data-id="${c.id}">Start a new run</button><button type="button" class="btn sec warn" id="cdel" data-act="cdel" data-id="${c.id}">${V.delArm&&V.delArm.id===c.id?'Tap again to delete for good':'Delete this character'}</button></div>`:''}
+    ${c?`<div class="dz"><h4>More for ${esc(c.name)}</h4><p class="note hint">A new run copies the name, world, notes and colour, with an empty wallet and no items.</p><button type="button" class="btn sec" id="crun" data-act="crun" data-id="${c.id}">Start a new run</button><button type="button" class="btn sec warn" id="cdel" data-act="cdel" data-id="${c.id}">${V.delArm&&V.delArm.id===c.id?'Tap again to delete for good':'Delete this character'}</button></div>`:''}
   </div></form>`;
 }
 function renderDrawer(){
@@ -2850,30 +2882,31 @@ function renderDrawer(){
   if(f){t.textContent=f.mode==='new'?'New character':'Edit character';el.innerHTML=charForm();return}
   t.textContent='Menu';
   const others=DB.meta.order.filter(id=>id!==S.id).map(id=>DB.chars[id]),am=animMode(),sd=PR().sound;
-  const mlink=(id,v,icon,title,sub,act='view')=>`<button type="button" class="mlink" id="${id}" data-act="${act}" data-v="${v}"><span class="mi" aria-hidden="true">${icon}</span><span><b>${title}</b><small>${sub}</small></span><span class="chev" aria-hidden="true">›</span></button>`;
+  const mlink=(id,v,icon,title,sub,act='view')=>`<button type="button" class="mlink" id="${id}" data-act="${act}" data-v="${v}"><span class="mi" aria-hidden="true">${icon}</span><span><b>${title}</b><small class="hint">${sub}</small></span><span class="chev" aria-hidden="true">›</span></button>`;
   el.innerHTML=`<section class="dsec" aria-labelledby="ds-c"><h3 id="ds-c">Character</h3>
     <div class="dl"><p class="lab">Playing as</p>${crow(S,true)}</div>
-    ${others.length?`<div class="dl"><p class="lab">Switch to</p>${others.map(c=>crow(c,false)).join('')}</div>`:`<p class="note" style="margin:0">Make another character to keep a second run separate.</p>`}
+    ${others.length?`<div class="dl"><p class="lab">Switch to</p>${others.map(c=>crow(c,false)).join('')}</div>`:`<p class="note hint" style="margin:0">Make another character to keep a second run separate.</p>`}
     <button type="button" class="btn sec" id="cnew" data-act="cnew">New character</button>
   </section>
   <section class="dsec" aria-labelledby="ds-b"><h3 id="ds-b">Browse</h3><div class="mlinks">
     ${mlink('dent','entries',ICON.grid,'All entries','Browse and filter the whole sheet')}
     ${mlink('dabout','about','?','How it works','The rules and the reference tables')}
-    ${PR().share?(V.bopen?`<form class="bform" id="bform" data-act="bgo"><label for="bcode"><b>Open a build code</b><small>Paste a code or a link someone sent you.</small></label><textarea id="bcode" rows="3" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="OG1.…"></textarea>${V.bopenErr?`<p class="err" role="alert">${esc(V.bopenErr)}</p>`:''}<div class="tools"><button type="submit" class="btn" id="bgo">Open</button><button type="button" class="btn sec" id="bcancel" data-act="bcancel">Cancel</button></div></form>`:mlink('dbuild','','#','Open a build code','View a run someone shared','bopen')):''}
+    ${PR().share?(V.bopen?`<form class="bform" id="bform" data-act="bgo"><label for="bcode"><b>Open a build code</b><small class="hint">Paste a code or a link someone sent you.</small></label><textarea id="bcode" rows="3" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="OG1.…"></textarea>${V.bopenErr?`<p class="err" role="alert">${esc(V.bopenErr)}</p>`:''}<div class="tools"><button type="submit" class="btn" id="bgo">Open</button><button type="button" class="btn sec" id="bcancel" data-act="bcancel">Cancel</button></div></form>`:mlink('dbuild','','#','Open a build code','View a run someone shared','bopen')):''}
     ${mlink('dtour','','▶','Take the tour','A quick look around, about a minute','tour')}
   </div></section>
   <section class="dsec" aria-labelledby="ds-s"><h3 id="ds-s">Settings</h3>
     <div class="dset"><h4 id="th-h">Theme</h4><div class="skins" role="radiogroup" aria-labelledby="th-h">${SKINS.map(x=>`<button type="button" role="radio" class="skin sk-${x.id}" id="sk-${x.id}" data-act="skin" data-v="${x.id}" aria-checked="${PR().skin===x.id}"><span class="skw" aria-hidden="true"></span><span>${x.name}</span></button>`).join('')}</div></div>
-    <div class="dset"><h4>Light or dark</h4><div class="seg" role="radiogroup" aria-label="Light or dark">${['auto','light','dark'].map(v=>`<button type="button" role="radio" id="sc-${v}" data-act="scheme" data-v="${v}" aria-checked="${PR().scheme===v}"${skinOf(PR().skin).dark?' disabled':''}>${{auto:'Device',light:'Light',dark:'Dark'}[v]}</button>`).join('')}</div>${skinOf(PR().skin).dark?`<p class="note">${skinOf(PR().skin).name} is always dark. This choice is for the other themes.</p>`:PR().scheme==='auto'?'<p class="note">Follows your device: light by day, dark at night if it switches.</p>':''}</div>
+    <div class="dset"><h4>Light or dark</h4><div class="seg" role="radiogroup" aria-label="Light or dark">${['auto','light','dark'].map(v=>`<button type="button" role="radio" id="sc-${v}" data-act="scheme" data-v="${v}" aria-checked="${PR().scheme===v}"${skinOf(PR().skin).dark?' disabled':''}>${{auto:'Device',light:'Light',dark:'Dark'}[v]}</button>`).join('')}</div>${skinOf(PR().skin).dark?`<p class="note hint">${skinOf(PR().skin).name} is always dark. This choice is for the other themes.</p>`:PR().scheme==='auto'?'<p class="note hint">Follows your device: light by day, dark at night if it switches.</p>':''}</div>
     <div class="dset"><h4>Text size</h4><div class="seg" role="radiogroup" aria-label="Text size">${['s','m','l'].map(v=>`<button type="button" role="radio" id="ts-${v}" data-act="tsize" data-v="${v}" aria-checked="${PR().ts===v}">${{s:'Small',m:'Normal',l:'Large'}[v]}</button>`).join('')}</div></div>
-    <div class="dset"><h4 id="xt-h">Extras</h4><div class="seg" role="group" aria-labelledby="xt-h">${[['hist','Pull history'],['luck','Luck stats'],['share','Copy and share']].map(([v,t])=>`<button type="button" id="xt-${v}" data-act="feat" data-v="${v}" aria-pressed="${PR()[v]}">${t}</button>`).join('')}</div><p class="note">Pull history and luck stats share a Pulls tab on the run page. Copy and share adds copy buttons and build codes.</p></div>
-    ${motionAvail()?`<div class="dset"><h4>Card tilt</h4><div class="seg" role="radiogroup" aria-label="Card tilt">${[[false,'Touch only'],[true,'Touch and motion']].map(([v,t])=>`<button type="button" role="radio" id="mo-${v?'on':'off'}" data-act="motion" data-v="${v?1:0}" aria-checked="${PR().motion===v}">${t}</button>`).join('')}</div><p class="note">${V.motErr?esc(V.motErr):'Drag a card to tilt it. With motion on, the card on the reveal screen also tilts as you move your phone.'}</p></div>`:''}
-    <div class="dset"><h4>Sound effects</h4><div class="seg" role="radiogroup" aria-label="Sound effects">${['full','soft','off'].map(v=>`<button type="button" role="radio" id="sn-${v}" data-act="snd" data-v="${v}" aria-checked="${sd===v}">${{full:'Full',soft:'Soft',off:'Off'}[v]}</button>`).join('')}</div>${IOS&&sd!=='off'?'<p class="note">The silent switch on an iPhone or iPad mutes them too.</p>':''}</div>
-    <div class="dset"><h4>Animations</h4><div class="seg" role="radiogroup" aria-label="Animations">${['full','gentle','off'].map(v=>`<button type="button" role="radio" id="an-${v}" data-act="anim" data-v="${v}" aria-checked="${am===v}">${{full:'Full',gentle:'Gentle',off:'Off'}[v]}</button>`).join('')}</div>${PR().anim==='auto'&&RM.matches?'<p class="note">Your device asks for reduced motion, so Gentle is on until you pick another.</p>':''}</div>
-    <div class="dset"><h4>NSFW entries</h4><div class="seg" role="radiogroup" aria-label="NSFW entries">${['off','on','only'].map(v=>`<button type="button" role="radio" id="ns-${v}" data-act="nsfw" data-v="${v}" aria-checked="${PR().nsfw===v}">${{off:'Hidden',on:'Included',only:'Only'}[v]}</button>`).join('')}</div>${V.nsAsk?`<div class="nsask" role="group" aria-labelledby="nsq"><p id="nsq"><b>Are you 18 or older?</b> NSFW entries describe sexual content.</p><div class="acts"><button type="button" class="btn" id="nsyes" data-act="nsyes">I'm 18 or older</button><button type="button" class="btn sec" id="nsno" data-act="nsno">Cancel</button></div></div>`:`<p class="note">${NS_NOTE[PR().nsfw]}</p>`}</div>
+    <div class="dset"><h4>Help text</h4><div class="seg" role="radiogroup" aria-label="Help text">${[[true,'Show'],[false,'Hide']].map(([v,t])=>`<button type="button" role="radio" id="ht-${v?'on':'off'}" data-act="hints" data-v="${v?'on':'off'}" aria-checked="${PR().hints===v}">${t}</button>`).join('')}</div><p class="note hint">The grey notes that explain how things work. Hiding them leaves the numbers and anything that needs your attention.</p></div>
+    <div class="dset"><h4 id="xt-h">Extras</h4><div class="seg" role="group" aria-labelledby="xt-h">${[['hist','Pull history'],['luck','Luck stats'],['share','Copy and share']].map(([v,t])=>`<button type="button" id="xt-${v}" data-act="feat" data-v="${v}" aria-pressed="${PR()[v]}">${t}</button>`).join('')}</div><p class="note hint">Pull history and luck stats share a Pulls tab on the run page. Copy and share adds copy buttons and build codes.</p></div>
+    ${motionAvail()?`<div class="dset"><h4>Card tilt</h4><div class="seg" role="radiogroup" aria-label="Card tilt">${[[false,'Touch only'],[true,'Touch and motion']].map(([v,t])=>`<button type="button" role="radio" id="mo-${v?'on':'off'}" data-act="motion" data-v="${v?1:0}" aria-checked="${PR().motion===v}">${t}</button>`).join('')}</div><p class="note${V.motErr?'':' hint'}">${V.motErr?esc(V.motErr):'Drag a card to tilt it. With motion on, the card on the reveal screen also tilts as you move your phone.'}</p></div>`:''}
+    <div class="dset"><h4>Sound effects</h4><div class="seg" role="radiogroup" aria-label="Sound effects">${['full','soft','off'].map(v=>`<button type="button" role="radio" id="sn-${v}" data-act="snd" data-v="${v}" aria-checked="${sd===v}">${{full:'Full',soft:'Soft',off:'Off'}[v]}</button>`).join('')}</div>${IOS&&sd!=='off'?'<p class="note hint">The silent switch on an iPhone or iPad mutes them too.</p>':''}</div>
+    <div class="dset"><h4>Animations</h4><div class="seg" role="radiogroup" aria-label="Animations">${['full','gentle','off'].map(v=>`<button type="button" role="radio" id="an-${v}" data-act="anim" data-v="${v}" aria-checked="${am===v}">${{full:'Full',gentle:'Gentle',off:'Off'}[v]}</button>`).join('')}</div>${PR().anim==='auto'&&RM.matches?'<p class="note hint">Your device asks for reduced motion, so Gentle is on until you pick another.</p>':''}</div>
+    <div class="dset"><h4>NSFW entries</h4><div class="seg" role="radiogroup" aria-label="NSFW entries">${['off','on','only'].map(v=>`<button type="button" role="radio" id="ns-${v}" data-act="nsfw" data-v="${v}" aria-checked="${PR().nsfw===v}">${{off:'Hidden',on:'Included',only:'Only'}[v]}</button>`).join('')}</div>${V.nsAsk?`<div class="nsask" role="group" aria-labelledby="nsq"><p id="nsq"><b>Are you 18 or older?</b> NSFW entries describe sexual content.</p><div class="acts"><button type="button" class="btn" id="nsyes" data-act="nsyes">I'm 18 or older</button><button type="button" class="btn sec" id="nsno" data-act="nsno">Cancel</button></div></div>`:`<p class="note hint">${NS_NOTE[PR().nsfw]}</p>`}</div>
   </section>
   <section class="dsec" aria-labelledby="ds-k"><h3 id="ds-k">Backup</h3>
-    <p class="note" style="margin:0">Save every character and your settings to one file, then load it back on another device or after reinstalling. ${lastBackup()?`Last backup from this device: ${esc(fmtDate(lastBackup()))}.`:'No backup from this device yet.'}</p>
+    <p class="note" style="margin:0"><span class="hint">Save every character and your settings to one file, then load it back on another device or after reinstalling. </span>${lastBackup()?`Last backup from this device: ${esc(fmtDate(lastBackup()))}.`:'No backup from this device yet.'}</p>
     ${V.restore?restoreAsk():`<div class="tools"><button type="button" class="btn sec" id="bsave" data-act="bsave">Back up to a file</button><button type="button" class="btn sec" id="bload" data-act="bload">Restore from a file</button></div>`}
     <input type="file" id="bfile" class="sr-only" accept=".json,application/json,text/plain" tabindex="-1" aria-hidden="true">
     <textarea id="bbox" class="bbox" readonly hidden aria-label="The backup as text"></textarea>
@@ -2988,6 +3021,7 @@ function applyView(){
   const tq=$('#tab-quests');if(tq)tq.hidden=!dqOn(S);
   for(const [id,page] of [['#hb','about']]){const el=$(id);if(el){if(v===page)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current')}}
   fitHdr();placePill();
+  document.querySelectorAll('.jumps').forEach(edgeFade);
 }
 const backName=v=>v==='run'?`Back to ${S.name}'s run`:v==='entries'?'Back to All entries':v==='about'?'Back to How it works':'Back to the machines';
 function renderAbout(){
@@ -3006,6 +3040,10 @@ function swapIn(el){if(!el||animMode()==='off'||V.vt)return;el.classList.remove(
 /* the tab row: a white pill slides to the selected tab, and pages slide in tab order */
 const TAB_ORDER=['items','curses','quests','run'];
 const tabKey=()=>V.view==='run'?'run':V.view==='machines'?PR().mode:null;
+/* a chip row that scrolls sideways fades at each edge it can still scroll to */
+function edgeFade(el){const m=el.scrollWidth-el.clientWidth;el.classList.toggle('fl',m>1&&el.scrollLeft>1);el.classList.toggle('fr',m>1&&el.scrollLeft<m-1)}
+document.addEventListener('scroll',e=>{const t=e.target;if(t&&t.classList&&t.classList.contains('jumps'))edgeFade(t)},true);
+addEventListener('resize',()=>document.querySelectorAll('.jumps').forEach(edgeFade));
 function placePill(instant){
   const nav=$('#tabs');if(!nav)return;let ind=nav.querySelector('.tind');
   if(!ind){ind=document.createElement('span');ind.className='tind';ind.setAttribute('aria-hidden','true');ind.innerHTML='<span class="til"></span>';nav.prepend(ind);nav.classList.add('tpill')}
@@ -3034,7 +3072,37 @@ function fitHdr(){
   }
   hd.classList.toggle('h2',two);
   if(was!==two)placePill(true);
+  pinHdr();
 }
+/* when the header sticks, its tab row stays in view with a little room above it; the rest scrolls away.
+   --navh is how much of it covers the top of the screen, for the bars and columns that stick under it */
+const NAV={y:0,acc:0,hid:false,vis:0};
+function pinHdr(){
+  const hd=$('header.top'),nav=$('#tabs');if(!hd||!nav)return;
+  const sb=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--sb'))||0;
+  const T=Math.min(0,Math.round(sb+8-nav.offsetTop));
+  hd.style.setProperty('--hdrT',T+'px');NAV.vis=hd.offsetHeight+T;if(scrollY<=hd.offsetHeight&&NAV.hid){NAV.hid=false;hd.classList.add('now');hd.classList.remove('hid');void hd.offsetWidth;hd.classList.remove('now')}
+  document.documentElement.style.setProperty('--navh',(NAV.hid?0:NAV.vis)+'px');
+}
+/* near the top of the page the header is always there: checked after views change and when the reveal or menu closes */
+function syncHdr(){const hd=$('header.top');if(hd&&scrollY<=hd.offsetHeight)hideHdr(false,true)}
+try{new MutationObserver(()=>{if(!document.documentElement.classList.contains('lock'))syncHdr()}).observe(document.documentElement,{attributes:true,attributeFilter:['class']})}catch(e){}
+function hideHdr(h,now){
+  if(NAV.hid===h)return;NAV.hid=h;const hd=$('header.top');if(!hd)return;
+  if(now)hd.classList.add('now');
+  hd.classList.toggle('hid',h);document.documentElement.style.setProperty('--navh',(h?0:NAV.vis)+'px');
+  if(now){void hd.offsetWidth;hd.classList.remove('now')}
+}
+/* keyboard focus moving into the header brings it back, and back to the top if what took focus is in the part that scrolled away */
+document.addEventListener('focusin',e=>{const hd=$('header.top');if(!hd||!hd.contains(e.target))return;hideHdr(false,true);if(e.target.getBoundingClientRect().top<0)scrollTo(0,0)});
+/* scrolling down past the header slides it away; a short scroll back up brings the tabs back */
+addEventListener('scroll',()=>{
+  const y=Math.max(0,scrollY),dy=y-NAV.y;NAV.y=y;const hd=$('header.top');if(!hd)return;
+  if(y<=hd.offsetHeight){NAV.acc=0;hideHdr(false);return}
+  if(document.documentElement.classList.contains('lock'))return;
+  NAV.acc=(dy>0)===(NAV.acc>0)?NAV.acc+dy:dy;
+  if(NAV.acc>24)hideHdr(true);else if(NAV.acc<-24)hideHdr(false);
+},{passive:true});
 function vtGo(fn,to){
   const m=animMode(),from=tabKey();
   if(m==='off'||from===to||!document.startViewTransition||document.hidden){fn();return}
@@ -3081,7 +3149,60 @@ function renderAll(){
 function goAbout(){closeDrawer(true);setView('about')}
 
 let tT=0;
-function toast(msg,undo){const t=$('#toast');$('#tmsg').textContent=msg;$('#tundo').hidden=!undo;t.classList.add('on');clearTimeout(tT);tT=setTimeout(()=>t.classList.remove('on'),4000)}
+function toast(msg,undo){
+  const t=$('#toast');$('#tmsg').textContent=msg;$('#tundo').hidden=!undo;clearTimeout(tT);
+  /* placed a frame later, once whatever called it has drawn the result it is about; then, while it shows,
+     it looks again a few times a second, since the page may still be scrolling or settling under it */
+  const n=V.tn=(V.tn||0)+1;
+  requestAnimationFrame(()=>{
+    if(V.tn!==n)return;placeToast(t.classList.contains('on'));t.classList.add('on');tT=setTimeout(()=>t.classList.remove('on'),4000);
+    const iv=setInterval(()=>{if(V.tn!==n||!t.classList.contains('on')){clearInterval(iv);return}if(performance.now()-TSCR.at>90)placeToast(true,true)},250);
+  });
+}
+/* the toast goes where it covers nothing that matters just then. [selector, weight]: the card just kept and its
+   buttons matter most, then the tabs, then Pull and the result's label. It tries the bottom first, then (wide
+   screens) the edges of the content, then the top. */
+const TOAST_AVOID={
+  page:[['.res .card .ch,.res .acts .btn,.res .cpy .btn,.mdd .card .ch,.mdd .acts .btn,.mdd .cpy .btn',3],['#tabs button,.rtabs,header.top .tr',2],['#pull1,#pull10,#rollc,#rollq,.res .lab',1]],
+  stage:[['#stage .acts,#stage .card .ch,#stage .cpy,#stage .stage-hd,#stage .tiles',3]],
+  drawer:[['#drawer .dh,#drawer .btn',3]]};
+const TSCR={at:0};
+function placeToast(moving,recheck){
+  const t=$('#toast');if(!t)return;
+  const wide=matchMedia('(min-width:760px)').matches;
+  const spots=wide?[['bottom','end'],['bottom','center'],['bottom','start'],['top','end'],['top','center']]:[['bottom','center'],['top','center']];
+  const ctx=V.stage?'stage':!$('#drawer').hidden?'drawer':'page';
+  const vh=innerHeight,keep=[];
+  /* something half scrolled off the screen counts for only the part that shows */
+  for(const [sel,w] of TOAST_AVOID[ctx])for(const e of document.querySelectorAll(sel)){const r=e.getBoundingClientRect();if(!r.width||!r.height||r.bottom<=0||r.top>=vh)continue;const top=Math.max(0,r.top),bot=Math.min(vh,r.bottom);keep.push({l:r.left,r:r.right,t:top,b:bot,w:w*(bot-top)/r.height})}
+  /* offsetLeft ignores the translate(-50%) that centres it, so take half its width off for the middle spot */
+  const score=()=>{const L=t.offsetLeft-(t.dataset.x==='end'||t.dataset.x==='start'?0:t.offsetWidth/2)-6,T=t.offsetTop-6,R=L+t.offsetWidth+12,B=T+t.offsetHeight+12;let sc=0;for(const k of keep)sc+=k.w*Math.max(0,Math.min(R,k.r)-Math.max(L,k.l))*Math.max(0,Math.min(B,k.b)-Math.max(T,k.t));return sc};
+  const was=[t.dataset.at||'bottom',t.dataset.x||'center',t.dataset.at==='y'?parseFloat(t.style.getPropertyValue('--ty')):null];
+  const now=score();
+  /* a second look moves it only off something it covers, and only to a clearly better spot */
+  if(recheck&&!now)return;
+  let best=null,bs=Infinity;
+  for(const [at,x] of spots){t.dataset.at=at;t.dataset.x=x;const sc=score();if(sc<bs){bs=sc;best=[at,x]}if(!sc)break}
+  /* on a phone, when both ends cover something, a free gap between the things on screen will do (over Pool filters, say) */
+  if(!wide&&bs>0){
+    const sb=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--sb'))||0,h=t.offsetHeight+12;
+    let from=Math.max(sb,NAV.hid?0:NAV.vis)+10;const gaps=[];
+    for(const k of keep.slice().sort((a,b)=>a.t-b.t)){if(k.t-from>=h+1)gaps.push(Math.ceil(from+7));from=Math.max(from,k.b)}
+    if(vh-16-from>=h+1)gaps.push(Math.ceil(from+7));
+    /* a gap over a card's own text is a last resort: someone may be reading it */
+    const soft=[...document.querySelectorAll('.res .card,.mdd .card')].map(e=>e.getBoundingClientRect()).filter(r=>r.width&&r.bottom>0&&r.top<vh);
+    const over=y=>soft.reduce((a,r)=>a+Math.max(0,Math.min(y+h,r.bottom)-Math.max(y,r.top)),0);
+    let gb=null,gs=Infinity;
+    for(const y of gaps){t.dataset.at='y';t.dataset.x='center';t.style.setProperty('--ty',y+'px');const sc=score();if(sc)continue;const o=over(y);if(o<gs){gs=o;gb=y}if(!o)break}
+    if(gb!=null){bs=0;best=['y','center',gb]}
+  }
+  if(recheck&&!(bs<now*.7))best=was;
+  t.dataset.at=best[0];t.dataset.x=best[1];if(best[2]!=null)t.style.setProperty('--ty',best[2]+'px');
+  /* moving while showing: a quick fade instead of a jump */
+  if(moving&&best.join()!==was.join()){t.classList.add('mv');void t.offsetWidth;requestAnimationFrame(()=>t.classList.remove('mv'))}
+}
+addEventListener('scroll',()=>{TSCR.at=performance.now()},{passive:true});
+addEventListener('scrollend',()=>{if($('#toast').classList.contains('on'))placeToast(true,true)},{passive:true});
 function keepFocus(fn){
   const a=document.activeElement,id=a&&a.id;let ss=null,se=null;
   try{if(a&&a.tagName==='INPUT'&&/^(search|text)$/.test(a.type)){ss=a.selectionStart;se=a.selectionEnd}}catch(e){}
@@ -3287,7 +3408,7 @@ function holdOpen(){
   openTView(HOLD.i);
 }
 document.addEventListener('pointerdown',e=>{
-  holdStop();HOLD.done=false;
+  holdStop();HOLD.done=false;V.downTile=!!(e.target.closest&&e.target.closest('#stage .tile'));
   const t=e.target.closest&&e.target.closest('#stage .tmain');if(!t||e.button>0||!V.stage||V.stage.kind!=='multi')return;
   HOLD.i=+t.id.slice(2);HOLD.x=e.clientX;HOLD.y=e.clientY;HOLD.t=setTimeout(holdOpen,450);
 },{passive:true});
@@ -3315,7 +3436,7 @@ document.addEventListener('click',e=>{
   const b=e.target.closest('[data-act]');
   if(!b){
     const st=e.target.closest('#stage');
-    if(st&&V.stage){const tv=e.target.closest('#tview');if(tv){if(!e.target.closest('.rv,.acts'))closeTView();return}if(V.stageRun)skipStage();else if(!e.target.closest('.rv,.tile,.acts,.sndt,.stage-hd,.stage-t,.stage-h'))closeStage()}
+    if(st&&V.stage){const tv=e.target.closest('#tview');if(tv){if(!e.target.closest('.rv,.acts'))closeTView();return}if(V.stageRun)skipStage();else if(!e.target.closest('.rv,.tile,.acts,.sndt,.stage-hd,.stage-t,.stage-h')&&!V.downTile)closeStage()}
     else if(e.target.closest('#toast'))$('#toast').classList.remove('on');
     return;
   }
@@ -3330,7 +3451,8 @@ document.addEventListener('click',e=>{
     if(V.stageRun){skipStage();return}
     const k=b.dataset.k,on=!sp.dis.has(k);setMark(sp,k,on);sfx('mark',on);return;
   }
-  if(a==='tinfo'){const sp=V.stage;if(!sp||sp.kind!=='multi')return;if(V.stageRun)skipStage();openTView(+b.dataset.i);return}
+  /* a tap reads the capsule; while the capsules are still opening it skips ahead first, as before */
+  if(a==='tinfo'){const sp=V.stage;if(!sp||sp.kind!=='multi')return;if(V.stageRun){skipStage();return}openTView(+b.dataset.i);return}
   if(a==='tback'){closeTView();return}
   if(a==='tmark'){const sp=V.stage,x=sp&&sp.list[+b.dataset.i];if(!x)return;const on=!sp.dis.has(x.k);setMark(sp,x.k,on);sfx('mark',on);b.setAttribute('aria-pressed',String(on));b.textContent=on?'Keep this one':'Discard this one';const st=$('#tvstate');if(st)st.textContent=on?'Marked to discard':'';return}
   if(a==='atab'){const v=b.dataset.v;if(!['rules','tables'].includes(v))return;document.querySelectorAll('#aboutpg .rtabs button').forEach(t=>t.setAttribute('aria-selected',String(t.dataset.v===v)));$('#ap-rules').hidden=v!=='rules';$('#ap-tables').hidden=v!=='tables';sfx('tab',+b.dataset.i||0);return}
@@ -3393,6 +3515,7 @@ document.addEventListener('click',e=>{
     if(on){motionAsk().then(ok=>{if(ok){P.motion=true;save();motionStart();sfx('tick',true)}else V.motErr='Motion access was turned down, so cards tilt by touch only. You can allow it in Safari settings.';keepFocus(renderDrawer)})}
     else{P.motion=false;save();motionStop();sfx('tick',false);keepFocus(renderDrawer)}
     return}
+  if(a==='hints'){const v=b.dataset.v==='on';if(PR().hints===v)return;PR().hints=v;save();sfx('tick',true);applyLook();keepFocus(renderDrawer);return}
   if(a==='tsize'){const v=b.dataset.v;if(P.ts===v)return;P.ts=v;save();sfx('tick',true);applyLook();keepFocus(renderDrawer);placePill(true);return}
   if(a==='feat'){const v=b.dataset.v;if(!['hist','luck','share'].includes(v))return;P[v]=!P[v];save();sfx('tick',P[v]);if(!P.hist&&!P.luck&&V.rtab==='pulls')V.rtab='items';keepFocus(renderAll);return}
   if(a==='skin'||a==='scheme'){const v=b.dataset.v;if((a==='skin'?P.skin:P.scheme)===v)return;if(a==='skin')P.skin=v;else P.scheme=v;save();sfx('tick',true);changeLook(()=>{applyLook();keepFocus(renderDrawer)});return}
@@ -3530,6 +3653,9 @@ function start(d){
   else if(!PR().tour&&isNew()&&!navigator.webdriver)setTimeout(()=>{if(!PR().tour&&V.view==='machines'&&!V.stage&&$('#drawer').hidden)startTour()},900);
   try{const hh=window.claude&&window.claude.hot;if(hh&&hh.snapshot)hh.snapshot(()=>({r:V.r}))}catch(e){}
 }
+/* offline: sw.js keeps the page and the entry lists, so the app opens with no connection. Not inside a Claude artifact,
+   and not under test automation, whose tests serve their own fonts (the offline test turns it back on) */
+try{if('serviceWorker' in navigator&&!window.claude&&window.isSecureContext&&!navigator.webdriver)addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}catch(e){}
 try{const hh=window.claude&&window.claude.hot;if(hh&&typeof hh.ready==='function')hh.ready(start);else start((hh&&hh.data)||{})}catch(e){start({})}
 }
 </script>
