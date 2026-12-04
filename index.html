@@ -746,28 +746,37 @@ div.hhead{cursor:default}
 .tcard .tstep{margin:0;font-size:calc(12px * var(--ts));font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--mut)}
 .anim-full .tcard.in{animation:tin .32s cubic-bezier(.3,1.4,.6,1) both}
 .anim-gentle .tcard.in{animation:fade .2s ease-out both}
-/* cards tilt like trading cards: a glare that follows the finger, a foil on rare ranks */
+/* cards tilt like trading cards. Three layers sit over a card: shade on the side turning away from the light,
+   a foil on rare ranks (strong on the coloured header, faint on the text), and a glint that brightens as the
+   card turns toward the light. Every gradient fades to nothing at its ends and never repeats, so no seams show. */
 .card{position:relative;isolation:isolate;touch-action:pan-y;touch-action:pan-y pinch-zoom;transform-origin:50% 50%}
-.card.tilting{box-shadow:0 22px 46px -18px rgba(0,0,0,.45)}
-.card>.glare{position:absolute;inset:0;z-index:6;pointer-events:none;border-radius:inherit;mix-blend-mode:soft-light;
-  background:radial-gradient(farthest-corner circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,calc(.65 * var(--go,0))) 0%,rgba(255,255,255,calc(.22 * var(--go,0))) 28%,rgba(255,255,255,0) 62%)}
-.card::after{content:"";position:absolute;inset:0;z-index:5;pointer-events:none;border-radius:inherit;opacity:0;mix-blend-mode:color-dodge;background-position:var(--fx,50%) var(--fy,50%)}
-/* A: a faint shimmer. S: a warm sparkle. SS: gold foil. SSS: silver prism. EX: full rainbow holo */
-.card.r5::after{opacity:calc(.06 + .3 * var(--go,0));background-image:linear-gradient(115deg,transparent 30%,rgba(255,170,220,.75) 45%,rgba(190,220,255,.75) 55%,transparent 70%);background-size:250% 250%}
-.card.r6::after{opacity:calc(.14 + .34 * var(--go,0));background-image:radial-gradient(circle at 30% 30%,#fff 0 1px,transparent 1.6px),linear-gradient(115deg,transparent 25%,rgba(255,190,110,.8) 45%,rgba(255,240,180,.85) 52%,transparent 72%);background-size:14px 14px,250% 250%;background-position:0 0,var(--fx,50%) var(--fy,50%)}
-.card.r7::after{opacity:calc(.18 + .38 * var(--go,0));background-image:repeating-linear-gradient(115deg,#fff1b8 0%,#f2b632 6%,#fff6d6 12%,#d79a1c 18%,#fff1b8 24%);background-size:300% 300%}
-.card.r8::after{opacity:calc(.18 + .4 * var(--go,0));background-image:repeating-linear-gradient(115deg,#e8e8ee 0%,#9aa0ad 6%,#f4f4f8 11%,#c8b8ff 15%,#9ad8ff 19%,#e8e8ee 24%);background-size:300% 300%}
-.card.r9::after{opacity:calc(.24 + .45 * var(--go,0));background-image:radial-gradient(circle,#fff 0 1px,transparent 1.6px),repeating-linear-gradient(115deg,#ff5f6d 0%,#ffc371 5%,#47e891 10%,#4fa8ff 15%,#c76bff 20%,#ff5f6d 25%);background-size:12px 12px,320% 320%;background-position:0 0,var(--fx,50%) var(--fy,50%)}
+.card.tilting{box-shadow:calc(var(--shx,0) * 1px) calc(var(--shy,0) * 1px + 22px) 46px -18px rgba(0,0,0,.45)}
+.card::before{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;border-radius:inherit;--dkw:.6;
+  background:linear-gradient(var(--sa,0deg),rgba(0,0,0,calc(var(--dk,0) * var(--dkw) * .15)) 0%,rgba(0,0,0,calc(var(--dk,0) * var(--dkw) * .15)) 35%,rgba(0,0,0,calc(var(--dk,0) * var(--dkw))) 100%)}
+:root[data-theme=dark] .card::before{--dkw:1}
+.card>.glare{position:absolute;inset:0;z-index:6;pointer-events:none;border-radius:inherit;mix-blend-mode:soft-light;--gw:1;
+  background:radial-gradient(ellipse 70% 52% at var(--hx,30%) var(--hy,24%),rgba(255,255,255,calc(.9 * var(--gw) * var(--hs,0))) 0%,rgba(255,255,255,calc(.5 * var(--gw) * var(--hs,0))) 22%,rgba(255,255,255,calc(.18 * var(--gw) * var(--hs,0))) 48%,rgba(255,255,255,0) 72%),
+    linear-gradient(115deg,rgba(255,255,255,0) 36%,rgba(255,255,255,calc(.42 * var(--gw) * var(--hs,0))) 50%,rgba(255,255,255,0) 64%) var(--hx,30%) var(--hy,24%)/240% 240% no-repeat}
+:root[data-theme=dark] .card>.glare{mix-blend-mode:screen;--gw:.55}
+.card::after{content:"";position:absolute;inset:0;z-index:5;pointer-events:none;border-radius:inherit;opacity:0;
+  background-repeat:no-repeat;background-size:260% 260%;background-position:var(--fx,50%) var(--fy,50%);
+  -webkit-mask-image:linear-gradient(180deg,#000 0,#000 var(--fm,124px),rgba(0,0,0,.2) calc(var(--fm,124px) + 80px));mask-image:linear-gradient(180deg,#000 0,#000 var(--fm,124px),rgba(0,0,0,.2) calc(var(--fm,124px) + 80px))}
+/* A: a faint shimmer. S: a warm sparkle. SS: gold foil. SSS: silver prism. EX: a rainbow holo */
+.card.r5::after{mix-blend-mode:overlay;opacity:calc(.1 + .45 * var(--go,0));background-image:linear-gradient(115deg,rgba(255,255,255,0) 30%,rgba(255,190,225,.9) 45%,rgba(200,225,255,.9) 55%,rgba(255,255,255,0) 70%)}
+.card.r6::after{mix-blend-mode:overlay;opacity:calc(.16 + .5 * var(--go,0));background-image:radial-gradient(circle,rgba(255,255,255,.9) 0 1px,rgba(255,255,255,0) 1.6px),linear-gradient(115deg,rgba(255,255,255,0) 25%,rgba(255,200,120,.9) 42%,rgba(255,246,210,1) 50%,rgba(255,200,120,.9) 58%,rgba(255,255,255,0) 75%);background-size:13px 13px,260% 260%;background-repeat:repeat,no-repeat;background-position:0 0,var(--fx,50%) var(--fy,50%)}
+.card.r7::after{mix-blend-mode:overlay;opacity:calc(.26 + .62 * var(--go,0));background-image:linear-gradient(115deg,rgba(255,255,255,0) 16%,rgba(255,240,190,1) 28%,#fff 35%,rgba(225,150,30,1) 42%,#fff 48%,rgba(255,255,255,0) 56%,rgba(255,230,150,.9) 65%,rgba(255,255,255,0) 77%)}
+.card.r8::after{mix-blend-mode:screen;opacity:calc(.16 + .42 * var(--go,0));background-image:linear-gradient(115deg,rgba(0,0,0,0) 15%,#e9e9ef 28%,#8e95a3 35%,#fff 41%,#c9bcff 47%,#a6dcff 53%,#e9e9ef 59%,rgba(0,0,0,0) 74%)}
+.card.r9::after{mix-blend-mode:screen;opacity:calc(.22 + .48 * var(--go,0));background-image:radial-gradient(circle,rgba(255,255,255,.95) 0 1px,rgba(255,255,255,0) 1.6px),linear-gradient(115deg,rgba(0,0,0,0) 8%,#ff5f6d 20%,#ffc371 29%,#47e891 38%,#4fa8ff 47%,#c76bff 56%,#ff5f6d 65%,#ffc371 72%,rgba(0,0,0,0) 84%);background-size:12px 12px,260% 260%;background-repeat:repeat,no-repeat;background-position:0 0,var(--fx,50%) var(--fy,50%)}
 /* on the reveal screen a rare card's foil slowly drifts while it sits there */
-.anim-full #stage .card.r6::after,.anim-full #stage .card.r9::after{animation:foilDrift2 6s ease-in-out infinite alternate}
 .anim-full #stage .card.r7::after,.anim-full #stage .card.r8::after{animation:foilDrift 6s ease-in-out infinite alternate}
-@keyframes foilDrift{from{background-position:20% 30%}to{background-position:80% 70%}}
-@keyframes foilDrift2{from{background-position:0 0,20% 30%}to{background-position:0 0,80% 70%}}
+.anim-full #stage .card.r6::after,.anim-full #stage .card.r9::after{animation:foilDrift2 6s ease-in-out infinite alternate}
+@keyframes foilDrift{from{background-position:25% 35%}to{background-position:75% 65%}}
+@keyframes foilDrift2{from{background-position:0 0,25% 35%}to{background-position:0 0,75% 65%}}
 .card.tilting::after{animation:none!important}
 /* the card on the reveal screen floats gently while you look at it */
 .anim-full #stage .rv .card{animation:cfloat 4.5s ease-in-out .6s infinite}
 @keyframes cfloat{50%{translate:0 -6px}}
-.anim-gentle .card>.glare,.anim-off .card>.glare,.anim-gentle .card::after,.anim-off .card::after{display:none}
+.anim-gentle .card>.glare,.anim-off .card>.glare,.anim-gentle .card::after,.anim-off .card::after,.anim-gentle .card::before,.anim-off .card::before{display:none}
 /* ---------- themes: each sets the page, the header, the dome and the three machines. Rank colours never change. ---------- */
 /* Midnight Arcade: always dark, neon pink and cyan */
 :root[data-skin=arcade]{--bg:#0b0a16;--ink:#f4f1ff;--mut:#aaa4cd;--line:#2c2752;--pan:#151231;--err:#ff6b8a;--g1:#2e2468;--g2:#0c0a20;--sh:rgba(0,0,0,.6);--de:rgba(255,79,216,.6);--hbar:#120f2b;--hink:#ff4fd8;--stg:rgba(8,6,22,.97)}
@@ -2210,18 +2219,31 @@ const TILT=new Map();let tiltRaf=0,tiltT=0,swallowClick=null;
 const soft=(v,m)=>m*Math.tanh(v/m);
 function tiltState(el){
   let s=TILT.get(el);
-  if(!s){const r=el.getBoundingClientRect(),h=r.height,mY=h>650?11:h>460?15:20;s={el,rx:0,ry:0,vx:0,vy:0,tx:0,ty:0,mx:50,my:50,mode:'',maxY:mY,maxX:mY*.72,per:Math.max(900,Math.round(h*2.2)),lift:0};TILT.set(el,s)}
+  if(!s){const r=el.getBoundingClientRect(),h=r.height,mY=h>650?11:h>460?15:20,ch=el.querySelector('.ch');
+    s={el,rx:0,ry:0,vx:0,vy:0,tx:0,ty:0,mx:50,my:50,mode:'',maxY:mY,maxX:mY*.72,per:Math.max(900,Math.round(h*2.2)),lift:0};
+    if(ch)el.style.setProperty('--fm',ch.offsetHeight+'px');TILT.set(el,s)}
   return s;
 }
+/* light comes from above and to the left of the viewer. The card's surface normal after the tilt decides
+   how bright the glint is (it peaks when the card faces halfway between the light and your eye) and how
+   much the far side falls into shade, so the reflection moves the way a real glossy card's would. */
+const LT=(()=>{const l=[-1,-1,2],n=Math.hypot(...l),L=l.map(v=>v/n),h=[L[0],L[1],L[2]+1],m=Math.hypot(...h);return {L,H:h.map(v=>v/m)}})();
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const TVARS=['--hx','--hy','--hs','--dk','--sa','--fx','--fy','--go','--shx','--shy'];
 function tiltDraw(s){
   const el=s.el;if(!el.isConnected){TILT.delete(el);return}
   el.style.transform=`perspective(${s.per}px) rotateX(${s.rx.toFixed(2)}deg) rotateY(${s.ry.toFixed(2)}deg) scale(${(1+s.lift*.02).toFixed(4)})`;
-  const g=Math.min(1,Math.hypot(s.rx,s.ry)/10+s.lift*.4);
-  el.style.setProperty('--mx',(s.mode?s.mx:50+s.ry*2.2).toFixed(1)+'%');el.style.setProperty('--my',(s.mode?s.my:50-s.rx*2.2).toFixed(1)+'%');
-  el.style.setProperty('--fx',(50+s.ry*3).toFixed(1)+'%');el.style.setProperty('--fy',(50-s.rx*3).toFixed(1)+'%');
-  el.style.setProperty('--go',g.toFixed(3));
+  const ax=s.rx*Math.PI/180,ay=s.ry*Math.PI/180,nx=Math.sin(ay)*Math.cos(ax),ny=-Math.sin(ax),nz=Math.cos(ay)*Math.cos(ax);
+  const tilt=Math.hypot(s.rx,s.ry),spec=Math.pow(Math.max(0,nx*LT.H[0]+ny*LT.H[1]+nz*LT.H[2]),26),diff=nx*LT.L[0]+ny*LT.L[1]+nz*LT.L[2];
+  const st=el.style,set=(k,v)=>st.setProperty(k,v);
+  set('--hx',clamp(30-s.ry*3.2,-15,115).toFixed(1)+'%');set('--hy',clamp(24+s.rx*3.2,-15,115).toFixed(1)+'%');
+  set('--hs',(spec*Math.min(1,tilt/4+s.lift)).toFixed(3));
+  set('--dk',clamp((.83-diff)*.9,0,.28).toFixed(3));set('--sa',(Math.atan2(s.ry,s.rx)*180/Math.PI).toFixed(1)+'deg');
+  set('--fx',clamp(50+s.ry*2.6,0,100).toFixed(1)+'%');set('--fy',clamp(50-s.rx*2.6,0,100).toFixed(1)+'%');
+  set('--go',Math.min(1,tilt/12+s.lift*.3).toFixed(3));
+  set('--shx',(-s.ry*.6).toFixed(1));set('--shy',(s.rx*.6).toFixed(1));
 }
-function tiltRest(s){const el=s.el;TILT.delete(el);el.style.transform='';el.style.removeProperty('--go');el.classList.remove('tilting')}
+function tiltRest(s){const el=s.el;TILT.delete(el);el.style.transform='';TVARS.forEach(k=>el.style.removeProperty(k));el.classList.remove('tilting')}
 function tiltLoop(now){
   const dt=Math.min(.034,tiltT?(now-tiltT)/1000:.016);tiltT=now;tiltRaf=0;
   for(const s of [...TILT.values()]){
@@ -2289,7 +2311,7 @@ function onOrient(e){
   if(MOT.b0==null){MOT.b0=e.beta;MOT.g0=e.gamma}
   MOT.b0+=(e.beta-MOT.b0)*.015;MOT.g0+=(e.gamma-MOT.g0)*.015;
   const c=motionCard();if(!c)return;const s=tiltState(c);if(s.mode==='drag')return;
-  s.mode='motion';s.ty=soft((e.gamma-MOT.g0)*.9,s.maxY);s.tx=soft(-(e.beta-MOT.b0)*.7,s.maxX);s.mx=50+s.ty*2.2;s.my=50-s.tx*2.2;tiltKick();
+  s.mode='motion';s.ty=soft((e.gamma-MOT.g0)*.9,s.maxY);s.tx=soft(-(e.beta-MOT.b0)*.7,s.maxX);tiltKick();
 }
 function motionStart(){if(MOT.on)return;MOT.on=true;MOT.b0=null;addEventListener('deviceorientation',onOrient)}
 function motionStop(){MOT.on=false;removeEventListener('deviceorientation',onOrient);for(const s of TILT.values())if(s.mode==='motion')s.mode=''}
