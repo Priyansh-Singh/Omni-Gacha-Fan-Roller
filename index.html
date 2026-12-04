@@ -3021,7 +3021,9 @@ function fitHdr(){
   if(matchMedia('(min-width:760px) and (max-height:880px)').matches){
     hd.classList.remove('h2');
     const bs=[...nav.children].filter(b=>b.tagName==='BUTTON'&&!b.hidden&&b.offsetWidth);
-    two=bs.some(b=>b.offsetTop!==bs[0].offsetTop)||nav.scrollWidth>nav.clientWidth+1;
+    /* compare the buttons themselves: the Run badge pokes out past its tab and isn't a reason to wrap */
+    const nr=nav.getBoundingClientRect().right,last=bs[bs.length-1];
+    two=bs.some(b=>b.offsetTop!==bs[0].offsetTop)||(last&&last.getBoundingClientRect().right>nr+1);
   }
   hd.classList.toggle('h2',two);
   if(was!==two)placePill(true);
