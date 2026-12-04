@@ -2,6 +2,10 @@
 
 An unofficial fan-made roller for the [Omni Gacha](https://omnigacha.com/). Insert a token, turn the crank and keep what drops. You can also roll curses, quests and challenges, and keep a separate run for each character.
 
+The main reason I built this is because the official website is broken on iPad and iPhone, and this allows me to use them on my preferred devices, it’s publicly available so that anyone who wishes to use this version of the website could do so too. 
+
+Please make donations to the actual team if you can! they are doing phenomenal work!
+
 **Play it here: https://priyansh-singh.github.io/Omni-Gacha-Fan-Roller/**
 
 ## Credits
@@ -27,8 +31,6 @@ Everything the roller can roll comes from the [Omni Gacha Developer Sheet](https
 ## How the site is built
 
 The entry files aren't stored in this repository. The workflow in `.github/workflows/deploy.yml` downloads the developer sheet, runs `tools/export.py` to make `items.json`, `curses.json`, `quests.json` and `challenges.json`, and publishes the page with them on GitHub Pages. It runs on every push to `main`, once a day so the site keeps up with the sheet, and whenever you start it from the Actions tab.
-
-For this to work, the repository's **Settings → Pages → Source** must be set to **GitHub Actions**. GitHub pauses daily runs in a public repository after 60 days without activity; if that happens, turn the workflow back on from the Actions tab.
 
 The exporter also checks each item's rank against the sheet's own formula. If the sheet's layout changes in a way it doesn't expect, the build stops and the last published version stays up.
 
