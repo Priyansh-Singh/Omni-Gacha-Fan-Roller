@@ -1884,7 +1884,7 @@ function itemsPanel(){
 function groupBody(g){
   const it=g.it,n=g.list.length,lst=g.list.slice().sort((a,b)=>(b.at||0)-(a.at||0));
   const copies=`<div class="copies">${lst.map((e,i)=>`<div class="cp"><span>${n>1?`<b>${i+1}.</b> `:''}${esc(srcText(e))}${e.at?`, ${esc(when(e.at))}`:''}</span><button type="button" class="btn sec sm" id="dc-${esc(e.k)}" data-act="disc" data-k="${esc(e.k)}" aria-label="Discard ${n>1?'this copy of ':''}${esc(g.name)}">Discard</button></div>`).join('')}</div>`;
-  return `${copies}${it?itemCard(it,{dup:n}):''}`;
+  return `${it?itemCard(it,{dup:n}):''}${copies}`;
 }
 function groupRow(g,fr){
   const it=g.it,k='g'+g.gk,ra=rowState(k,V.rsel),n=g.list.length,isNew=g.list.some(e=>fr.has(e.k));
