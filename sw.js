@@ -4,9 +4,11 @@
      with no network, or a very slow one, the saved copy opens instead.
    - The entry lists open from the cache straight away and are refreshed in the background, so a launch never waits
      on the 2.6 MB item list once it has been fetched.
-   - The two web fonts are kept too, so the app looks the same offline. */
-const CACHE = 'omni-gacha-v3';
-const CORE = ['./', 'items.json', 'curses.json', 'quests.json', 'challenges.json', 'apple-touch-icon.png?v=3'];
+   - The two web fonts are kept too, so the app looks the same offline.
+   - Anything else, the Home Screen icon included, goes straight to the site: iOS fetches the icon itself when the app
+     is added, and it must get the real file. */
+const CACHE = 'omni-gacha-v4';
+const CORE = ['./', 'items.json', 'curses.json', 'quests.json', 'challenges.json'];
 const PAGE_WAIT = 3500;
 
 self.addEventListener('install', e => {
@@ -25,7 +27,7 @@ const keep = (e, key, res) => { e.waitUntil(caches.open(CACHE).then(c => c.put(k
 function page(e) {
   /* asks the server past any stale browser copy; it answers 304 when nothing changed */
   const net = fetch(e.request.url, { cache: 'no-cache', credentials: 'same-origin' }).then(plain)
-    .then(res => { if (res.ok) keep(e, './', res.clone()); return res; });
+    .then(res => { if (res.ok && (res.headers.get('content-type') || '').includes('text/html')) keep(e, './', res.clone()); return res; });
   e.waitUntil(net.catch(() => {}));
   const late = new Promise(r => setTimeout(r, PAGE_WAIT, null));
   return Promise.race([net.catch(() => null), late])
@@ -54,10 +56,10 @@ self.addEventListener('fetch', e => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin === self.location.origin) {
-    if (req.mode === 'navigate') { e.respondWith(page(e)); return; }
+    /* only the app's own page: opening another file of the site directly must not replace the saved page */
+    const scope = new URL(self.registration.scope).pathname;
+    if (req.mode === 'navigate' && (url.pathname === scope || url.pathname === scope + 'index.html')) { e.respondWith(page(e)); return; }
     if (/\.json$/.test(url.pathname)) { e.respondWith(lists(e)); return; }
-    /* the icon opens from the cache and refreshes behind it, like the lists, so a new icon reaches the Home Screen */
-    if (/apple-touch-icon\.png$/.test(url.pathname)) { e.respondWith(lists(e)); return; }
     return;
   }
   if (url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com') e.respondWith(fonts(e));
