@@ -788,7 +788,7 @@ div.hhead{cursor:default}
 .bform .err{margin:0;color:var(--err);font-weight:700;font-size:calc(14px * var(--ts))}
 /* a shared build */
 .bban .rpc{margin-bottom:12px}
-.bban .rstat{grid-template-columns:repeat(4,minmax(0,1fr))}
+.bban .rstat{grid-template-columns:repeat(3,minmax(0,1fr))}
 .bacts{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}
 .bgh{margin:14px 0 8px;font-size:calc(15px * var(--ts))}.bgh small{color:var(--mut);font-weight:700}
 .btoks{display:flex;flex-wrap:wrap;gap:12px}
@@ -2890,13 +2890,15 @@ function buildData(c){
   if(c.world)o.w=c.world;if(names.length)o.h=names;
   if(c.curses.length)o.cu=c.curses.map(x=>x.done?[x.name,1]:x.name);
   if(c.quests.length)o.q=c.quests.map(x=>x.done?[x.name,1]:x.name);
-  if(c.chal)o.ch=c.chal.name;if(c.wallet.some(Boolean))o.t=c.wallet;if(c.pulls)o.p=c.pulls;if(c.dq!=null)o.dq=c.dq?1:0;
+  if(c.chal)o.ch=c.chal.name;if(c.wallet.some(Boolean))o.t=c.wallet;if(c.dq!=null)o.dq=c.dq?1:0;
+  /* how many tokens were pulled stays with the player: a code never carries it */
   return o;
 }
-async function makeCode(c){
-  const js=JSON.stringify(buildData(c));let z=null;try{z=await zipStr(js)}catch(e){}
+async function codeOf(o){
+  const js=JSON.stringify(o);let z=null;try{z=await zipStr(js)}catch(e){}
   return z?'OG1.'+B64U.enc(z):'OG0.'+B64U.enc(new TextEncoder().encode(js));
 }
+const makeCode=c=>codeOf(buildData(c));
 const buildLink=code=>location.href.split('#')[0]+'#build='+code;
 async function readCode(raw){
   let t=String(raw||'').trim();const m=t.match(/build=([A-Za-z0-9._-]+)/);if(m)t=m[1];t=t.replace(/\s+/g,'');
@@ -2912,13 +2914,18 @@ function buildChar(d){
   for(const x of d.i){id+=x|0;const it=BYID.get(id);items.push({k:newKey(),id,name:it?it.name:'Item #'+id,tok:null,at:now,src:'import'})}
   for(const n of d.h||[])items.push({k:newKey(),id:null,name:String(n).slice(0,80),tok:null,at:now,src:'import'});
   const ent=x=>Array.isArray(x)?{k:newKey(),name:String(x[0]).slice(0,120),done:!!x[1],at:now}:{k:newKey(),name:String(x).slice(0,120),done:false,at:now};
-  return normChar({name:d.n,world:d.w||'',color:d.c|0,items,curses:(d.cu||[]).map(ent),quests:(d.q||[]).map(ent),chal:d.ch?{name:String(d.ch).slice(0,120),at:now}:null,wallet:Array.isArray(d.t)?d.t:undefined,pulls:d.p|0,dq:d.dq===1?true:d.dq===0?false:null});
+  return normChar({name:d.n,world:d.w||'',color:d.c|0,items,curses:(d.cu||[]).map(ent),quests:(d.q||[]).map(ent),chal:d.ch?{name:String(d.ch).slice(0,120),at:now}:null,wallet:Array.isArray(d.t)?d.t:undefined,pulls:0,dq:d.dq===1?true:d.dq===0?false:null});
 }
 async function openBuild(raw){
   V.build=null;V.buildErr='';V.buildCode='';
-  try{const d=await readCode(raw);V.build=buildChar(d);V.buildCode=String(raw).match(/OG[01]\.[A-Za-z0-9_-]+/)[0]}catch(e){V.buildErr=e&&e.message||'That build code didn\'t open.'}
+  try{
+    const d=await readCode(raw);let code=String(raw).match(/OG[01]\.[A-Za-z0-9_-]+/)[0];
+    /* codes made before carried how many tokens were pulled: that's dropped, and the link in the address bar is made again without it */
+    if(d&&'p' in d){delete d.p;code=await codeOf(d)}
+    V.build=buildChar(d);V.buildCode=code;
+  }catch(e){V.buildErr=e&&e.message||'That build code didn\'t open.'}
   [...V.open].forEach(k=>{if(k[0]==='b')V.open.delete(k)});
-  if(V.view!=='build')setView('build');else renderBuild();
+  if(V.view!=='build')setView('build');else{renderBuild();syncHash()}
 }
 function renderBuild(){
   const el=$('#buildpg');if(!el||V.view!=='build')return;
@@ -2940,7 +2947,7 @@ function renderBuild(){
   const tok=B.wallet.map((n,i)=>n?`<span class="btk"><span class="cn" style="--cg:${TCG[i]};--cf:${TCF[i]}${TIERS[i].k.length>2?';font-size:11px':''}">${TIERS[i].k}</span><b>×${n}</b></span>`:'').join('');
   el.innerHTML=`${back}
     <div class="pban bban"><div class="rpc" style="--pc:${bg};--pf:${fg}"><span class="mono" aria-hidden="true">${esc(initials(B.name))}</span><div class="rpn"><h2 id="bldH" tabindex="-1">${esc(B.name)}'s run</h2><p>${B.world?esc(B.world):'No world set'}. A shared build, just for looking.</p></div></div>
-    <dl class="rstat">${[['Items',fmt(B.items.length)],['Curses',fmt(B.curses.length)],['Quests',fmt(B.quests.length)],['Pulled',fmt(B.pulls)]].map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>
+    <dl class="rstat">${[['Items',fmt(B.items.length)],['Curses',fmt(B.curses.length)],['Quests',fmt(B.quests.length)]].map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>
     <div class="acts bacts"><button type="button" class="btn" id="bsavec" data-act="bsavec">Save as a new character</button>${PR().share?`<button type="button" class="btn sec" id="bctext" data-act="bctext">Copy as text</button>`:''}</div></div>
     ${ch?`<section class="rsec"><h3>Challenge</h3>${row('bh',op=>`<button type="button" class="mini cx" id="o-bh" data-act="open" data-k="bh" aria-expanded="${op}"><span class="bd">!</span><span><b>${esc(ch.name)}</b><small>Challenge</small></span><span class="chev">${op?'Hide':'Show'}</span></button>`,()=>chalCard(ch,'','xs'))}</section>`:''}
     <section class="rsec"><h3>Items</h3>${items||'<p class="empty">No items.</p>'}</section>
@@ -3731,10 +3738,10 @@ function startChal(name){
   });
 }
 function addManual(id){const it=BYID.get(id);if(!it)return;const k=newKey();V.fresh=new Set([k]);sfx('keep');act(`Added ${it.name}`,()=>{S.items.push({k,id:it.id,name:it.name,tok:null,at:Date.now(),src:'hand'})})}
-function runText(c=S){
+function runText(c=S,shared){
   const L=[`${c.name}${c.world?` (${c.world})`:''}, Omni Gacha run, ${new Date().toLocaleDateString()}`];
   if(c.chal)L.push(`Challenge: ${c.chal.name}`);
-  L.push(`Tokens pulled: ${c.pulls}`);
+  if(!shared)L.push(`Tokens pulled: ${c.pulls}`);
   const w=TIERS.map((t,i)=>c.wallet[i]?`${c.wallet[i]}× ${t.k}`:'').filter(Boolean);
   L.push(`Wallet: ${w.length?w.join(', '):'empty'}`,'',`Items (${c.items.length})`);
   const si=sortedItems(c);
@@ -3897,7 +3904,7 @@ document.addEventListener('click',e=>{
   if(a==='rshare'){V.shareOpen=!V.shareOpen;sfx('tick',V.shareOpen);keepFocus(renderRunPage);return}
   if(a==='rcopy'){copyRun();return}
   if(a==='bcopy'||a==='blink'){makeCode(S).then(c=>copyText(a==='blink'?buildLink(c):c,a==='blink'?'Copied a link to this build':'Copied the build code'));return}
-  if(a==='bctext'){if(V.build)copyText(runText(V.build),`Copied ${V.build.name}'s run as text`);return}
+  if(a==='bctext'){if(V.build)copyText(runText(V.build,true),`Copied ${V.build.name}'s run as text`);return}
   if(a==='bback'){V.build=null;V.buildCode='';vtGo(()=>setView('machines'),PR().mode);return}
   if(a==='bsavec'){
     const B=V.build;if(!B||!loaded)return;
