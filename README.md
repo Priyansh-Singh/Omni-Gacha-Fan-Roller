@@ -50,6 +50,8 @@ Runs save in your browser's local storage, so they stay on the device and browse
 
 **Back up to a file**, in the menu, saves every character and your settings to one file, and **Restore from a file** loads it back on any device. On an iPhone or iPad, Back up opens the share sheet so you can save the file to Files. Restoring replaces what's on the device, and Undo takes it back. The **Copy run as text** button on a character's run page gives you a readable record of one run.
 
+**Card image**, under any card, turns it into a picture with all its text, to post alongside a story. It can be vertical or horizontal, in your theme's colours or plain light or dark, on a tinted or clear background. You can copy the picture, download it, or on a phone or tablet share or save it from the share sheet.
+
 ## Running it on your computer
 
 Download the developer sheet as an Excel file (in Google Sheets: File → Download → Microsoft Excel), then make the entry files next to `index.html`. The exporter needs Python 3 and openpyxl (`pip install openpyxl`).
