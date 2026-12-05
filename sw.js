@@ -5,8 +5,8 @@
    - The entry lists open from the cache straight away and are refreshed in the background, so a launch never waits
      on the 2.6 MB item list once it has been fetched.
    - The two web fonts are kept too, so the app looks the same offline. */
-const CACHE = 'omni-gacha-v2';
-const CORE = ['./', 'items.json', 'curses.json', 'quests.json', 'challenges.json', 'apple-touch-icon.png?v=2'];
+const CACHE = 'omni-gacha-v3';
+const CORE = ['./', 'items.json', 'curses.json', 'quests.json', 'challenges.json', 'apple-touch-icon.png?v=3'];
 const PAGE_WAIT = 3500;
 
 self.addEventListener('install', e => {
