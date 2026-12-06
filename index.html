@@ -31,7 +31,7 @@
 <script>/* iOS reports home screen apps without a manifest as display-mode: browser, so check navigator.standalone too */
 try{if(navigator.standalone===true||matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches)document.documentElement.classList.add('sa')}catch(e){}
 /* start in the chosen theme, light or dark, before anything is drawn */
-try{var L=JSON.parse(localStorage.getItem('omni-gacha-look')||'null');if(L&&typeof L==='object'){var K=['classic','arcade','shop','eldritch','paper','cosmic','terminal','contrast'],D=['arcade','eldritch','cosmic','terminal'],k=K.indexOf(L.skin)<0?'classic':L.skin,r=document.documentElement;r.setAttribute('data-skin',k);if(L.ts==='s'||L.ts==='l')r.setAttribute('data-ts',L.ts);if(L.hints===false)r.setAttribute('data-hints','off');r.setAttribute('data-theme',D.indexOf(k)>=0?'dark':L.scheme==='light'||L.scheme==='dark'?L.scheme:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}}catch(e){}</script>
+try{var L=JSON.parse(localStorage.getItem('omni-gacha-look')||'null');if(L&&typeof L==='object'){var K=['classic','arcade','shop','eldritch','paper','cosmic','terminal','contrast'],D=['arcade','eldritch','cosmic','terminal'],k=K.indexOf(L.skin)<0?'classic':L.skin,r=document.documentElement;r.setAttribute('data-skin',k);if(L.ts==='s'||L.ts==='l')r.setAttribute('data-ts',L.ts);if(L.hints===false)r.setAttribute('data-hints','off');if(Array.isArray(L.hx))r.setAttribute('data-hx',L.hx.filter(function(x){return /^[a-z]+$/.test(x)}).join(' '));r.setAttribute('data-theme',D.indexOf(k)>=0?'dark':L.scheme==='light'||L.scheme==='dark'?L.scheme:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}}catch(e){}</script>
 <title>Omni Gacha Roller</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='13' y='0.5' width='6' height='2.6' rx='1.3' fill='%23dc3128'/%3E%3Ccircle cx='16' cy='12' r='10.4' fill='%23fff' stroke='%232a1d24' stroke-opacity='.45' stroke-width='1.1'/%3E%3Ccircle cx='11.6' cy='15.6' r='3.2' fill='%23f97316'/%3E%3Ccircle cx='18' cy='16.4' r='3.2' fill='%2314b8a6'/%3E%3Ccircle cx='14.8' cy='10.9' r='3.2' fill='%23db2777'/%3E%3Ccircle cx='20.9' cy='11.2' r='3' fill='%232563eb'/%3E%3Crect x='3.6' y='19.6' width='24.8' height='4' rx='2' fill='%23a3231c'/%3E%3Crect x='6' y='22.4' width='20' height='9' rx='2.6' fill='%23dc3128'/%3E%3Ccircle cx='11.6' cy='27' r='2.5' fill='%23fff'/%3E%3Crect x='17.4' y='24.8' width='5.6' height='4.6' rx='1.3' fill='%231d1620'/%3E%3C/svg%3E">
 <meta name="description" content="An unofficial fan-made roller for the Omni Gacha. Pull items with tokens, roll curses, quests and challenges, and keep a run for each character.">
@@ -147,6 +147,15 @@ h1,h2,h3,.eh,.stage-t,.stage-h,header.top p,.lede,.card h3{text-wrap:balance}
 p,li,dd{text-wrap:pretty}
 /* Help text: Hide in the menu's settings drops the grey notes that explain how things work */
 :root[data-hints=off] .hint{display:none!important}
+/* help text hidden page by page (Settings, Help text): one rule each, so one a browser can't read doesn't undo the others */
+:root[data-hx~=mach] #play .hint,:root[data-hx~=mach] #rsum .hint,:root[data-hx~=mach] #stage .hint{display:none!important}
+:root[data-hx~=run] #runpg>.rph .hint,:root[data-hx~=run] #rpanel:not([data-tab=pulls]) .hint{display:none!important}
+:root[data-hx~=pulls] #rpanel[data-tab=pulls] .hint{display:none!important}
+:root[data-hx~=ent] #entpg .hint{display:none!important}
+:root[data-hx~=about] #aboutpg .hint{display:none!important}
+:root[data-hx~=menu] #drawer .hint{display:none!important}
+.hal{flex-basis:100%;margin:2px 0 -2px}
+.hareas{flex-basis:100%}
 details.fl{margin-top:16px;border:1px solid var(--line);border-radius:16px;background:var(--pan)}
 details.fl summary{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:0 16px;min-height:48px;cursor:pointer;font-weight:800;list-style:none}
 details.fl summary::-webkit-details-marker{display:none}
@@ -1182,7 +1191,7 @@ html.vt-theme::view-transition-new(hdr),html.vt-theme::view-transition-group(hdr
         <p>The Run tab opens the run page. It lists everything the character has kept, with copies of the same item grouped together, along with their active and resolved curses, the quests they're on or have finished, and the wallet. You roll a challenge and turn daily quests on or off there too. The Pulls tab shows how lucky you've been and every pull you've made, and Share copies the run as text or as a build code that someone else can open.</p>
         <p>Keep or discard each pull on its reveal screen. On a ten-pull, tap the capsules you don't want, and hold one to read its whole card. Drag any card sideways to tilt it like a trading card; the rarer the rank, the more it shines. A discarded pull still spends its token, and you can keep it after all from the bottom of the Items tab.</p>
         <p>Taking a curse pays its tokens into the wallet. Pulls spend wallet tokens first and roll free once the wallet is empty. Your runs save as you go, and the note beside the run's name says where they're kept. Undo takes back a mistake, and Copy gives you the whole run as text. Card image, under any card, turns it into a picture with all its text, vertical or horizontal, to post alongside your story. Back up, in the menu, saves every character to a file, and Restore loads one back, so you can move your runs to another device or keep them safe before reinstalling.</p>
-        <p>The menu also opens All entries, where you can browse and filter every item, curse, quest and challenge on the sheet and add one by hand. Its settings pick one of eight themes, light or dark (or follow your device) and a text size, turn sound effects and animations down or off, show or hide NSFW entries, and switch the extras on or off. You can open a build code or take the tour again from there too. The speaker on the reveal screen mutes sound in one tap.</p>
+        <p>The menu also opens All entries, where you can browse and filter every item, curse, quest and challenge on the sheet and add one by hand. Its settings pick one of eight themes, light or dark (or follow your device) and a text size, turn sound effects and animations down or off, show or hide NSFW entries, hide the grey help text page by page or all at once, and switch the extras on or off. You can open a build code or take the tour again from there too. The speaker on the reveal screen mutes sound in one tap.</p>
         <p>The official rules ask you to treat them as flexible guidelines, so change anything that gets in the way of a good story.</p>
       </div></details>
       <details class="more" id="credbox"><summary>Credits and licence</summary><div class="in">
@@ -1291,7 +1300,9 @@ const LS2='omni-gacha-v2',LS1='omni-gacha-run-v1';
 const CHC=[['#dc3128','#fff','Red','#a3231c'],['#f97316','#1f0d00','Orange','#c2410c'],['#f2b705','#1d1600','Yellow','#b88400'],['#16a34a','#fff','Green','#166534'],['#0891b2','#fff','Teal','#155e75'],['#2563eb','#fff','Blue','#1e40af'],['#7c3aed','#fff','Violet','#5b21b6'],['#db2777','#fff','Pink','#9d174d']];
 /* themes: four of them are always dark */
 const SKINS=[{id:'classic',name:'Classic'},{id:'arcade',name:'Midnight Arcade',dark:1},{id:'shop',name:'Capsule Shop'},{id:'eldritch',name:'Eldritch',dark:1},{id:'paper',name:'Paper Catalogue'},{id:'cosmic',name:'Cosmic',dark:1},{id:'terminal',name:'Terminal',dark:1},{id:'contrast',name:'High Contrast'}];
-const blankPrefs=()=>({skin:'classic',scheme:'auto',ts:'m',hints:true,imgShape:'tall',imgCol:'theme',imgBack:'on',motion:false,hist:true,luck:true,share:true,tour:false,mode:'items',tier:2,anim:'auto',sound:'full',nsfw:'off',adult:false,xcats:[],xgen:[],tags:[],series:[],smode:'only',skip:false,xfam:[],xint:[],xtgt:[],xqr:[]});
+/* the parts of the site whose help text can be hidden one by one; Help text: Hide all hides every part at once */
+const HAREAS=[['mach','Machines'],['run','Run page'],['pulls','Pulls tab'],['ent','All entries'],['about','How it works'],['menu','Menu']];
+const blankPrefs=()=>({skin:'classic',scheme:'auto',ts:'m',hints:true,hintsOff:[],imgShape:'tall',imgCol:'theme',imgBack:'on',motion:false,hist:true,luck:true,share:true,tour:false,mode:'items',tier:2,anim:'auto',sound:'full',nsfw:'off',adult:false,xcats:[],xgen:[],tags:[],series:[],smode:'only',skip:false,xfam:[],xint:[],xtgt:[],xqr:[]});
 let keyN=0;
 const newKey=()=>Date.now().toString(36)+'-'+(keyN++).toString(36)+'-'+Math.floor(Math.random()*1e6).toString(36);
 const newCid=()=>'c'+Date.now().toString(36)+(keyN++).toString(36)+Math.floor(Math.random()*46656).toString(36);
@@ -1314,6 +1325,7 @@ function normChar(c){
 function normPrefs(p){
   const o=Object.assign(blankPrefs(),p&&typeof p==='object'?p:{});
   for(const k of ['xcats','xgen','tags','series','xfam','xint','xtgt','xqr'])if(!Array.isArray(o[k]))o[k]=[];
+  o.hintsOff=Array.isArray(o.hintsOff)?HAREAS.map(a=>a[0]).filter(k=>o.hintsOff.includes(k)):[];
   if(!isMode(o.mode))o.mode='items';
   if(!['auto','full','gentle','off'].includes(o.anim))o.anim='auto';
   if(!['full','soft','off'].includes(o.sound))o.sound='full';
@@ -1465,8 +1477,8 @@ const skinOf=id=>SKINS.find(x=>x.id===id)||SKINS[0];
 const lookScheme=()=>{const p=PR();return skinOf(p.skin).dark?'dark':p.scheme==='light'||p.scheme==='dark'?p.scheme:DM.matches?'dark':'light'};
 function applyLook(){
   const p=PR(),de=document.documentElement;
-  de.setAttribute('data-skin',skinOf(p.skin).id);de.setAttribute('data-theme',lookScheme());de.setAttribute('data-ts',p.ts);de.setAttribute('data-hints',p.hints?'on':'off');fitHdr();
-  try{localStorage.setItem('omni-gacha-look',JSON.stringify({skin:p.skin,scheme:p.scheme,ts:p.ts,hints:p.hints}))}catch(e){}
+  de.setAttribute('data-skin',skinOf(p.skin).id);de.setAttribute('data-theme',lookScheme());de.setAttribute('data-ts',p.ts);de.setAttribute('data-hints',p.hints?'on':'off');de.setAttribute('data-hx',p.hintsOff.join(' '));fitHdr();
+  try{localStorage.setItem('omni-gacha-look',JSON.stringify({skin:p.skin,scheme:p.scheme,ts:p.ts,hints:p.hints,hx:p.hintsOff}))}catch(e){}
   const m=document.querySelector('meta[name=theme-color]');if(m){const c=getComputedStyle(de).getPropertyValue('--hbar').trim();if(c)m.setAttribute('content',c)}
 }
 function changeLook(fn){
@@ -2140,7 +2152,7 @@ function renderRunPage(){
     <dl class="rstat">${tiles.map(([a,b],i)=>`<div${seen&&seen.raw[i]!==raw[i]?' class="chg"':''}><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>${extras}</div>
   </div>
   <div class="rtabs" role="tablist" aria-label="Parts of the run">${tabs.map(([k,l],i)=>`<button type="button" role="tab" id="rt-${k}" data-act="rtab" data-v="${k}" data-i="${i}" aria-selected="${V.rtab===k}" aria-controls="rpanel">${l}${cnt[k]?` <i>${fmt(cnt[k])}</i>`:''}</button>`).join('')}</div>
-  <div class="rpanel" id="rpanel" role="tabpanel" aria-labelledby="rt-${V.rtab}">${panel}</div>`;
+  <div class="rpanel" id="rpanel" role="tabpanel" data-tab="${V.rtab}" aria-labelledby="rt-${V.rtab}">${panel}</div>`;
   if(loaded&&V.rtab==='items'){renderItemList();const q=$('#q');if(q&&V.qv){q.value=V.qv;renderSearch()}}
   else renderRunDetail();
   if(seen)el.querySelectorAll('.rstat>div').forEach((d,i)=>{if(i!==1&&seen.raw[i]!==raw[i]&&raw[i]>seen.raw[i])countUp(d.querySelector('dd'),seen.raw[i],raw[i])});
@@ -3323,7 +3335,9 @@ function renderDrawer(){
     <div class="dset"><h4 id="th-h">Theme</h4><div class="skins" role="radiogroup" aria-labelledby="th-h">${SKINS.map(x=>`<button type="button" role="radio" class="skin sk-${x.id}" id="sk-${x.id}" data-act="skin" data-v="${x.id}" aria-checked="${PR().skin===x.id}"><span class="skw" aria-hidden="true"></span><span>${x.name}</span></button>`).join('')}</div></div>
     <div class="dset"><h4>Light or dark</h4><div class="seg" role="radiogroup" aria-label="Light or dark">${['auto','light','dark'].map(v=>`<button type="button" role="radio" id="sc-${v}" data-act="scheme" data-v="${v}" aria-checked="${PR().scheme===v}"${skinOf(PR().skin).dark?' disabled':''}>${{auto:'Device',light:'Light',dark:'Dark'}[v]}</button>`).join('')}</div>${skinOf(PR().skin).dark?`<p class="note hint">${skinOf(PR().skin).name} is always dark. This choice is for the other themes.</p>`:PR().scheme==='auto'?'<p class="note hint">Follows your device: light by day, dark at night if it switches.</p>':''}</div>
     <div class="dset"><h4>Text size</h4><div class="seg" role="radiogroup" aria-label="Text size">${['s','m','l'].map(v=>`<button type="button" role="radio" id="ts-${v}" data-act="tsize" data-v="${v}" aria-checked="${PR().ts===v}">${{s:'Small',m:'Normal',l:'Large'}[v]}</button>`).join('')}</div></div>
-    <div class="dset"><h4>Help text</h4><div class="seg" role="radiogroup" aria-label="Help text">${[[true,'Show'],[false,'Hide']].map(([v,t])=>`<button type="button" role="radio" id="ht-${v?'on':'off'}" data-act="hints" data-v="${v?'on':'off'}" aria-checked="${PR().hints===v}">${t}</button>`).join('')}</div><p class="note hint">The grey notes that explain how things work. Hiding them leaves the numbers and anything that needs your attention.</p></div>
+    <div class="dset"><h4 id="ht-h">Help text</h4><div class="seg" role="radiogroup" aria-labelledby="ht-h">${[[true,'Show'],[false,'Hide all']].map(([v,t])=>`<button type="button" role="radio" id="ht-${v?'on':'off'}" data-act="hints" data-v="${v?'on':'off'}" aria-checked="${PR().hints===v}">${t}</button>`).join('')}</div>
+      ${PR().hints?`<p class="lab hal" id="ha-h">Show it on</p><div class="seg hareas" role="group" aria-labelledby="ha-h">${HAREAS.filter(([k])=>k!=='pulls'||PR().hist||PR().luck).map(([k,t])=>`<button type="button" id="ha-${k}" data-act="harea" data-v="${k}" aria-pressed="${!PR().hintsOff.includes(k)}">${t}</button>`).join('')}</div>`:''}
+      <p class="note hint">The grey notes under titles that explain how things work. Turn them off page by page, or hide them all. Hiding them leaves the numbers and anything that needs your attention.</p></div>
     <div class="dset"><h4 id="xt-h">Extras</h4><div class="seg" role="group" aria-labelledby="xt-h">${[['hist','Pull history'],['luck','Luck stats'],['share','Copy and share']].map(([v,t])=>`<button type="button" id="xt-${v}" data-act="feat" data-v="${v}" aria-pressed="${PR()[v]}">${t}</button>`).join('')}</div><p class="note hint">Pull history and luck stats share a Pulls tab on the run page. Copy and share adds buttons under each card to copy it as text or as a picture, and build codes.</p></div>
     ${motionAvail()?`<div class="dset"><h4>Card tilt</h4><div class="seg" role="radiogroup" aria-label="Card tilt">${[[false,'Touch only'],[true,'Touch and motion']].map(([v,t])=>`<button type="button" role="radio" id="mo-${v?'on':'off'}" data-act="motion" data-v="${v?1:0}" aria-checked="${PR().motion===v}">${t}</button>`).join('')}</div><p class="note${V.motErr?'':' hint'}">${V.motErr?esc(V.motErr):'Drag a card to tilt it. With motion on, the card on the reveal screen also tilts as you move your phone.'}</p></div>`:''}
     <div class="dset"><h4>Sound effects</h4><div class="seg" role="radiogroup" aria-label="Sound effects">${['full','soft','off'].map(v=>`<button type="button" role="radio" id="sn-${v}" data-act="snd" data-v="${v}" aria-checked="${sd===v}">${{full:'Full',soft:'Soft',off:'Off'}[v]}</button>`).join('')}</div>${IOS&&sd!=='off'?'<p class="note hint">The silent switch on an iPhone or iPad mutes them too.</p>':''}</div>
@@ -3951,6 +3965,7 @@ document.addEventListener('click',e=>{
     else{P.motion=false;save();motionStop();sfx('tick',false);keepFocus(renderDrawer)}
     return}
   if(a==='hints'){const v=b.dataset.v==='on';if(PR().hints===v)return;PR().hints=v;save();sfx('tick',true);applyLook();keepFocus(renderDrawer);return}
+  if(a==='harea'){const k=b.dataset.v;if(!HAREAS.some(x=>x[0]===k))return;const o=PR().hintsOff,i=o.indexOf(k);if(i<0)o.push(k);else o.splice(i,1);save();sfx('tick',i>=0);applyLook();keepFocus(renderDrawer);return}
   if(a==='tsize'){const v=b.dataset.v;if(P.ts===v)return;P.ts=v;save();sfx('tick',true);applyLook();keepFocus(renderDrawer);placePill(true);return}
   if(a==='feat'){const v=b.dataset.v;if(!['hist','luck','share'].includes(v))return;P[v]=!P[v];save();sfx('tick',P[v]);if(!P.hist&&!P.luck&&V.rtab==='pulls')V.rtab='items';keepFocus(renderAll);return}
   if(a==='skin'||a==='scheme'){const v=b.dataset.v;if((a==='skin'?P.skin:P.scheme)===v)return;if(a==='skin')P.skin=v;else P.scheme=v;save();sfx('tick',true);changeLook(()=>{applyLook();keepFocus(renderDrawer)});return}
