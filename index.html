@@ -802,6 +802,11 @@ div.hhead{cursor:default}
 .bgh{margin:14px 0 8px;font-size:calc(15px * var(--ts))}.bgh small{color:var(--mut);font-weight:700}
 .btoks{display:flex;flex-wrap:wrap;gap:12px}
 .btk{display:inline-flex;align-items:center;gap:6px}.btk .cn{width:44px;height:44px}
+/* one shared card on its own page */
+.cardpg>*{max-width:560px}
+.cone{margin-top:14px}
+.cgo{margin-top:18px;display:flex;flex-wrap:wrap;gap:8px}
+.cardpg .nsask{margin-top:12px}
 /* the tour */
 .tour{position:fixed;inset:0;z-index:70}
 .tspot{position:fixed;border-radius:18px;box-shadow:0 0 0 9999px rgba(10,8,14,.74);transition:left .35s cubic-bezier(.3,1.1,.4,1),top .35s cubic-bezier(.3,1.1,.4,1),width .35s cubic-bezier(.3,1.1,.4,1),height .35s cubic-bezier(.3,1.1,.4,1);pointer-events:none}
@@ -1114,6 +1119,7 @@ html.vt-theme::view-transition-new(hdr),html.vt-theme::view-transition-group(hdr
 
   <div class="wrap runpg entpg" id="entpg" hidden></div>
   <div class="wrap runpg buildpg" id="buildpg" hidden></div>
+  <div class="wrap runpg cardpg" id="cardpg" hidden></div>
 
   <div class="wrap runpg aboutpg" id="aboutpg" hidden>
     <div class="rph">
@@ -1190,7 +1196,7 @@ html.vt-theme::view-transition-new(hdr),html.vt-theme::view-transition-group(hdr
         <p>The round button in the top corner opens the menu. It holds your characters, and each one keeps their own token wallet, items, curses, quests and challenge, so switching never mixes runs.</p>
         <p>The Run tab opens the run page. It lists everything the character has kept, with copies of the same item grouped together, along with their active and resolved curses, the quests they're on or have finished, and the wallet. You roll a challenge and turn daily quests on or off there too. The Pulls tab shows how lucky you've been and every pull you've made, and Share copies the run as text or as a build code that someone else can open.</p>
         <p>Keep or discard each pull on its reveal screen. On a ten-pull, tap the capsules you don't want, and hold one to read its whole card. Drag any card sideways to tilt it like a trading card; the rarer the rank, the more it shines. A discarded pull still spends its token, and you can keep it after all from the bottom of the Items tab.</p>
-        <p>Taking a curse pays its tokens into the wallet. Pulls spend wallet tokens first and roll free once the wallet is empty. Your runs save as you go, and the note beside the run's name says where they're kept. Undo takes back a mistake, and Copy gives you the whole run as text. Card image, under any card, turns it into a picture with all its text, vertical or horizontal, to post alongside your story. Back up, in the menu, saves every character to a file, and Restore loads one back, so you can move your runs to another device or keep them safe before reinstalling.</p>
+        <p>Taking a curse pays its tokens into the wallet. Pulls spend wallet tokens first and roll free once the wallet is empty. Your runs save as you go, and the note beside the run's name says where they're kept. Undo takes back a mistake, and Copy gives you the whole run as text. Card image, under any card, turns it into a picture with all its text, vertical or horizontal, to post alongside your story. Copy BBCode, beside it, copies the card as a coloured table to paste into a post on a forum like SpaceBattles or Questionable Questing, with a link that opens the interactive card here. NSFW cards go inside a spoiler. Back up, in the menu, saves every character to a file, and Restore loads one back, so you can move your runs to another device or keep them safe before reinstalling.</p>
         <p>The menu also opens All entries, where you can browse and filter every item, curse, quest and challenge on the sheet and add one by hand. Its settings pick one of eight themes, light or dark (or follow your device) and a text size, turn sound effects and animations down or off, show or hide NSFW entries, hide the grey help text page by page or all at once, and switch the extras on or off. You can open a build code or take the tour again from there too. The speaker on the reveal screen mutes sound in one tap.</p>
         <p>The official rules ask you to treat them as flexible guidelines, so change anything that gets in the way of a good story.</p>
       </div></details>
@@ -1628,6 +1634,7 @@ async function load(){
     CHALL=rowsOf(ch);CHALL.forEach((c,i)=>{c.ix=i;c.nsfw=!!c.nsfw});
     const ex=ITEMS.find(x=>!x.nsfw&&x.rank===4&&x.gift&&x.growthType!=='N/A'&&x.return!=='N/A'&&x.desc.length<320)||ITEMS.find(x=>!x.nsfw)||ITEMS[0];
     EXID=ex?ex.id:null;
+    [CURSES,QUESTS,CHALL].forEach(nameSlugs);
     loaded=true;
   }catch(e){loadErr=true;console.error(e)}
   V.pour=true;renderAll();renderRules();
@@ -2479,7 +2486,7 @@ function cardText(t,v){
   if(t==='h'){const c=CHALL.find(x=>x.name===v);return c?chalText(c):''}
   return '';
 }
-const copyBtn=(t,v)=>PR().share?`<div class="cpy"><button type="button" class="btn sec sm" data-act="cimg" data-t="${t}" data-v="${esc(String(v))}" aria-haspopup="dialog">Card image</button><button type="button" class="btn sec sm" data-act="ccopy" data-t="${t}" data-v="${esc(String(v))}">Copy text</button></div>`:'';
+const copyBtn=(t,v)=>PR().share?`<div class="cpy"><button type="button" class="btn sec sm" data-act="cimg" data-t="${t}" data-v="${esc(String(v))}" aria-haspopup="dialog">Card image</button><button type="button" class="btn sec sm" data-act="cbb" data-t="${t}" data-v="${esc(String(v))}">Copy BBCode</button><button type="button" class="btn sec sm" data-act="ccopy" data-t="${t}" data-v="${esc(String(v))}">Copy text</button></div>`:'';
 async function copyText(t,msg){
   let ok=false;
   try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(t);ok=true}}catch(e){}
@@ -2887,6 +2894,79 @@ function closeImg(){
   const img=$('#ib-img');if(img){img.removeAttribute('src');img.alt=''}
   const f=IMG.from;IMG.from=null;IMG.card=null;
   if(f&&f.isConnected)f.focus({preventScroll:true});
+}
+
+/* ---------- one card on its own: a link that opens just that card, and BBCode to post it on a forum ---------- */
+const HOME='https://priyansh-singh.github.io/Omni-Gacha-Fan-Roller/';
+/* links that get posted must work for everyone: this site's own address, or the public one when it's a local or embedded copy */
+const pubBase=()=>{try{if(location.protocol==='https:'&&!window.claude)return new URL('.',location.href.split(/[?#]/)[0]).href}catch(e){}return HOME};
+const CKIND={i:'item',c:'curse',q:'quest',h:'challenge'};
+const slugOf=n=>String(n).normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/['’]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,80);
+/* curses, quests and challenges have no number on the sheet, so their links use their names */
+function nameSlugs(list){const used=new Set();for(const x of list){let k=slugOf(x.name);if(!k||used.has(k)){let h=5381;for(const c of x.name)h=(h*33^c.codePointAt(0))>>>0;k=(k?k+'-':'')+h.toString(36)}used.add(k);x.sl=k}}
+const cardEnt=(t,v)=>(t==='i'?BYID.get(+v):t==='c'?CBYN.get(String(v).toLowerCase()):t==='q'?QBYN.get(String(v).toLowerCase()):t==='h'?CHALL.find(x=>x.name===v):null)||null;
+const cardLink=(t,e)=>`${pubBase()}#${CKIND[t]}=${t==='i'?e.id:e.sl}`;
+/* a card to keep behind a spoiler: an NSFW one, or a challenge that starts with something NSFW */
+const nsIn=(t,e)=>!!e.nsfw||(t==='h'&&(e.items.some(n=>{const x=BYNAME.get(n.toLowerCase());return x&&x.nsfw})||e.curses.some(n=>{const x=CBYN.get(n.toLowerCase());return x&&x.nsfw})));
+const isCardRef=h=>/^(item|curse|quest|challenge)=./.test(h);
+function refCard(h){
+  const i=h.indexOf('='),k=h.slice(0,i),t=Object.keys(CKIND).find(x=>CKIND[x]===k);let v=h.slice(i+1);try{v=decodeURIComponent(v)}catch(e){}
+  if(t==='i')return {t,e:/^\d+$/.test(v)?BYID.get(+v)||null:null};
+  return {t,e:(t==='c'?CURSES:t==='q'?QUESTS:CHALL).find(x=>x.sl===v.toLowerCase())||null};
+}
+function openCard(h){
+  V.card={ref:h,show:false};
+  if(V.view!=='card')setView('card',true);else{renderCardPg();syncHash();window.scrollTo(0,0)}
+}
+function renderCardPg(){
+  const el=$('#cardpg');if(!el||V.view!=='card')return;
+  const back=`<button type="button" class="lnk back" id="cback" data-act="view" data-v="machines"><span aria-hidden="true">← </span>Back to the machines</button>`;
+  const say=(h,p,acts)=>`${back}<h2 id="cardH" tabindex="-1">${h}</h2><p class="note">${p}</p>${acts?`<div class="acts cgo">${acts}</div>`:''}`;
+  const ents=sec=>`<button type="button" class="btn${sec?' sec':''}" id="centries" data-act="view" data-v="entries">See all entries</button>`;
+  if(loadErr){el.innerHTML=say('The card didn\'t load','The sheet\'s data didn\'t load. Reload the page to try again.');return}
+  if(!V.card||!loaded){el.innerHTML=say('Opening the card','Loading the lists…');return}
+  const {t,e}=refCard(V.card.ref);
+  if(!e){el.innerHTML=say('That card isn\'t here','It may have been renamed or taken off the developer sheet since the link was made.',ents());return}
+  if(e.nsfw&&PR().nsfw==='off'&&!V.card.show){
+    const ad=PR().adult;
+    el.innerHTML=`${back}<h2 id="cardH" tabindex="-1">This card is marked NSFW</h2><div class="nsask" role="group" aria-labelledby="cnq"><p id="cnq">${ad?'You have NSFW entries hidden. This shows just this one.':'<b>Are you 18 or older?</b> NSFW entries describe sexual content.'}</p><div class="acts"><button type="button" class="btn" id="cyes" data-act="cardshow">${ad?'Show this card':'I\'m 18 or older'}</button><button type="button" class="btn sec" id="cno" data-act="view" data-v="machines">${ad?'Leave it hidden':'No, go back'}</button></div></div>`;
+    return;
+  }
+  const card=t==='i'?itemCard(e,{}):t==='c'?curseCard(e,''):t==='q'?questCard(e,''):chalCard(e,'','xs');
+  el.innerHTML=`${back}<h2 id="cardH" tabindex="-1">${{i:'A shared item',c:'A shared curse',q:'A shared quest',h:'A shared challenge'}[t]}</h2>${animMode()==='full'?'<p class="note hint">Move your mouse over the card, or drag it on a touch screen, to tilt it.</p>':''}<div class="cone">${card}</div>
+    <div class="acts cgo"><button type="button" class="btn" id="croll" data-act="view" data-v="machines">Try the machines</button>${ents(true)}</div>`;
+}
+
+/* ---- a card as BBCode: a table that forums draw themselves, so there's no picture to upload or keep anywhere ---- */
+/* text from the sheet that a forum could read as code or as a mention is marked as plain */
+const bbT=s=>{s=String(s==null?'':s);return /[[\]@]/.test(s)?`[PLAIN]${s.replace(/\[\/?plain\]/gi,'')}[/PLAIN]`:s};
+/* the rank colours, shifted to read on both light and dark forums: F to EX, then a curse and a challenge */
+const BB_RC=['#7f7f88','#5a8f0c','#0f9185','#3b7cf0','#8b5cf6','#dd3a86','#dd5f0a','#b07a06','#6b7c96','#b04ae8'],BB_CU='#a0607c',BB_CH='#5f7fa3',BB_OFF='#8a8a93';
+const BB_EX=['#e5484d','#d97b06','#3f9142','#3b7cf0','#b04ae8'];
+/* two themes have a font of their own that every reader's device will have something close to */
+const BB_FONT={paper:'georgia',terminal:'courier new'};
+const bbC=(c,s)=>`[COLOR=${c}]${s}[/COLOR]`,bbB=s=>`[B]${s}[/B]`,bbRank=r=>bbC(BB_RC[r],bbB(RANKS[r]));
+/* ten steps, F to EX; an EX bar runs through the EX colours */
+const bbBar=v=>(v===9?BB_EX.map(c=>bbC(c,'▰▰')).join(''):bbC(BB_RC[v],'▰'.repeat(v+1))+bbC(BB_OFF,'▱'.repeat(9-v)));
+function cardBB(t,v){
+  const e=cardEnt(t,v),m=e&&cardModel(t,v);if(!m)return null;
+  const font=BB_FONT[PR().skin],F=s=>font?`[FONT='${font}']${s}[/FONT]`:s;
+  const col=t==='c'?BB_CU:t==='h'?BB_CH:BB_RC[e.rank],big=s=>`[CENTER][SIZE=7]${s}[/SIZE][/CENTER]`;
+  const badge=t==='h'?'!':t==='c'?tierOf(e).k:RANKS[e.rank];
+  const row=(k,x,h)=>`[TR][${h?'TH':'TD'}]${F(k)}[/${h?'TH':'TD'}][${h?'TH':'TD'}]${F(x)}[/${h?'TH':'TD'}][/TR]`;
+  const tags=m.tags.filter(Boolean).map(bbT);
+  const L=[row(big(bbC(col,bbB(badge))),`[SIZE=6]${bbC(col,bbB(bbT(m.title)))}[/SIZE]\n${tags.join(' • ')}${e.nsfw?' • '+bbB('NSFW'):''}${m.sev?`\n${bbC(col,'●'.repeat(m.sev.fi+1)+'○'.repeat(4-m.sev.fi))} ${bbT(m.sev.level)}`:''}`,true)];
+  if(m.desc)L.push(row(bbB('About'),bbT(m.desc)));
+  if(t==='i')L.push(row(bbB('Details'),m.facts.map(([k,x])=>`${bbB(k+':')} ${bbT(x)}`).join('\n')),row(bbB('Stats'),m.st.map((s,i)=>`${bbBar(s)} ${bbRank(s)} ${STATS[i][0]}`).join('\n')));
+  else m.facts.forEach(([k,x])=>L.push(row(bbB(k),bbT(x))));
+  if(t==='h'){
+    if(e.items.length)L.push(row(bbB('Starts with'),e.items.map(n=>{const it=BYNAME.get(n.toLowerCase());return it?`${bbRank(it.rank)} ${bbT(it.name)}`:bbT(n)}).join('\n')));
+    if(e.curses.length)L.push(row(bbB('Curses'),e.curses.map(bbT).join('\n')));
+  }
+  L.push(row(bbB({i:'Item',c:'Curse',q:'Quest',h:'Challenge'}[t]),`${t==='i'?`#${e.id} on the Omni Gacha sheet`:'From the Omni Gacha'} • [URL='${cardLink(t,e)}']Open the interactive card[/URL]`));
+  const code=`[TABLE]\n${L.join('\n')}\n[/TABLE]`,ns=nsIn(t,e);
+  /* the spoiler's button gives away nothing but the kind of card and its rank */
+  return {ns,code:ns?`[SPOILER="NSFW ${CKIND[t]}${t==='i'||t==='q'?', rank '+RANKS[e.rank]:''}"]\n${code}\n[/SPOILER]`:code};
 }
 
 /* ---------- build codes: a whole run in one short string ---------- */
@@ -3447,9 +3527,9 @@ function playAs(id){
 }
 
 /* ---------- views: the machines, the run page, or all entries ---------- */
-const VIEWS=['machines','run','entries','about','build'];
-const PAGES={run:'#runpg',entries:'#entpg',about:'#aboutpg',build:'#buildpg'};
-function syncHash(){try{const h=V.view==='machines'?PR().mode:V.view==='build'?(V.buildCode?'build='+V.buildCode:'build'):V.view;if(location.hash!=='#'+h)location.replace('#'+h)}catch(e){}}
+const VIEWS=['machines','run','entries','about','build','card'];
+const PAGES={run:'#runpg',entries:'#entpg',about:'#aboutpg',build:'#buildpg',card:'#cardpg'};
+function syncHash(){try{const h=V.view==='machines'?PR().mode:V.view==='build'?(V.buildCode?'build='+V.buildCode:'build'):V.view==='card'&&V.card?V.card.ref:V.view;if(location.hash!=='#'+h)location.replace('#'+h)}catch(e){}}
 function applyView(){
   const v=V.view,mach=v==='machines',b=document.body;
   b.dataset.view=v;
@@ -3462,7 +3542,7 @@ function applyView(){
   fitHdr();placePill();
   document.querySelectorAll('.jumps').forEach(edgeFade);
 }
-const backName=v=>v==='run'?`Back to ${S.name}'s run`:v==='entries'?'Back to All entries':v==='about'?'Back to How it works':'Back to the machines';
+const backName=v=>v==='run'?`Back to ${S.name}'s run`:v==='entries'?'Back to All entries':v==='about'?'Back to How it works':v==='card'?'Back to the shared card':'Back to the machines';
 function renderAbout(){
   const to=V.back.about||'machines',b=$('#aback'),l=$('#abackl');
   if(b)b.dataset.v=to;if(l)l.textContent=backName(to);
@@ -3555,15 +3635,16 @@ function setView(v,quiet){
   const changed=V.view!==v;
   if(changed&&(v==='entries'||v==='about'))V.back[v]=V.view;
   if(changed&&V.view==='build'){const bp=$('#buildpg');if(bp)bp.innerHTML=''}
+  if(changed&&V.view==='card'){const cp=$('#cardpg');if(cp)cp.innerHTML=''}
   V.view=v;
   if(changed&&!quiet)sfx('swish');
   applyView();
-  if(v==='run')renderRunPage();else if(v==='entries')renderEntries();else if(v==='about')renderAbout();else if(v==='build')renderBuild();else{renderSummary();renderControls()}
+  if(v==='run')renderRunPage();else if(v==='entries')renderEntries();else if(v==='about')renderAbout();else if(v==='build')renderBuild();else if(v==='card')renderCardPg();else{renderSummary();renderControls()}
   syncHash();
   if(changed){
     swapIn(v==='machines'?$('#play'):$(PAGES[v]));
     window.scrollTo(0,0);
-    const f=v==='run'?$('#runH'):v==='entries'?$('#entH'):v==='about'?$('#aboutH'):v==='build'?$('#bldH'):($('#pull1')||$('#rollc')||$('#rollq'));
+    const f=v==='run'?$('#runH'):v==='entries'?$('#entH'):v==='about'?$('#aboutH'):v==='build'?$('#bldH'):v==='card'?$('#cardH'):($('#pull1')||$('#rollc')||$('#rollq'));
     if(f)f.focus({preventScroll:true});
   }
 }
@@ -3579,7 +3660,7 @@ function setMode(m){
 }
 function renderAll(){
   renderView();renderRun();renderAvatar();
-  if(V.view==='entries')renderEntries();else if(V.view==='about')renderAbout();else if(V.view==='build')renderBuild();
+  if(V.view==='entries')renderEntries();else if(V.view==='about')renderAbout();else if(V.view==='build')renderBuild();else if(V.view==='card')renderCardPg();
   if(!$('#drawer').hidden)renderDrawer();
   renderSave();
   V.pop=null;
@@ -3832,7 +3913,7 @@ const restoreAsk=()=>{const r=V.restore,n=r.db.meta.order.length,cur=DB.meta.ord
   return `<div class="nsask askbox" role="group" aria-labelledby="bkq"><p id="bkq"><b>Restore this backup?</b> It's ${r.saved?`from ${esc(fmtDate(r.saved))}, `:''}with ${n} character${n>1?'s':''}: ${esc(charsText(r.db))}. It replaces ${cur===1?'the character':`all ${cur} characters`} on this device, along with your settings. You can undo it straight after.</p><div class="acts"><button type="button" class="btn" id="bok" data-act="bok">Restore</button><button type="button" class="btn sec" id="bno" data-act="bno">Cancel</button></div></div>`};
 
 /* ---------- events ---------- */
-const STAGE_OWN=new Set(['sclose','sound','tdis','skeep','sdisc','sdisall','fdef','tinfo','tback','tmark','ccopy','cimg']);
+const STAGE_OWN=new Set(['sclose','sound','tdis','skeep','sdisc','sdisall','fdef','tinfo','tback','tmark','ccopy','cimg','cbb']);
 const arm=()=>{SND.armed=true};
 document.addEventListener('pointerdown',arm,true);
 document.addEventListener('pointerdown',e=>{IMG.down=!!(e.target&&e.target.id==='imgbox')},true);
@@ -3909,6 +3990,8 @@ document.addEventListener('click',e=>{
   if(a==='tskip'){endTour();return}
   if(a==='ccopy'){const t=cardText(b.dataset.t,b.dataset.v);if(t)copyText(t,'Copied the card as text');return}
   if(a==='cimg'){openImg(b.dataset.t,b.dataset.v,b);return}
+  if(a==='cbb'){const c=cardBB(b.dataset.t,b.dataset.v);if(c)copyText(c.code,c.ns?'Copied BBCode, inside an NSFW spoiler':'Copied BBCode. Paste it into your post');return}
+  if(a==='cardshow'){if(!V.card)return;if(!P.adult){P.adult=true;save()}V.card.show=true;sfx('flip');renderCardPg();const f=$('#cardH');if(f)f.focus({preventScroll:true});return}
   if(a==='imgopt'){const k=b.dataset.k,v=b.dataset.v,o=IMG_OPTS.find(x=>x[0]===k);if(!o||!o[2].some(x=>x[0]===v)||P[k]===v)return;P[k]=v;save();sfx('tick',true);imgSync();imgSay('');imgDraw();return}
   if(a==='imgcopy'){imgCopy();return}
   if(a==='imgshare'){imgShare();return}
@@ -4089,7 +4172,7 @@ document.addEventListener('toggle',e=>{const t=e.target;if(!t||!t.id)return;if(t
 addEventListener('resize',fitHdr);try{document.fonts.ready.then(fitHdr)}catch(e){}
 try{const nav=$('#tabs'),ro=new ResizeObserver(()=>placePill());if(nav){ro.observe(nav);nav.querySelectorAll('button').forEach(b=>ro.observe(b))}}catch(e){}
 try{if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>placePill(true))}catch(e){}
-window.addEventListener('hashchange',()=>{let h=location.hash.slice(1);if(h.startsWith('build=')){if(h.slice(6)!==V.buildCode)openBuild(h);return}if(h==='challenges')h='run';if(h==='characters'){openDrawer();return}if(h==='run'||h==='entries'||h==='about'){if(V.view!==h)setView(h,true);return}if(isMode(h)&&(h!==PR().mode||V.view!=='machines'))setMode(h)});
+window.addEventListener('hashchange',()=>{let h=location.hash.slice(1);if(h.startsWith('build=')){if(h.slice(6)!==V.buildCode)openBuild(h);return}if(isCardRef(h)){if(V.view!=='card'||!V.card||V.card.ref!==h)openCard(h);return}if(h==='challenges')h='run';if(h==='characters'){openDrawer();return}if(h==='run'||h==='entries'||h==='about'){if(V.view!==h)setView(h,true);return}if(isMode(h)&&(h!==PR().mode||V.view!=='machines'))setMode(h)});
 try{WIDE.addEventListener('change',()=>{if(V.view==='run')keepFocus(renderRunPage);else if(V.view==='entries')keepFocus(renderEntries)})}catch(e){}
 try{RM.addEventListener('change',()=>{if(PR().anim==='auto'){applyAnim();if(!$('#drawer').hidden)renderDrawer()}})}catch(e){}
 try{DM.addEventListener('change',()=>{if(PR().scheme==='auto')applyLook()})}catch(e){}
@@ -4101,6 +4184,7 @@ function start(d){
   if(PR().motion&&motionAvail()){if(typeof DeviceOrientationEvent.requestPermission==='function'){const once=()=>{motionAsk().then(ok=>{if(ok)motionStart()})};document.addEventListener('pointerup',once,{once:true})}else motionStart()}
   if(h==='characters')openDrawer();
   if(h.startsWith('build='))openBuild(h);
+  else if(isCardRef(h))openCard(h);
   /* new visitors get the tour once; automated test browsers don't, so their clicks aren't blocked */
   else if(!PR().tour&&isNew()&&!navigator.webdriver)setTimeout(()=>{if(!PR().tour&&V.view==='machines'&&!V.stage&&$('#drawer').hidden)startTour()},900);
   try{const hh=window.claude&&window.claude.hot;if(hh&&hh.snapshot)hh.snapshot(()=>({r:V.r}))}catch(e){}

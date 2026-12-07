@@ -52,6 +52,12 @@ Runs save in your browser's local storage, so they stay on the device and browse
 
 **Card image**, under any card, turns it into a picture with all its text, to post alongside a story. It can be vertical or horizontal, in your theme's colours or plain light or dark, on a tinted or clear background. You can copy the picture, download it, or on a phone or tablet share or save it from the share sheet.
 
+## Posting cards on a forum
+
+**Copy BBCode**, under any card, copies it as a coloured table to paste into a post on a forum that uses BBCode, such as SpaceBattles or Questionable Questing. The forum draws the table itself, so there's no picture to upload and nothing extra is stored on the site. Forums don't allow background colours, so the table sits on the reader's own forum theme. The Paper Catalogue and Terminal themes also set its font. NSFW cards go inside a spoiler.
+
+Every card has its own link, which the BBCode includes: `#item=6736` for items, by their number on the sheet, and `#curse=ugly`, `#quest=…` or `#challenge=…` for the rest, by name. A link to an NSFW card asks for confirmation before showing it.
+
 ## Running it on your computer
 
 Download the developer sheet as an Excel file (in Google Sheets: File → Download → Microsoft Excel), then make the entry files next to `index.html`. The exporter needs Python 3 and openpyxl (`pip install openpyxl`).
