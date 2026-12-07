@@ -62,6 +62,8 @@ Runs save in your browser's local storage, so they stay on the device and browse
 - **Font**: the forum's own, a serif or a typewriter font. Until you pick one, the Paper Catalogue and Terminal themes choose theirs.
 - **Spoiler**: none, one with the card's name on it, or a mystery to click open. NSFW cards always go inside a spoiler that hides the name.
 
+**A whole run** works the same way: open **Share** on a character's run page and press **BBCode**. It's also on builds that other people share, and under the list after a ten-pull. Pick a list, a table, or compact or full cards. Put the whole run, each section or each card in a spoiler, in any mix. Choose what to include, and group items by type or by rank. The window shows how long the code is, because forums limit the length of a post. NSFW entries go in spoilers of their own or can be left out, and the build link at the end carries only what's in the post.
+
 Every card has its own link, which the BBCode includes: `#item=6736` for items, by their number on the sheet, and `#curse=ugly`, `#quest=…` or `#challenge=…` for the rest, by name. A link to an NSFW card asks for confirmation before showing it.
 
 ## Running it on your computer

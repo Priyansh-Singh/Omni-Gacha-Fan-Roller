@@ -800,8 +800,10 @@ div.hhead{cursor:default}
 .bbp th{background:var(--bh);color:inherit;font-size:inherit}
 .bbp u{color:var(--ba)}
 .bbc{display:block;text-align:center}
-.bbs>span{display:inline-block;padding:5px 12px;border:1px solid var(--bl);border-radius:4px;background:var(--bh);font-weight:700}
-.bbs>div{margin-top:6px;padding:10px;border:1px solid var(--bl);border-radius:4px}
+.bbs{margin:4px 0}
+.bbs>summary{display:inline-block;padding:5px 12px;border:1px solid var(--bl);border-radius:4px;background:var(--bh);font-weight:700;cursor:pointer;list-style:none}
+.bbs>summary::-webkit-details-marker{display:none}
+.bbs>div{margin-top:6px;padding:10px;overflow-x:auto;border:1px solid var(--bl);border-radius:4px}
 .bbf{position:sticky;bottom:-18px;display:grid;gap:8px;margin:0 -18px -18px;padding:10px 18px 18px;background:var(--bg);border-top:1.5px solid var(--line);border-radius:0 0 20px 20px}
 .bbf .ibs{margin:0}
 .bform{display:grid;gap:8px;padding:12px;border-radius:16px;box-shadow:inset 0 0 0 1.5px var(--line)}
@@ -1207,7 +1209,7 @@ html.vt-theme::view-transition-new(hdr),html.vt-theme::view-transition-group(hdr
       </div></details>
       <details class="more"><summary>Using this roller</summary><div class="in">
         <p>The round button in the top corner opens the menu. It holds your characters, and each one keeps their own token wallet, items, curses, quests and challenge, so switching never mixes runs.</p>
-        <p>The Run tab opens the run page. It lists everything the character has kept, with copies of the same item grouped together, along with their active and resolved curses, the quests they're on or have finished, and the wallet. You roll a challenge and turn daily quests on or off there too. The Pulls tab shows how lucky you've been and every pull you've made, and Share copies the run as text or as a build code that someone else can open.</p>
+        <p>The Run tab opens the run page. It lists everything the character has kept, with copies of the same item grouped together, along with their active and resolved curses, the quests they're on or have finished, and the wallet. You roll a challenge and turn daily quests on or off there too. The Pulls tab shows how lucky you've been and every pull you've made, and Share copies the run as text, as BBCode for a forum post, or as a build code that someone else can open. The BBCode can put the whole run, each section or each card in a spoiler. After a ten-pull, a button under the list makes BBCode for all ten.</p>
         <p>Keep or discard each pull on its reveal screen. On a ten-pull, tap the capsules you don't want, and hold one to read its whole card. Drag any card sideways to tilt it like a trading card; the rarer the rank, the more it shines. A discarded pull still spends its token, and you can keep it after all from the bottom of the Items tab.</p>
         <p>Taking a curse pays its tokens into the wallet. Pulls spend wallet tokens first and roll free once the wallet is empty. Your runs save as you go, and the note beside the run's name says where they're kept. Undo takes back a mistake, and Copy gives you the whole run as text. Card image, under any card, turns it into a picture with all its text, vertical or horizontal, to post alongside your story. BBCode, beside it, turns the card into code to paste into a post on a forum like SpaceBattles or Questionable Questing, with a link that opens the interactive card here. Pick its layout, colours, stats, font and spoiler, and check the preview before you copy it. NSFW cards always go inside a spoiler. Back up, in the menu, saves every character to a file, and Restore loads one back, so you can move your runs to another device or keep them safe before reinstalling.</p>
         <p>The menu also opens All entries, where you can browse and filter every item, curse, quest and challenge on the sheet and add one by hand. Its settings pick one of eight themes, light or dark (or follow your device) and a text size, turn sound effects and animations down or off, show or hide NSFW entries, hide the grey help text page by page or all at once, and switch the extras on or off. You can open a build code or take the tour again from there too. The speaker on the reveal screen mutes sound in one tap.</p>
@@ -1321,7 +1323,7 @@ const CHC=[['#dc3128','#fff','Red','#a3231c'],['#f97316','#1f0d00','Orange','#c2
 const SKINS=[{id:'classic',name:'Classic'},{id:'arcade',name:'Midnight Arcade',dark:1},{id:'shop',name:'Capsule Shop'},{id:'eldritch',name:'Eldritch',dark:1},{id:'paper',name:'Paper Catalogue'},{id:'cosmic',name:'Cosmic',dark:1},{id:'terminal',name:'Terminal',dark:1},{id:'contrast',name:'High Contrast'}];
 /* the parts of the site whose help text can be hidden one by one; Help text: Hide all hides every part at once */
 const HAREAS=[['mach','Machines'],['run','Run page'],['pulls','Pulls tab'],['ent','All entries'],['about','How it works'],['menu','Menu']];
-const blankPrefs=()=>({skin:'classic',scheme:'auto',ts:'m',hints:true,hintsOff:[],imgShape:'tall',imgCol:'theme',imgBack:'on',bbLay:'full',bbCol:'any',bbStat:'bars',bbFont:'auto',bbSpo:'off',motion:false,hist:true,luck:true,share:true,tour:false,mode:'items',tier:2,anim:'auto',sound:'full',nsfw:'off',adult:false,xcats:[],xgen:[],tags:[],series:[],smode:'only',skip:false,xfam:[],xint:[],xtgt:[],xqr:[]});
+const blankPrefs=()=>({skin:'classic',scheme:'auto',ts:'m',hints:true,hintsOff:[],imgShape:'tall',imgCol:'theme',imgBack:'on',bbLay:'full',bbCol:'any',bbStat:'bars',bbFont:'auto',bbSpo:'off',bbrLay:'line',bbrGrp:'type',bbrSpo:['sec'],bbrInc:['items','curses','quests','chal','tok','ns','link'],motion:false,hist:true,luck:true,share:true,tour:false,mode:'items',tier:2,anim:'auto',sound:'full',nsfw:'off',adult:false,xcats:[],xgen:[],tags:[],series:[],smode:'only',skip:false,xfam:[],xint:[],xtgt:[],xqr:[]});
 let keyN=0;
 const newKey=()=>Date.now().toString(36)+'-'+(keyN++).toString(36)+'-'+Math.floor(Math.random()*1e6).toString(36);
 const newCid=()=>'c'+Date.now().toString(36)+(keyN++).toString(36)+Math.floor(Math.random()*46656).toString(36);
@@ -1350,7 +1352,8 @@ function normPrefs(p){
   if(!['full','soft','off'].includes(o.sound))o.sound='full';
   if(!SKINS.some(x=>x.id===o.skin))o.skin='classic';if(!['auto','light','dark'].includes(o.scheme))o.scheme='auto';
   if(!['s','m','l'].includes(o.ts))o.ts='m';if(o.imgShape!=='wide')o.imgShape='tall';if(!['theme','light','dark'].includes(o.imgCol))o.imgCol='theme';if(o.imgBack!=='off')o.imgBack='on';
-  for(const [k,l] of [['bbLay',['full','short','line']],['bbCol',['any','dark','light','none']],['bbStat',['bars','text','off']],['bbFont',['auto','plain','serif','mono']],['bbSpo',['off','name','hide']]])if(!l.includes(o[k]))o[k]=l[0];
+  for(const [k,l] of [['bbLay',['full','short','line']],['bbCol',['any','dark','light','none']],['bbStat',['bars','text','off']],['bbFont',['auto','plain','serif','mono']],['bbSpo',['off','name','hide']],['bbrLay',['line','table','short','full']],['bbrGrp',['type','rank','none']]])if(!l.includes(o[k]))o[k]=l[0];
+  for(const k of ['bbrSpo','bbrInc'])o[k]=(Array.isArray(o[k])?o[k]:blankPrefs()[k]).filter(x=>typeof x==='string');
   o.hints=o.hints!==false;o.hist=o.hist!==false;o.luck=o.luck!==false;o.share=o.share!==false;o.tour=!!o.tour;o.motion=!!o.motion;
   o.adult=!!o.adult;if(!['off','on','only'].includes(o.nsfw)||!o.adult)o.nsfw='off';
   o.tier=Math.min(7,Math.max(0,o.tier|0));o.skip=!!o.skip;o.smode=o.smode==='skip'?'skip':'only';
@@ -2071,7 +2074,7 @@ function resItems(r){
   }
   const ng=list.filter(x=>entryState(x.k)==='gone').length;
   return `<p class="lab">${esc(r.lab)}${ng?` Kept ${list.length-ng}, discarded ${ng}.`:''}</p><div class="list">${list.map((x,i)=>{const it=BYID.get(x.id),k='m'+i,op=V.open.has(k),s=entryState(x.k),dup=countOf(it.id);
-    return `<div class="row${s==='gone'?' gone':''}">${miniBtn(it,k,op,s==='gone'?'Discarded':dup>1?`${S.name} has ${dup}`:'')}${s==='kept'?`<button type="button" class="btn sec sm" id="rd${i}" data-act="disc" data-k="${esc(x.k)}" aria-label="Discard ${esc(it.name)}">Discard</button>`:s==='gone'?`<button type="button" class="btn sec sm" id="rk${i}" data-act="restore" data-k="${esc(x.k)}" aria-label="Keep ${esc(it.name)} after all">Keep</button>`:''}${op?`<div class="span">${itemCard(it,{tok:x.tok,dup})}</div>`:''}</div>`}).join('')}</div>`;
+    return `<div class="row${s==='gone'?' gone':''}">${miniBtn(it,k,op,s==='gone'?'Discarded':dup>1?`${S.name} has ${dup}`:'')}${s==='kept'?`<button type="button" class="btn sec sm" id="rd${i}" data-act="disc" data-k="${esc(x.k)}" aria-label="Discard ${esc(it.name)}">Discard</button>`:s==='gone'?`<button type="button" class="btn sec sm" id="rk${i}" data-act="restore" data-k="${esc(x.k)}" aria-label="Keep ${esc(it.name)} after all">Keep</button>`:''}${op?`<div class="span">${itemCard(it,{tok:x.tok,dup})}</div>`:''}</div>`}).join('')}</div>${PR().share?`<div class="acts"><button type="button" class="btn sec" id="rpbb" data-act="bbrun" data-v="pull" aria-haspopup="dialog">BBCode for all ${list.length}</button></div>`:''}`;
 }
 function resCurse(r){
   let c=r&&CBYN.get(r.name.toLowerCase());
@@ -2170,7 +2173,7 @@ function renderRunPage(){
     <div class="pban"><div class="shelf" aria-hidden="true">${loaded?runShelf(rs,seen&&seen.rs):''}</div>
     <div class="rpc" style="--pc:${bg};--pf:${fg}"><span class="mono" aria-hidden="true">${esc(initials(S.name))}</span><div class="rpn"><h2 id="runH" tabindex="-1">${nm}'s run</h2><p>${S.world?esc(S.world):'No world set'}</p></div>
     <div class="acts"><button type="button" class="btn sec" id="redit" data-act="cedit" data-id="${esc(S.id)}">Edit</button><button type="button" class="btn sec" id="rswitch" data-act="dopen">Switch</button>${PR().share?`<button type="button" class="btn sec" id="rshare" data-act="rshare" aria-expanded="${!!V.shareOpen}" aria-controls="rsharep">Share</button>`:''}</div></div>
-    ${PR().share&&V.shareOpen?`<div class="rshp" id="rsharep"><p class="note hint">Copy the run as a list to paste anywhere, or as a build code someone else can open and look through.</p><div class="tools"><button type="button" class="btn sec" id="rcopy" data-act="rcopy">Copy as text</button><button type="button" class="btn sec" id="bcopy" data-act="bcopy">Copy build code</button><button type="button" class="btn sec" id="blink" data-act="blink">Copy build link</button></div></div>`:''}
+    ${PR().share&&V.shareOpen?`<div class="rshp" id="rsharep"><p class="note hint">Copy the run as a list to paste anywhere, as BBCode for a forum post, or as a build code someone else can open and look through.</p><div class="tools"><button type="button" class="btn sec" id="rcopy" data-act="rcopy">Copy as text</button><button type="button" class="btn sec" id="rbb" data-act="bbrun" data-v="me" aria-haspopup="dialog">BBCode</button><button type="button" class="btn sec" id="bcopy" data-act="bcopy">Copy build code</button><button type="button" class="btn sec" id="blink" data-act="blink">Copy build link</button></div></div>`:''}
     <dl class="rstat">${tiles.map(([a,b],i)=>`<div${seen&&seen.raw[i]!==raw[i]?' class="chg"':''}><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>${extras}</div>
   </div>
   <div class="rtabs" role="tablist" aria-label="Parts of the run">${tabs.map(([k,l],i)=>`<button type="button" role="tab" id="rt-${k}" data-act="rtab" data-v="${k}" data-i="${i}" aria-selected="${V.rtab===k}" aria-controls="rpanel">${l}${cnt[k]?` <i>${fmt(cnt[k])}</i>`:''}</button>`).join('')}</div>
@@ -2970,91 +2973,183 @@ const BB_OPTS=[['bbLay','Layout',[['full','Full'],['short','Compact'],['line','O
   ['bbFont','Font',[['plain','Forum\'s'],['serif','Serif'],['mono','Typewriter']]],['bbSpo','Spoiler',[['off','None'],['name','Named'],['hide','Mystery']]]];
 /* until a font is picked, two themes choose one close to their own */
 const bbFontNow=()=>{const P=PR();return P.bbFont!=='auto'?P.bbFont:P.skin==='paper'?'serif':P.skin==='terminal'?'mono':'plain'};
-function cardBB(t,v){
-  const e=cardEnt(t,v),m=e&&cardModel(t,v);if(!m)return null;
-  const P=PR(),pal=BB_PAL[P.bbCol],font={serif:'georgia',mono:'courier new'}[bbFontNow()];
-  const F=x=>font?`[FONT='${font}']${x}[/FONT]`:x,B=x=>`[B]${x}[/B]`,C=(c,x)=>pal?`[COLOR=${c}]${x}[/COLOR]`:x,at=pal||BB_PAL.any;
-  const rank=r=>C(at.rc[r],B(RANKS[r])),col=t==='c'?at.cu:t==='h'?at.ch:at.rc[e.rank],badge=t==='h'?'!':t==='c'?tierOf(e).k:RANKS[e.rank];
-  const url=x=>`[URL='${cardLink(t,e)}']${x}[/URL]`,open=url('Open the interactive card'),dot=' • ';
-  const tags=m.tags.filter(Boolean).map(bbT).join(dot)+(e.nsfw?dot+B('NSFW'):'')+(m.sev?`\n${C(col,'●'.repeat(m.sev.fi+1)+'○'.repeat(4-m.sev.fi))} ${bbT(m.sev.level)}`:'');
+const bbLook=()=>({col:PR().bbCol,stat:PR().bbStat,font:bbFontNow()});
+/* the small pieces, in the chosen colours and font */
+function bbKit(o){
+  const pal=BB_PAL[o.col],at=pal||BB_PAL.any,font={serif:'georgia',mono:'courier new'}[o.font],B=x=>`[B]${x}[/B]`,C=(c,x)=>pal?`[COLOR=${c}]${x}[/COLOR]`:x;
+  return {pal,at,B,C,F:x=>font?`[FONT='${font}']${x}[/FONT]`:x,rank:r=>C(at.rc[r],B(RANKS[r])),col:(t,e)=>t==='c'?at.cu:t==='h'?at.ch:at.rc[e.rank],badge:(t,e)=>t==='h'?'!':t==='c'?tierOf(e).k:RANKS[e.rank],url:(t,e,x)=>`[URL='${cardLink(t,e)}']${x}[/URL]`};
+}
+const bbDot=' • ',bbSp=(title,x)=>`[SPOILER="${bbOpt(title)}"]\n${x}\n[/SPOILER]`;
+/* one entry, without a spoiler. o: lay, col, stat and font, and in a run n (how many), mark (such as resolved) and brief (the rank's letter on its own) */
+function bbEntry(t,v,o){
+  const e=cardEnt(t,v),m=e&&cardModel(t,v);if(!m)return '';
+  const {pal,at,B,C,F,rank,col:colOf,badge:badgeOf,url:link}=bbKit(o),col=colOf(t,e),badge=badgeOf(t,e),url=x=>link(t,e,x),open=url('Open the interactive card'),dot=bbDot,n=o.n>1?` ×${o.n}`:'';
+  const cap=o.mark?o.mark[0].toUpperCase()+o.mark.slice(1):'';
+  const tags=m.tags.filter(Boolean).map(bbT).join(dot)+(e.nsfw?dot+B('NSFW'):'')+(cap?dot+B(cap):'')+(m.sev?`\n${C(col,'●'.repeat(m.sev.fi+1)+'○'.repeat(4-m.sev.fi))} ${bbT(m.sev.level)}`:'');
   /* ten steps, F to EX; an EX bar runs through the EX colours */
   const bar=x=>pal?(x===9?at.ex.map(c=>C(c,'▰▰')).join(''):C(at.rc[x],'▰'.repeat(x+1))+C(at.off,'▱'.repeat(9-x))):'▰'.repeat(x+1)+'▱'.repeat(9-x);
-  const stats=!m.st||P.bbStat==='off'?'':P.bbStat==='text'?m.st.map((x,i)=>`${STATS[i][0]} ${rank(x)}`).join(dot):m.st.map((x,i)=>`${bar(x)} ${rank(x)} ${STATS[i][0]}`).join('\n');
+  const stats=!m.st||o.stat==='off'?'':o.stat==='text'?m.st.map((x,i)=>`${STATS[i][0]} ${rank(x)}`).join(dot):m.st.map((x,i)=>`${bar(x)} ${rank(x)} ${STATS[i][0]}`).join('\n');
   const starts=t==='h'?[['Starts with',e.items.map(n=>{const it=BYNAME.get(n.toLowerCase());return it?`${rank(it.rank)} ${bbT(it.name)}`:bbT(n)})],['Curses',e.curses.map(bbT)]].filter(x=>x[1].length):[];
   const fact=([k,x])=>`${B(k+':')} ${bbT(x)}`;
-  let code;
-  if(P.bbLay==='line'){
-    const what=t==='h'?'Challenge':t==='c'?`${badge} curse`:`Rank ${badge}${t==='q'?' quest':''}`;
-    code=F(`${C(col,B(what))} ${url(B(bbT(m.title)))}${t==='h'?'':` (${m.tags.filter(Boolean).map(bbT).join(', ')})`}`);
-  }else if(P.bbLay==='short'){
-    const body=[m.desc&&bbT(m.desc),t==='i'?m.facts.map(fact).join(dot):m.facts.map(fact).join('\n'),starts.map(([k,x])=>`${B(k+':')} ${x.join(', ')}`).join('\n'),stats,open].filter(Boolean).join('\n\n');
-    code=`[TABLE]\n[TR][TH]${F(`[SIZE=6]${C(col,B(`${badge}  ${bbT(m.title)}`))}[/SIZE]\n${tags}`)}[/TH][/TR]\n[TR][TD]${F(body)}[/TD][/TR]\n[/TABLE]`;
-  }else{
-    const row=(k,x,c='TD')=>`[TR][${c}]${F(k)}[/${c}][${c}]${F(x)}[/${c}][/TR]`;
-    const L=[row(`[CENTER][SIZE=7]${C(col,B(badge))}[/SIZE][/CENTER]`,`[SIZE=6]${C(col,B(bbT(m.title)))}[/SIZE]\n${tags}`,'TH')];
-    if(m.desc)L.push(row(B('About'),bbT(m.desc)));
-    if(t==='i')L.push(row(B('Details'),m.facts.map(fact).join('\n')));else m.facts.forEach(([k,x])=>L.push(row(B(k),bbT(x))));
-    if(stats)L.push(row(B('Stats'),stats));
-    starts.forEach(([k,x])=>L.push(row(B(k),x.join('\n'))));
-    L.push(row(B({i:'Item',c:'Curse',q:'Quest',h:'Challenge'}[t]),`${t==='i'?`#${e.id} on the Omni Gacha sheet`:'From the Omni Gacha'}${dot}${open}`));
-    code=`[TABLE]\n${L.join('\n')}\n[/TABLE]`;
+  if(o.lay==='line'){
+    const what=o.brief?(t==='h'?'':badge):t==='h'?'Challenge':t==='c'?`${badge} curse`:`Rank ${badge}${t==='q'?' quest':''}`,inf=(t==='h'?[]:m.tags.filter(Boolean).map(bbT)).concat(o.mark||[]);
+    return F(`${what?C(col,B(what))+' ':''}${url(B(bbT(m.title)))}${n}${inf.length?` (${inf.join(', ')})`:''}`);
   }
+  if(o.lay==='short'){
+    const body=[m.desc&&bbT(m.desc),t==='i'?m.facts.map(fact).join(dot):m.facts.map(fact).join('\n'),starts.map(([k,x])=>`${B(k+':')} ${x.join(', ')}`).join('\n'),stats,open].filter(Boolean).join('\n\n');
+    return `[TABLE]\n[TR][TH]${F(`[SIZE=6]${C(col,B(`${badge}  ${bbT(m.title)}${n}`))}[/SIZE]\n${tags}`)}[/TH][/TR]\n[TR][TD]${F(body)}[/TD][/TR]\n[/TABLE]`;
+  }
+  const row=(k,x,c='TD')=>`[TR][${c}]${F(k)}[/${c}][${c}]${F(x)}[/${c}][/TR]`;
+  const L=[row(`[CENTER][SIZE=7]${C(col,B(badge))}[/SIZE][/CENTER]`,`[SIZE=6]${C(col,B(bbT(m.title)+n))}[/SIZE]\n${tags}`,'TH')];
+  if(m.desc)L.push(row(B('About'),bbT(m.desc)));
+  if(t==='i')L.push(row(B('Details'),m.facts.map(fact).join('\n')));else m.facts.forEach(([k,x])=>L.push(row(B(k),bbT(x))));
+  if(stats)L.push(row(B('Stats'),stats));
+  starts.forEach(([k,x])=>L.push(row(B(k),x.join('\n'))));
+  L.push(row(B({i:'Item',c:'Curse',q:'Quest',h:'Challenge'}[t]),`${t==='i'?`#${e.id} on the Omni Gacha sheet`:'From the Omni Gacha'}${dot}${open}`));
+  return `[TABLE]\n${L.join('\n')}\n[/TABLE]`;
+}
+function cardBB(t,v){
+  const e=cardEnt(t,v);if(!e)return null;
+  const P=PR(),code=bbEntry(t,v,Object.assign({lay:P.bbLay},bbLook()));
   /* NSFW cards always go in a spoiler, whose button gives away nothing but the kind of card and its rank */
-  const ns=nsIn(t,e),sp=ns?`NSFW ${CKIND[t]}${t==='i'||t==='q'?', rank '+RANKS[e.rank]:''}`:P.bbSpo==='name'?bbOpt(m.title):P.bbSpo==='hide'?`Click to reveal the ${t==='i'?'pull':CKIND[t]}`:'';
-  return {ns,code:sp?`[SPOILER="${sp}"]\n${code}\n[/SPOILER]`:code};
+  const ns=nsIn(t,e),sp=ns?`NSFW ${CKIND[t]}${t==='i'||t==='q'?', rank '+RANKS[e.rank]:''}`:P.bbSpo==='name'?e.name:P.bbSpo==='hide'?`Click to reveal the ${t==='i'?'pull':CKIND[t]}`:'';
+  return {ns,code:sp?bbSp(sp,code):code};
+}
+
+/* ---- a whole run, or everything from one pull, as BBCode ---- */
+const BR_OPTS=[['bbrLay','Layout',[['line','List'],['table','Table'],['short','Compact'],['full','Full']]],['bbrSpo','Spoilers',[['all','Whole run'],['sec','Each section'],['card','Each card']],true],
+  ['bbrInc','Include',[['items','Items'],['curses','Curses'],['quests','Quests'],['chal','Challenge'],['tok','Tokens'],['ns','NSFW'],['link','Build link']],true],['bbrGrp','Group items',[['type','By type'],['rank','By rank'],['none','Together']]],
+  BB_OPTS[1],BB_OPTS[2],BB_OPTS[3]];
+/* where it comes from: this character's run, a build someone shared, or the pull on screen */
+function brSource(kind){
+  if(kind==='build')return V.build;
+  if(kind==='pull'){const r=V.r.items;if(!r||!r.list)return null;return {name:'',pull:true,items:r.list.filter(x=>BYID.has(x.id)).map(x=>({id:x.id,name:BYID.get(x.id).name,mark:entryState(x.k)==='gone'?'discarded':''})),curses:[],quests:[],chal:null,wallet:[],world:''}}
+  return S;
+}
+const brNsfw=(t,x)=>{const e=t==='i'?lookup(x):cardEnt(t,x.name);return !!e&&nsIn(t,e)};
+/* the run with only what's ticked, so the link carries no more than the post does. NSFW entries need the 18+ confirmation as well */
+function brPick(c){
+  const P=PR(),inc=k=>c.pull?k==='items'||(k==='ns'&&P.bbrInc.includes(k)):P.bbrInc.includes(k),ns=P.adult&&inc('ns'),ok=t=>x=>ns||!brNsfw(t,x);
+  return Object.assign({},c,{items:inc('items')?c.items.filter(ok('i')):[],curses:inc('curses')?c.curses.filter(ok('c')):[],quests:inc('quests')?c.quests.filter(ok('q')):[],chal:inc('chal')&&c.chal&&ok('h')(c.chal)?c.chal:null,wallet:inc('tok')?c.wallet:c.wallet.map(()=>0)});
+}
+/* what this run has to choose from */
+function brHas(c){
+  const ns=[].concat(c.items.map(x=>brNsfw('i',x)),c.curses.map(x=>brNsfw('c',x)),c.quests.map(x=>brNsfw('q',x)),c.chal?[brNsfw('h',c.chal)]:[]).filter(Boolean).length;
+  return {items:c.items.length,curses:c.curses.length,quests:c.quests.length,chal:c.chal?1:0,tok:c.wallet.some(Boolean)?1:0,ns,link:c.pull?0:1};
+}
+async function runBB(src){
+  const P=PR(),c=brPick(src),look=bbLook(),K=bbKit(look),{B,C,F,rank}=K,lay=P.bbrLay,spo=k=>P.bbrSpo.includes(k),cards=lay==='short'||lay==='full';
+  /* copies of the same item share a line or a card */
+  const group=(t,list)=>{const m=new Map();for(const x of list){const e=t==='i'?lookup(x):cardEnt(t,x.name),mk=x.mark||(x.done?(t==='c'?'resolved':'done'):''),k=(e?t+(e.id||e.name):'?'+x.name)+'|'+mk,g=m.get(k)||{t,e,name:e?e.name:String(x.name),v:e?(t==='i'?e.id:e.name):'',mark:mk,n:0};g.n++;m.set(k,g)}return [...m.values()]};
+  const HEAD={i:['Rank','Item','From','Type'],c:['Pays','Curse','Affects','Level'],q:['Rank','Quest','From','Time'],h:['','Challenge','','']};
+  const cell=(x,k='TD')=>`[${k}]${F(x)}[/${k}]`,times=g=>g.n>1?` ×${g.n}`:'',mk=g=>g.mark?` (${g.mark})`:'';
+  const tableRow=g=>{const {t,e}=g;if(!e)return `[TR]${cell('?')}${cell(bbT(g.name)+times(g)+mk(g))}${cell('')}${cell('')}[/TR]`;
+    const two=t==='i'?[e.series,e.category]:t==='c'?[[e.target,e.affects].filter(Boolean).join(', '),e.level]:t==='q'?[e.fandom,e.time]:['',''];
+    return `[TR]${cell(C(K.col(t,e),B(K.badge(t,e))))}${cell(K.url(t,e,B(bbT(e.name)))+times(g)+mk(g))}${two.map(x=>cell(bbT(x))).join('')}[/TR]`};
+  const draw=(t,gs)=>{
+    if(lay==='table'&&t!=='h')return `[TABLE]\n[TR]${HEAD[t].map(x=>cell(B(x),'TH')).join('')}[/TR]\n${gs.map(tableRow).join('\n')}\n[/TABLE]`;
+    return gs.map(g=>{
+      const x=g.e?bbEntry(t,g.v,Object.assign({lay:cards?lay:'line',n:g.n,mark:g.mark,brief:true},look)):F(`${B('?')} ${bbT(g.name)}${times(g)}${mk(g)}`);
+      return cards&&spo('card')&&g.e?bbSp(`${t==='h'?'':t==='c'?K.badge(t,g.e)+' curse: ':`Rank ${RANKS[g.e.rank]}: `}${g.name}${times(g)}${mk(g)}`,x):x;
+    }).join('\n');
+  };
+  const secs=[],add=(label,t,list)=>{
+    if(!list.length)return;const gs=group(t,list),isN=g=>!!g.e&&nsIn(t,g.e),a=gs.filter(g=>!isN(g)),z=gs.filter(isN),nz=z.reduce((s,g)=>s+g.n,0);
+    /* NSFW entries sit in their own spoiler at the end of their section, whatever else is picked */
+    secs.push([label,[a.length?draw(t,a):'',z.length?bbSp(`NSFW (${nz})`,draw(t,z)):''].filter(Boolean).join('\n')]);
+  };
+  if(c.chal)add('Challenge','h',[c.chal]);
+  const its=c.pull?c.items.map(e=>({e,it:lookup(e)})):c.items.map(e=>({e,it:lookup(e)})).sort((a,b)=>(b.it?b.it.rank:-1)-(a.it?a.it.rank:-1)||COLL.compare(a.e.name,b.e.name)),pick=f=>its.filter(f).map(x=>x.e),cnt=a=>` (${fmt(a.length)})`;
+  if(P.bbrGrp==='none'||c.pull)add(c.pull?'':`Items${cnt(its)}`,'i',pick(()=>true));
+  else if(P.bbrGrp==='rank'){for(let r=9;r>=0;r--){const a=pick(x=>x.it&&x.it.rank===r);add(`Rank ${RANKS[r]}${cnt(a)}`,'i',a)}const a=pick(x=>!x.it);add(`Not on the sheet${cnt(a)}`,'i',a)}
+  else for(const [g,l] of IGROUPS.map(x=>[x[0],x[1]]).concat(IGROUPS.some(x=>x[0]==='other')?[]:[['other','Not on the sheet']])){const a=pick(x=>groupOf(x.it)===g);add(`${l}${cnt(a)}`,'i',a)}
+  add(`Curses${cnt(c.curses)}`,'c',c.curses);add(`Quests${cnt(c.quests)}`,'q',c.quests);
+  const tok=c.wallet.map((n,i)=>n?`${B(TIERS[i].k)} ×${fmt(n)}`:'').filter(Boolean);if(tok.length)secs.push(['Tokens',F(tok.join(bbDot))]);
+  if(!secs.length)return '';
+  const body=secs.map(([l,x])=>!l?x:spo('sec')?bbSp(l,x):`[SIZE=5]${F(B(l))}[/SIZE]\n${x}`).join(spo('sec')?'\n':'\n\n');
+  const title=c.pull?'':`${c.name}'s run`,sum=c.pull?'':[c.world&&bbT(c.world),c.items.length&&plural(c.items.length,'item'),c.curses.length&&plural(c.curses.length,'curse'),c.quests.length&&plural(c.quests.length,'quest')].filter(Boolean).join(bbDot);
+  let link='';if(!c.pull&&P.bbrInc.includes('link'))link=F(`[URL='${pubBase()}#build=${await makeCode(c)}']Open this build in the Omni Gacha Roller[/URL]`);
+  const top=c.pull?'':(spo('all')?'':`[SIZE=6]${F(B(bbT(title)))}[/SIZE]\n`)+(sum?F(sum):''),code=[top.trim(),body,link].filter(Boolean).join('\n\n');
+  return spo('all')?bbSp(c.pull?`Click to reveal ${plural(c.items.length,'pull')}`:title,code):code;
 }
 /* the code above as a forum would draw it, for the preview: only the tags cardBB writes, with everything else escaped */
 function bbHTML(code){
-  const keep=[],Z={6:22,7:26};
+  const keep=[],Z={5:18,6:22,7:26};
   let h=esc(code.replace(/[\u0001\u0002]/g,'').replace(/\[PLAIN\]([\s\S]*?)\[\/PLAIN\]/g,(x,y)=>'\u0001'+(keep.push(y)-1)+'\u0002'));
-  h=h.replace(/\[SIZE=([67])\]/g,(x,n)=>`<span style="font-size:${Z[n]}px;line-height:1.25">`).replace(/\[COLOR=(#[0-9a-f]{6})\]/g,'<span style="color:$1">').replace(/\[FONT=&#39;([a-z ]+)&#39;\]/g,(x,f)=>`<span style="font-family:${f==='georgia'?'Georgia,serif':'\'Courier New\',monospace'}">`).replace(/\[\/(SIZE|COLOR|FONT)\]/g,'</span>')
+  h=h.replace(/\[SIZE=([567])\]/g,(x,n)=>`<span style="font-size:${Z[n]}px;line-height:1.25">`).replace(/\[COLOR=(#[0-9a-f]{6})\]/g,'<span style="color:$1">').replace(/\[FONT=&#39;([a-z ]+)&#39;\]/g,(x,f)=>`<span style="font-family:${f==='georgia'?'Georgia,serif':'\'Courier New\',monospace'}">`).replace(/\[\/(SIZE|COLOR|FONT)\]/g,'</span>')
     .replace(/\[URL=&#39;.*?&#39;\]/g,'<u>').replace(/\[\/URL\]/g,'</u>').replace(/\[CENTER\]/g,'<span class="bbc">').replace(/\[\/CENTER\]/g,'</span>')
-    .replace(/\[SPOILER=&quot;(.*?)&quot;\]\n/g,'<div class="bbs"><span>Spoiler: $1</span><div>').replace(/\n\[\/SPOILER\]/g,'</div></div>')
+    .replace(/\[SPOILER=&quot;(.*?)&quot;\]\n/g,'<details class="bbs" open><summary>Spoiler: $1</summary><div>').replace(/\n?\[\/SPOILER\]/g,'</div></details>').replace(/<\/details>\n/g,'</details>')
     .replace(/\[(\/?)(TABLE|TR|TH|TD|B)\]/g,(x,c,n)=>`<${c}${n.toLowerCase()}>`).replace(/\n?(<tr>|<\/table>)/g,'$1').replace(/\n/g,'<br>');
   return h.replace(/\u0001(\d+)\u0002/g,(x,i)=>esc(keep[i]));
 }
 
 /* ---- the BBCode window: a preview, a few choices, then copy ---- */
-const BBX={t:'',v:'',from:null,lock:false,down:false,bg:''};
+const BBX={t:'',v:'',run:'',from:null,lock:false,down:false,bg:'',code:'',n:0,busy:false,job:null};
+const bbSet=()=>BBX.run?BR_OPTS:BB_OPTS;
 function bbBox(){
   let d=$('#bbbox');if(d)return d;
   d=document.createElement('div');d.id='bbbox';d.className='copybox';d.hidden=true;
   d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-labelledby','bb-h');d.setAttribute('aria-describedby','bb-d');
-  d.innerHTML=`<div class="cbx ibx bbx"><h2 id="bb-h">BBCode</h2>
+  d.innerHTML=`<div class="cbx ibx bbx"><h2 id="bb-h"></h2>
     <div class="ibpw"><div class="ibp bbp" id="bb-p" tabindex="0" role="region" aria-label="Preview"></div><button type="button" class="ibz" id="bb-bg" data-act="bbbg" title="Switch the preview between a light and a dark forum"></button></div>
+    <p class="note" id="bb-len" hidden></p>
     <p class="note hint" id="bb-d">Paste this into a post on SpaceBattles, Questionable Questing or another BBCode forum. It can look a little different there.</p>
-    <div class="ibo">${BB_OPTS.map(([k,h,o])=>`<div class="dset" id="${k}-s"><h4 id="${k}-h">${h}</h4><div class="seg" role="radiogroup" aria-labelledby="${k}-h">${o.map(([v,t])=>`<button type="button" role="radio" id="${k}-${v}" data-act="bbopt" data-k="${k}" data-v="${v}" aria-checked="false">${t}</button>`).join('')}</div></div>`).join('')}<p class="note" id="bb-ns" hidden>NSFW cards always go inside a spoiler that hides the name.</p></div>
+    <div class="ibo" id="bb-o"></div>
     <div class="bbf"><p class="note ibs" id="bb-s" role="status" aria-live="polite"></p><div class="tools ibt"><button type="button" class="btn" id="bb-copy" data-act="bbcopy">Copy BBCode</button><button type="button" class="btn sec" id="bb-done" data-act="bbclose">Done</button></div></div></div>`;
   document.body.appendChild(d);return d;
 }
+/* the choices: one of each, or for some of a run's, any number */
+const bbOptsHTML=()=>bbSet().map(([k,h,o,many])=>`<div class="dset" id="${k}-s"><h4 id="${k}-h">${h}</h4><div class="seg" role="${many?'group':'radiogroup'}" aria-labelledby="${k}-h">${o.map(([v,t])=>`<button type="button"${many?' aria-pressed="false"':' role="radio" aria-checked="false"'} id="${k}-${v}" data-act="bbopt" data-k="${k}" data-v="${v}">${t}</button>`).join('')}</div></div>`).join('')+'<p class="note" id="bb-ns" hidden></p>';
 const bbSay=t=>{const s=$('#bb-s');if(s)s.textContent=t||''};
-function bbDraw(){
-  const c=cardBB(BBX.t,BBX.v),P=PR(),p=$('#bb-p');if(!c||!p)return;
-  const now=k=>k==='bbFont'?bbFontNow():P[k];
-  BB_OPTS.forEach(([k,,o])=>o.forEach(([v])=>{const b=document.getElementById(`${k}-${v}`);if(b)b.setAttribute('aria-checked',String(now(k)===v))}));
-  /* only the choices that change this card */
-  $('#bbStat-s').hidden=BBX.t!=='i'||P.bbLay==='line';$('#bbSpo-s').hidden=c.ns;$('#bb-ns').hidden=!c.ns;
+const bbDraw=()=>BBX.job=bbDrawNow();
+async function bbDrawNow(){
+  const P=PR(),p=$('#bb-p'),n=++BBX.n;if(!p)return;
+  const now=k=>k==='bbFont'?bbFontNow():P[k],show=(id,on)=>{const e=document.getElementById(id);if(e)e.hidden=!on};
+  bbSet().forEach(([k,,o,many])=>o.forEach(([v])=>{const b=document.getElementById(`${k}-${v}`);if(b)b.setAttribute(many?'aria-pressed':'aria-checked',String(many?P[k].includes(v):now(k)===v))}));
   const dk=BBX.bg==='dark';p.classList.toggle('dk',dk);$('#bb-bg').textContent=dk?'Light forum':'Dark forum';
-  p.innerHTML=bbHTML(c.code);
+  const note=t=>{const e=$('#bb-ns');e.textContent=t;e.hidden=!t};
+  let code='';
+  /* only the choices that change this card or run are shown */
+  if(BBX.run){
+    const c=brSource(BBX.run),has=c&&brHas(c),cards=P.bbrLay==='short'||P.bbrLay==='full';if(!c)return;
+    show('bbStat-s',cards&&has.items>0);show('bbrSpo-card',cards);show('bbrSpo-sec',!c.pull);show('bbrGrp-s',!c.pull&&has.items>0&&P.bbrInc.includes('items'));
+    for(const [v] of BR_OPTS[2][2])show('bbrInc-'+v,has[v]>0&&(v!=='ns'||P.adult)&&!(c.pull&&v==='items'));
+    show('bbrInc-s',BR_OPTS[2][2].some(([v])=>!document.getElementById('bbrInc-'+v).hidden));
+    $('#bbrSpo-all').textContent=c.pull?'Whole pull':'Whole run';
+    note(!has.ns?'':!P.adult?`${plural(has.ns,'NSFW entry','NSFW entries')} left out. To include them, turn on NSFW entries in the menu's Settings.`:P.bbrInc.includes('ns')?'NSFW entries always go inside their own spoilers.':`${plural(has.ns,'NSFW entry','NSFW entries')} left out.`);
+    /* the build link takes a moment to make; Copy waits for it, so it never copies the version before */
+    BBX.busy=true;try{code=await runBB(c)}finally{if(n===BBX.n)BBX.busy=false}
+    if(n!==BBX.n)return;
+    const len=$('#bb-len'),big=code.length>20000;len.hidden=!code;
+    len.textContent=`${fmt(code.length)} characters.${big?` That's long for one post, and forums have limits.${cards?' List or Table is much shorter.':' Including less makes it shorter.'}`:''}`;
+  }else{
+    const c=cardBB(BBX.t,BBX.v);if(!c)return;
+    show('bbStat-s',BBX.t==='i'&&P.bbLay!=='line');show('bbSpo-s',!c.ns);note(c.ns?'NSFW cards always go inside a spoiler that hides the name.':'');$('#bb-len').hidden=true;code=c.code;
+  }
+  BBX.code=code;$('#bb-copy').disabled=!code;
+  p.innerHTML=code?bbHTML(code):'<p>There\'s nothing to copy. Pick something to include.</p>';
 }
-function openBB(t,v,from){
-  if(!cardBB(t,v))return;
-  const d=bbBox(),de=document.documentElement,c=PR().bbCol;
-  BBX.t=t;BBX.v=v;BBX.from=from||null;BBX.bg=c==='dark'||c==='light'?c:lookScheme();
+function openBB(o,from){
+  if(o.run?!brSource(o.run):!cardEnt(o.t,o.v))return;
+  const d=bbBox(),de=document.documentElement,c=PR().bbCol,src=o.run&&brSource(o.run);
+  BBX.t=o.t||'';BBX.v=o.v||'';BBX.run=o.run||'';BBX.from=from||null;BBX.code='';BBX.bg=c==='dark'||c==='light'?c:lookScheme();
+  $('#bb-h').textContent=src?(src.pull?'BBCode for this pull':`BBCode for ${src.name}'s run`):'BBCode';$('#bb-o').innerHTML=bbOptsHTML();
   bbSay('');bbDraw();d.hidden=false;$('#bb-p').scrollTop=0;d.firstElementChild.scrollTop=0;
   if(!de.classList.contains('lock')){de.classList.add('lock');BBX.lock=true}else BBX.lock=false;
   sfx('tick',true);$('#bb-copy').focus({preventScroll:true});
 }
 async function bbCopy(){
-  const c=cardBB(BBX.t,BBX.v);if(!c)return;
-  const ok=await clipText(c.code),b=$('#bb-copy');
-  if(ok){sfx('tick',true);bbSay('Copied. Paste it into your post.');if(b&&!$('#bbbox').hidden)b.focus({preventScroll:true})}else showCopyBox(c.code);
+  while(BBX.busy)await BBX.job;
+  const t=BBX.code;if(!t)return;
+  const ok=await clipText(t),b=$('#bb-copy');
+  if(ok){sfx('tick',true);bbSay('Copied. Paste it into your post.');if(b&&!$('#bbbox').hidden)b.focus({preventScroll:true})}else showCopyBox(t);
 }
 function closeBB(){
   const d=$('#bbbox');if(!d||d.hidden)return;
   d.hidden=true;if(BBX.lock){document.documentElement.classList.remove('lock');BBX.lock=false}
   /* the card may have been redrawn behind the window, so find its button again if need be */
-  let f=BBX.from;if(!f||!f.isConnected)f=[...document.querySelectorAll('[data-act=cbb]')].find(x=>x.dataset.t===BBX.t&&x.dataset.v===String(BBX.v)&&x.offsetParent!==null);
+  let f=BBX.from;if(!f||!f.isConnected)f=[...document.querySelectorAll(BBX.run?'[data-act=bbrun]':'[data-act=cbb]')].find(x=>(BBX.run?x.dataset.v===BBX.run:x.dataset.t===BBX.t&&x.dataset.v===String(BBX.v))&&x.offsetParent!==null);
+  BBX.n++;BBX.busy=false;$('#bb-p').innerHTML='';
   BBX.from=null;if(f)f.focus({preventScroll:true});
 }
 
@@ -3129,7 +3224,7 @@ function renderBuild(){
   el.innerHTML=`${back}
     <div class="pban bban"><div class="rpc" style="--pc:${bg};--pf:${fg}"><span class="mono" aria-hidden="true">${esc(initials(B.name))}</span><div class="rpn"><h2 id="bldH" tabindex="-1">${esc(B.name)}'s run</h2><p>${B.world?esc(B.world):'No world set'}. A shared build, just for looking.</p></div></div>
     <dl class="rstat">${[['Items',fmt(B.items.length)],['Curses',fmt(B.curses.length)],['Quests',fmt(B.quests.length)]].map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>
-    <div class="acts bacts"><button type="button" class="btn" id="bsavec" data-act="bsavec">Save as a new character</button>${PR().share?`<button type="button" class="btn sec" id="bctext" data-act="bctext">Copy as text</button>`:''}</div></div>
+    <div class="acts bacts"><button type="button" class="btn" id="bsavec" data-act="bsavec">Save as a new character</button>${PR().share?`<button type="button" class="btn sec" id="bctext" data-act="bctext">Copy as text</button><button type="button" class="btn sec" id="bbb" data-act="bbrun" data-v="build" aria-haspopup="dialog">BBCode</button>`:''}</div></div>
     ${ch?`<section class="rsec"><h3>Challenge</h3>${row('bh',op=>`<button type="button" class="mini cx" id="o-bh" data-act="open" data-k="bh" aria-expanded="${op}"><span class="bd">!</span><span><b>${esc(ch.name)}</b><small>Challenge</small></span><span class="chev">${op?'Hide':'Show'}</span></button>`,()=>chalCard(ch,'','xs'))}</section>`:''}
     <section class="rsec"><h3>Items</h3>${items||'<p class="empty">No items.</p>'}</section>
     ${curses?`<section class="rsec"><h3>Curses</h3><div class="list">${curses}</div></section>`:''}
@@ -4080,8 +4175,11 @@ document.addEventListener('click',e=>{
   if(a==='tskip'){endTour();return}
   if(a==='ccopy'){const t=cardText(b.dataset.t,b.dataset.v);if(t)copyText(t,'Copied the card as text');return}
   if(a==='cimg'){openImg(b.dataset.t,b.dataset.v,b);return}
-  if(a==='cbb'){openBB(b.dataset.t,b.dataset.v,b);return}
-  if(a==='bbopt'){const k=b.dataset.k,v=b.dataset.v,o=BB_OPTS.find(x=>x[0]===k);if(!o||!o[2].some(x=>x[0]===v)||P[k]===v)return;P[k]=v;save();if(k==='bbCol'&&(v==='dark'||v==='light'))BBX.bg=v;sfx('tick',true);bbSay('');bbDraw();return}
+  if(a==='cbb'){openBB({t:b.dataset.t,v:b.dataset.v},b);return}
+  if(a==='bbrun'){openBB({run:b.dataset.v},b);return}
+  if(a==='bbopt'){const k=b.dataset.k,v=b.dataset.v,o=bbSet().find(x=>x[0]===k);if(!o||!o[2].some(x=>x[0]===v)||(!o[3]&&P[k]===v))return;
+    if(o[3])P[k]=P[k].includes(v)?P[k].filter(x=>x!==v):P[k].concat(v);else P[k]=v;
+    save();if(k==='bbCol'&&(v==='dark'||v==='light'))BBX.bg=v;sfx('tick',!o[3]||P[k].includes(v));bbSay('');bbDraw();return}
   if(a==='bbbg'){BBX.bg=BBX.bg==='dark'?'light':'dark';sfx('tick',true);bbDraw();return}
   if(a==='bbcopy'){bbCopy();return}
   if(a==='bbclose'){closeBB();return}
