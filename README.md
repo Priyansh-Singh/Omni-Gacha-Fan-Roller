@@ -54,7 +54,13 @@ Runs save in your browser's local storage, so they stay on the device and browse
 
 ## Posting cards on a forum
 
-**Copy BBCode**, under any card, copies it as a coloured table to paste into a post on a forum that uses BBCode, such as SpaceBattles or Questionable Questing. The forum draws the table itself, so there's no picture to upload and nothing extra is stored on the site. Forums don't allow background colours, so the table sits on the reader's own forum theme. The Paper Catalogue and Terminal themes also set its font. NSFW cards go inside a spoiler.
+**BBCode**, under any card, turns it into code to paste into a post on a forum that uses BBCode, such as SpaceBattles or Questionable Questing. The forum draws the card itself, so there's no picture to upload and nothing extra is stored on the site. A preview shows it on a light or a dark forum, and your choices are remembered:
+
+- **Layout**: the full card, a compact one, or a single line for lists.
+- **Colours**: rank colours that read on any forum, stronger ones for a dark or a light forum, or none. Forums don't allow background colours.
+- **Stats**: bars, letters or hidden.
+- **Font**: the forum's own, a serif or a typewriter font. Until you pick one, the Paper Catalogue and Terminal themes choose theirs.
+- **Spoiler**: none, one with the card's name on it, or a mystery to click open. NSFW cards always go inside a spoiler that hides the name.
 
 Every card has its own link, which the BBCode includes: `#item=6736` for items, by their number on the sheet, and `#curse=ugly`, `#quest=…` or `#challenge=…` for the rest, by name. A link to an NSFW card asks for confirmation before showing it.
 
